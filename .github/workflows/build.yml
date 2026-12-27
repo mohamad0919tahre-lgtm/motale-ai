@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Android APK v1.4
+      - name: Build Android APK v1.6
         run: |
           python3 - << 'PY'
           import os, struct, zlib, shutil
@@ -88,12 +88,9 @@ jobs:
           java='''package com.motale.ai;
           import android.app.Activity;
           import android.os.Bundle;
-          import android.webkit.JavascriptInterface;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import java.io.File;
-          import java.io.FileOutputStream;
 
           public class MainActivity extends Activity {
             @Override
@@ -108,20 +105,8 @@ jobs:
               s.setAllowFileAccess(true);
               s.setAllowContentAccess(true);
               w.setWebViewClient(new WebViewClient());
-              w.addJavascriptInterface(new Bridge(), "AndroidBridge");
               w.loadUrl("file:///android_asset/index.html");
               setContentView(w);
-            }
-            class Bridge {
-              @JavascriptInterface
-              public void saveBackup(String json) {
-                try {
-                  File f = new File(getExternalFilesDir(null), "motale-backup.json");
-                  FileOutputStream fos = new FileOutputStream(f);
-                  fos.write(json.getBytes("UTF-8"));
-                  fos.close();
-                } catch (Exception e) {}
-              }
             }
           }'''
           with open('app/src/com/motale/ai/MainActivity.java','w') as f:
@@ -134,11 +119,11 @@ jobs:
           $BT/aapt2 compile --dir app/res -o res.zip
           $BT/aapt2 link -o base.apk -I $PLAT --manifest app/AndroidManifest.xml -A app/assets --min-sdk-version 21 --target-sdk-version 33 res.zip
           javac -source 8 -target 8 -bootclasspath $PLAT -d app/classes app/src/com/motale/ai/MainActivity.java
-          $BT/d8 --lib $PLAT --output . app/classes/com/motale/ai/MainActivity.class
+          $BT/d8 --lib $PLAT --output . $(find app/classes -name '*.class')
           zip -j base.apk classes.dex
           $BT/zipalign -f 4 base.apk aligned.apk
           keytool -genkeypair -v -keystore debug.keystore -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out motale-ai.apk aligned.apk
-          gh release create v1.4 motale-ai.apk --title "مطالع AI v1.4" --notes "رفع خطای بیلد و کرش، آیکون جدید و استاد هوشمند کامل" || gh release upload v1.4 motale-ai.apk --clobber
+          gh release create v1.6 motale-ai.apk --title "مطالع AI v1.6" --notes "نسخه سالم و بدون کرش" || gh release upload v1.6 motale-ai.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
