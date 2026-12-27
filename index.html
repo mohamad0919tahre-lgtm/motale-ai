@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>مُطالِع AI | استاد هوشمند طلبگی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1220;--bg2:#101a30;--card:#16223d;--card2:#1e2e52;--border:#2a3b61;--text:#eef3ff;--muted:#93a5c9;--gold:#f7c948;--gold2:#dfa71f;--green:#38d996;--red:#ff6b6b;--blue:#4da6ff;--radius:18px}
+[data-theme="light"]{--bg:#f6f1e7;--bg2:#fffdf8;--card:#ffffff;--card2:#f4ece0;--border:#e0d3be;--text:#2b2419;--muted:#786a56;--gold:#b8860b;--gold2:#966b00}
+body{margin:0;font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;background:radial-gradient(900px 450px at 85% -10%,#1c2d54 0%,transparent 60%),radial-gradient(800px 400px at -10% 110%,#163b35 0%,transparent 55%),var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+[data-theme="light"] body{background:var(--bg)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(11,18,32,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+[data-theme="light"] header{background:rgba(255,253,248,.9)}
+.logo{font-size:25px}
+h1{margin:0;font-size:17px;font-weight:900}
+.sub{font-size:11px;color:var(--muted);margin-top:1px}
+.xpbadge{margin-right:auto;font-size:11px;background:rgba(247,201,72,.15);border:1px solid rgba(247,201,72,.35);color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:700}
+nav{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:62px;z-index:20;background:rgba(11,18,32,.65);backdrop-filter:blur(10px)}
+nav::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;font-weight:800;border-color:transparent}
+main{padding:14px 16px 95px;max-width:780px;margin:0 auto}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.teacher{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(247,201,72,.35);background:linear-gradient(160deg,rgba(247,201,72,.1),var(--card))}
+.tavatar{font-size:30px;background:rgba(247,201,72,.15);border-radius:15px;width:52px;height:52px;display:grid;place-items:center;flex:0 0 auto}
+.tname{font-weight:900;color:var(--gold);margin-bottom:4px}
+.ttext{font-size:13.5px;line-height:1.9;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:11px 13px}
+.stat .n{font-size:20px;font-weight:900;color:var(--gold)}
+.stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:13px;padding:10px 15px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206}
+.btn-green{background:linear-gradient(135deg,#33d18f,#1ea26f);color:#04291b}
+.btn-red{background:linear-gradient(135deg,#ff7b7b,#dd4b4b);color:#3b0404}
+.btn-blue{background:linear-gradient(135deg,#54aaff,#2a7de1);color:#031936}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.qactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qactions .btn{flex:1 1 auto}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(247,201,72,.15);color:var(--gold);border:1px solid rgba(247,201,72,.3)}
+.box{font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:99px;transition:.3s}
+.qcard{padding:17px}
+.qlabel{font-size:11px;color:var(--muted);margin-bottom:6px}
+.qlabel.green{color:var(--green)}
+.qtext{font-size:18px;font-weight:700;line-height:2}
+.qtext.small{font-size:15px}
+.atext{font-size:14.5px;line-height:2;color:#c9f5df;background:rgba(56,217,150,.07);border:1px solid rgba(56,217,150,.22);border-radius:13px;padding:11px;margin:8px 0}
+[data-theme="light"] .atext{color:#0b4f33;background:#e9fbf2}
+.sep{border:none;border-top:1px dashed var(--border);margin:13px 0}
+.item{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:12px 13px;margin-bottom:9px;cursor:pointer}
+.itemq{font-weight:600;line-height:1.8;margin-bottom:7px}
+.itemmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:32px 10px;line-height:2}
+.section-title{font-weight:800;margin-bottom:10px;font-size:14.5px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.hidden{display:none!important}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--text);font:inherit;font-size:14px;margin:4px 0 11px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+label{font-size:12.5px;color:var(--muted);display:block}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{margin-bottom:0!important}
+.row select{flex:1;margin:0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:17px;width:100%;max-width:520px;max-height:86vh;overflow:auto}
+.modal-box h3{margin:0 0 12px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(18px);background:#1f2c49;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.ring{position:relative;width:108px;height:108px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%), var(--card2) 0);display:grid;place-items:center;margin:0 auto}
+.ring-in{width:82px;height:82px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-weight:900;font-size:19px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 0}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.col i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:6px 6px 3px 3px;min-height:4px}
+.col span{font-size:10px;color:var(--muted)}
+.catrow{display:grid;grid-template-columns:100px 1fr 46px;gap:8px;align-items:center;margin-bottom:9px;font-size:12px}
+.catpct{text-align:left;color:var(--muted);font-size:11px}
+.askhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--gold);font-weight:700}
+.exam-banner{text-align:center;font-size:13.5px;border:1px solid rgba(247,201,72,.35)}
+.badge{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center;font-size:11px}
+.badge.on{border-color:var(--gold);background:rgba(247,201,72,.12)}
+.badge .bi{font-size:22px;display:block;margin-bottom:4px}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;padding:20px}
+.lock-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;text-align:center;max-width:340px;width:100%}
+.timerbig{font-size:40px;font-weight:900;color:var(--gold);letter-spacing:2px;margin:8px 0}
+.chatbox{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bubble{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:13.5px;white-space:pre-wrap}
+.bubble.ai{background:var(--card);border:1px solid rgba(247,201,72,.35);align-self:flex-start}
+.bubble.me{background:linear-gradient(135deg,#2a7de1,#1b5fb8);color:#fff;align-self:flex-end}
+.qchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.qchips .btn{flex:0 0 auto;font-size:12px;padding:7px 11px}
+.aiinput{display:flex;gap:8px}
+.aiinput input{margin:0;flex:1}
+</style>
+</head>
+<body>
+<div id="lockScreen" class="lock hidden">
+  <div class="lock-box">
+    <div style="font-size:38px">🔐</div>
+    <h3>ورود به مُطالِع</h3>
+    <p class="muted small">رمز ۴ رقمی خود را وارد کنید</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px">
+    <button class="btn btn-gold" style="width:100%" onclick="checkPin()">باز کردن</button>
+    <div id="pinErr" class="muted small" style="color:var(--red);margin-top:8px"></div>
+  </div>
+</div>
+<header>
+  <div class="logo">📚</div>
+  <div><h1>مُطالِع AI</h1><div class="sub">استاد هوشمند طلبگی</div></div>
+  <div id="xpBadge" class="xpbadge">سطح ۱ · ۰ XP</div>
+</header>
+<nav id="nav">
+  <button class="tab active" data-tab="dash">🏠 خانه</button>
+  <button class="tab" data-tab="ai">🧠 استاد هوشمند</button>
+  <button class="tab" data-tab="review">🔁 مرور</button>
+  <button class="tab" data-tab="cards">🗂 کارت‌ها</button>
+  <button class="tab" data-tab="exam">📝 آزمون</button>
+  <button class="tab" data-tab="notes">📄 فیش‌ها</button>
+  <button class="tab" data-tab="stats">📊 آمار</button>
+  <button class="tab" data-tab="settings">⚙️ تنظیمات</button>
+</nav>
+<main>
+  <section id="tab-dash" class="panel active"></section>
+  <section id="tab-ai" class="panel"></section>
+  <section id="tab-review" class="panel"></section>
+  <section id="tab-cards" class="panel"></section>
+  <section id="tab-exam" class="panel"></section>
+  <section id="tab-notes" class="panel"></section>
+  <section id="tab-stats" class="panel"></section>
+  <section id="tab-settings" class="panel"></section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const KEY='motale_ai_v1';
+const DAY=86400000;
+const INTERVALS={1:0,2:1,3:3,4:7,5:15,6:30};
+const BOX_LABEL={1:'نو',2:'۱ روز',3:'۳ روز',4:'۱ هفته',5:'۲ هفته',6:'تثبیت‌شده'};
+let S, RV={queue:[],i:0,revealed:false}, EX={active:false,queue:[],i:0,revealed:false,score:0,wrongs:[]};
+let POMO={running:false,sec:1500,timer:null};
+let CHAT=[];
+
+function defaultState(){return{cards:[],notes:[],log:[],streak:{last:null,count:0},xp:0,pomoDone:0,settings:{name:'',dailyGoal:20,examDate:null,examTitle:'آزمون',theme:'dark',pin:'',aiKey:'',aiUrl:''},seeded:false}}
+function loadState(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);return Object.assign(defaultState(),d,{settings:Object.assign(defaultState().settings,d.settings||{})})}}catch(e){}return defaultState()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
+function dateKey(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+function dueCards(){const n=Date.now();return S.cards.filter(c=>!c.due||c.due<=n)}
+function accuracy(){let ok=0,all=0;S.cards.forEach(c=>{ok+=c.correct||0;all+=(c.correct||0)+(c.wrong||0)});return all?Math.round(ok/all*100):null}
+function uniqueCats(){const s=new Set();S.cards.forEach(c=>{if(c.cat)s.add(c.cat)});S.notes.forEach(n=>{if(n.cat)s.add(n.cat)});return[...s]}
+function catStats(){const m={};S.cards.forEach(c=>{const k=c.cat||'عمومی';m[k]=m[k]||{cat:k,cards:0,ok:0,wrong:0};m[k].cards++;m[k].ok+=c.correct||0;m[k].wrong+=c.wrong||0});return Object.values(m).map(x=>Object.assign({},x,{acc:(x.ok+x.wrong)?Math.round(x.ok/(x.ok+x.wrong)*100):null}))}
+function bumpStreak(){const t=dateKey(Date.now());if(S.streak.last===t)return;const y=dateKey(Date.now()-DAY);if(S.streak.last===y)S.streak.count++;else S.streak.count=1;S.streak.last=t}
+function addXP(n){S.xp=(S.xp||0)+n;updateXPBadge()}
+function updateXPBadge(){const lvl=Math.floor((S.xp||0)/100)+1;const b=document.getElementById('xpBadge');if(b)b.textContent='سطح '+fa(lvl)+' · '+fa(S.xp||0)+' XP'}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function openModal(h){document.getElementById('modalBox').innerHTML=h;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function applyTheme(){document.documentElement.setAttribute('data-theme',S.settings.theme==='light'?'light':'dark')}
+
+// ---------------- AI Teacher Engine (Offline + Optional Online) ----------------
+const STOP=['از','به','در','با','که','این','آن','را','برای','است','هست','می','شود','شده','های','ها','یک','و','یا','تا','بر','نیز','اما','اگر','چون','چه','هر','هم','دیگر','بود','باشد','کرد','کند','شوند','شوند','دارد','دارند'];
+function keywords(text){
+  const words=String(text).replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.includes(w));
+  const freq={};words.forEach(w=>freq[w]=(freq[w]||0)+1);
+  return Object.keys(freq).sort((a,b)=>freq[b]-freq[a]);
+}
+function summarize(text){
+  const clean=String(text||'').trim();
+  if(!clean)return 'متنی برای خلاصه‌سازی پیدا نشد.';
+  const sentences=clean.split(/[.!؟!\n؛]+/).map(s=>s.trim()).filter(s=>s.length>8);
+  if(sentences.length<=2)return clean;
+  const kw=keywords(clean).slice(0,12);
+  const scored=sentences.map((s,i)=>({s,i,score:kw.reduce((a,k)=>a+(s.includes(k)?1:0),0)+ (s.length>40?0.5:0)}));
+  scored.sort((a,b)=>b.score-a.score);
+  const top=scored.slice(0,Math.min(4,sentences.length)).sort((a,b)=>a.i-b.i).map(x=>'• '+x.s);
+  return '📌 خلاصه هوشمند:\n'+top.join('\n');
+}
+function autoCardsFromText(text,cat){
+  const lines=String(text||'').split(/\n+/).map(l=>l.trim()).filter(l=>l.length>10);
+  const out=[];
+  lines.forEach(l=>{
+    const m=l.match(/^(.{4,60}?)[:：\-–—]\s*(.+)$/);
+    if(m){out.push({q:m[1].trim()+'؟',a:m[2].trim(),cat:cat||'عمومی'});return}
+    const m2=l.match(/^(.{4,50}?)\s+(?:یعنی|عبارت است از|به معنای)\s+(.+)$/);
+    if(m2){out.push({q:m2[1].trim()+' چیست؟',a:m2[2].trim(),cat:cat||'عمومی'})}
+  });
+  return out;
+}
+function smartPlan(){
+  const due=dueCards().length,total=S.cards.length;
+  const examDays=S.settings.examDate?Math.ceil((S.settings.examDate-Date.now())/DAY):null;
+  const cats=catStats().filter(c=>c.acc!==null).sort((a,b)=>a.acc-b.acc);
+  let out='📅 برنامه هوشمند امروز:\n';
+  if(total===0){return out+'۱) از یک درس، ۳ کارت جدید بساز.\n۲) ۲۵ دقیقه تایمر تمرکز بزن.\n۳) یک فیش کوتاه از نکته کلیدی بنویس.'}
+  out+='۱) '+fa(due||Math.min(10,total))+' کارت مرور کن (اولویت با کارت‌های جعبه ۱ و ۲).\n';
+  if(cats.length){out+='۲) دسته ضعیف‌تر «'+cats[0].cat+'» با دقت '+(cats[0].acc===null?'—':fa(cats[0].acc)+'٪')+' را دوباره بخوان و ۲ کارت جدید بساز.\n'}
+  else out+='۲) از فیش‌های امروز ۲ کارت جدید بساز.\n';
+  if(examDays!==null&&examDays>0){out+='۳) '+fa(examDays)+' روز تا امتحان مانده؛ هر روز حداقل '+(examDays<=3?'۲۰':'۱۰')+' کارت مرور کن.\n'}
+  else out+='۳) یک آزمون ۵ سوالی بزن تا دقتت مشخص شود.\n';
+  out+='۴) بعد از مرور، ۲۵ دقیقه پومودورو و سپس استراحت ۵ دقیقه‌ای.';
+  return out;
+}
+function findAnswer(q){
+  const kws=keywords(q);
+  if(!kws.length)return null;
+  let best=null,bestScore=0;
+  S.cards.forEach(c=>{
+    const txt=(c.q+' '+c.a+' '+c.cat).toLowerCase();
+    let sc=kws.reduce((a,k)=>a+(txt.includes(k.toLowerCase())?2:0),0);
+    if(sc>bestScore){bestScore=sc;best={type:'card',c}}
+  });
+  S.notes.forEach(n=>{
+    const txt=(n.title+' '+n.content+' '+n.cat).toLowerCase();
+    let sc=kws.reduce((a,k)=>a+(txt.includes(k.toLowerCase())?1.5:0),0);
+    if(sc>bestScore){bestScore=sc;best={type:'note',n}}
+  });
+  return bestScore>=2?best:null;
+}
+async function askAI(text){
+  const q=String(text||'').trim();
+  if(!q)return;
+  CHAT.push({who:'me',text:q});
+  renderAI();
+  let reply='';
+
+  // 1) Built-in smart intents
+  if(/خلاصه|خلاصه کن|جمع‌بندی|جمع بندی/.test(q)){
+    const allText=S.notes.map(n=>n.title+': '+n.content).join('\n');
+    reply=allText?summarize(allText):'هنوز فیشی نداری که خلاصه کنم. اول یک فیش بنویس.';
+  }
+  else if(/برنامه|امروز چی بخونم|چیکار کنم|پلن/.test(q)){
+    reply=smartPlan();
+  }
+  else if(/ضعف|آمار|وضعیت|چطورم|چطور پیش میرم/.test(q)){
+    const acc=accuracy(),due=dueCards().length,cats=catStats().sort((a,b)=>(a.acc||0)-(b.acc||0));
+    reply='📊 وضعیت فعلی:\n• کل کارت‌ها: '+fa(S.cards.length)+'\n• آماده مرور: '+fa(due)+'\n• دقت کلی: '+(acc===null?'—':fa(acc)+'٪')+'\n• زنجیره روزانه: '+fa(S.streak.count)+' روز\n';
+    if(cats.length)reply+='• ضعیف‌ترین دسته: «'+cats[0].cat+'» ('+(cats[0].acc===null?'—':fa(cats[0].acc)+'٪')+')\n';
+    reply+='\nپیشنهاد: '+smartPlan();
+  }
+  else if(/سوال بساز|کارت بساز|تست بساز|آزمون بساز/.test(q)){
+    const text=S.notes.map(n=>n.title+': '+n.content).join('\n');
+    const gen=autoCardsFromText(text);
+    if(gen.length){
+      gen.forEach(g=>S.cards.push({id:uid(),q:g.q,a:g.a,cat:g.cat,box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()}));
+      save();addXP(gen.length*5);
+      reply='✅ '+fa(gen.length)+' کارت خودکار از فیش‌هایت ساختم و به جعبه لایتنر اضافه شد.';
+    } else {
+      reply='از فیش‌های فعلی الگوی سوال‌سازی پیدا نکردم. فیش‌ها را به شکل «عنوان: توضیح» یا «X یعنی Y» بنویس تا خودکار سوال بسازم.';
+    }
+  }
+  else if(/انگیزه|خسته‌ام|نمی‌تونم|سخته|بی‌حوصله|بی حوصله/.test(q)){
+    reply='💪 نفس عمیق بکش. یادت باشه: «العلم نور»؛ هر ۲۵ دقیقه تمرکز واقعی، از ۳ ساعت پراکنده بهتره.\nالان فقط یک کارت را باز کن و ۵ دقیقه بخوان. من کنارت هستم.';
+  }
+  else if(/سلام|درود|خوبی|چطوری/.test(q)){
+    const name=S.settings.name?' '+S.settings.name:'';
+    reply='سلام'+name+' 👋 من استاد هوشمند مُطالِع هستم. می‌تونم خلاصه کنم، از فیش‌هات سوال بسازم، برنامه امروز رو بگم یا نقاط ضعفت رو تحلیل کنم. چی می‌خوای؟';
+  }
+  else {
+    const found=findAnswer(q);
+    if(found){
+      if(found.type==='card')reply='📖 در کارت‌هایت این را پیدا کردم:\n\nپرسش: '+found.c.q+'\nپاسخ: '+found.c.a+'\n\n(دسته: '+(found.c.cat||'عمومی')+')';
+      else reply='📄 در فیش «'+found.n.title+'» این مطلب هست:\n\n'+found.n.content;
+    } else {
+      reply='';
+    }
+  }
+
+  // 2) Optional real online AI if configured and local didn't fully answer or user wants deeper
+  if(!reply && S.settings.aiKey && S.settings.aiUrl){
+    try{
+      reply=await callOnlineAI(q);
+    }catch(e){reply='⚠️ اتصال به هوش مصنوعی آنلاین برقرار نشد. آفلاین جواب می‌دم:\n'+summarize(q);}
+  }
+  if(!reply){
+    reply='🧠 پاسخ مستقیم در فیش‌ها و کارت‌های تو پیدا نکردم.\n\nپیشنهاد:\n• اگر می‌خوای در مورد همین موضوع یاد بگیری، آن را در «فیش‌ها» با قالب «عنوان: توضیح» ثبت کن تا ازش سوال بسازم.\n• یا کلید هوش مصنوعی آنلاین را در تنظیمات وارد کن تا پاسخ عمیق‌تر بده.\n\nخلاصه کوتاه از پرسشت:\n'+summarize(q);
+  }
+  CHAT.push({who:'ai',text:reply});
+  save();renderAI();
+}
+async function callOnlineAI(prompt){
+  const url=S.settings.aiUrl;
+  const key=S.settings.aiKey;
+  const sys='تو یک استاد دینی و طلبگی فارسی‌زبان هستی. کوتاه، دقیق و مرحله‌به‌مرحله توضیح بده، خلاصه بده و اگر لازم بود مثال بزن.';
+  if(url.includes('generativelanguage.googleapis.com')){
+    const r=await fetch(url+(url.includes('?')?'&':'?')+'key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:sys+'\n\nسوال: '+prompt}]}]})
+    });
+    const d=await r.json();
+    return d?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+  }
+  const r=await fetch(url,{
+    method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:sys},{role:'user',content:prompt}]})
+  });
+  const d=await r.json();
+  return d?.choices?.[0]?.message?.content||'';
+}
+
+function renderAI(){
+  const el=document.getElementById('tab-ai');
+  const online=S.settings.aiKey&&S.settings.aiUrl;
+  el.innerHTML=`
+    <div class="card teacher">
+      <div class="tavatar">🧠</div>
+      <div style="flex:1">
+        <div class="tname">استاد هوشمند مُطالِع</div>
+        <div class="ttext">وضعیت: ${online?'🌐 متصل به هوش مصنوعی آنلاین + موتور آفلاین':'⚡ موتور هوشمند آفلاین (بدون نیاز به اینترنت)'}<br>می‌تونم خلاصه کنم، از فیش‌ها کارت بسازم، برنامه بدم و ضعفت رو تحلیل کنم.</div>
+      </div>
+    </div>
+    <div class="qchips">
+      <button class="btn btn-ghost" onclick="askAI('برنامه امروز چیست؟')">📅 برنامه امروز</button>
+      <button class="btn btn-ghost" onclick="askAI('از فیش‌هایم خلاصه کن')">📝 خلاصه فیش‌ها</button>
+      <button class="btn btn-ghost" onclick="askAI('از فیش‌هایم سوال بساز')">❓ سوال‌ساز خودکار</button>
+      <button class="btn btn-ghost" onclick="askAI('وضعیت و نقاط ضعفی من چیست؟')">📊 تحلیل ضعف‌ها</button>
+      <button class="btn btn-ghost" onclick="askAI('یه انگیزه خوب بده')">💪 انگیزه</button>
+    </div>
+    <div class="card">
+      <div class="chatbox" id="chatBox">
+        ${CHAT.length?CHAT.map(m=>`<div class="bubble ${m.who==='me'?'me':'ai'}">${esc(m.text)}</div>`).join(''):`<div class="bubble ai">سلام! من استاد هوشمند توام. هر سوالی داری بپرس، یا یکی از دکمه‌های بالا رو بزن. مثلاً بگو «مبحث اصول رو توضیح بده» یا «از فیش‌هایم سوال بساز».</div>`}
+      </div>
+      <div class="aiinput">
+        <input id="aiQ" placeholder="سوال یا دستور بده..." onkeydown="if(event.key==='Enter')askAI(document.getElementById('aiQ').value);document.getElementById('aiQ').value=''">
+        <button class="btn btn-gold" onclick="const i=document.getElementById('aiQ');askAI(i.value);i.value=''">ارسال</button>
+      </div>
+      <div class="qactions">
+        <button class="btn btn-blue" onclick="summarizeNoteModal()">📄 خلاصه‌ساز متن دلخواه</button>
+        <button class="btn btn-ghost" onclick="CHAT=[];renderAI()">🧹 پاک کردن چت</button>
+      </div>
+    </div>`;
+  const cb=document.getElementById('chatBox');if(cb)cb.scrollTop=cb.scrollHeight;
+}
+function summarizeNoteModal(){
+  openModal(`<h3>📄 خلاصه‌ساز هوشمند</h3>
+    <p class="muted small">متن یا جزوه‌ات را بچسبان تا استاد خلاصه نکات کلیدی را بدهد و بتواند از آن کارت بسازد.</p>
+    <textarea id="sumIn" rows="7" placeholder="متن جزوه را اینجا بچسبان..."></textarea>
+    <div class="qactions">
+      <button class="btn btn-gold" onclick="doSummarize()">📌 خلاصه کن</button>
+      <button class="btn btn-green" onclick="doAutoCards()">🗂 از این متن کارت بساز</button>
+      <button class="btn btn-ghost" onclick="closeModal()">بستن</button>
+    </div>
+    <div id="sumOut" class="atext hidden" style="margin-top:10px"></div>`);
+}
+function doSummarize(){
+  const t=document.getElementById('sumIn').value.trim();
+  const o=document.getElementById('sumOut');
+  o.classList.remove('hidden');
+  o.textContent=summarize(t);
+}
+function doAutoCards(){
+  const t=document.getElementById('sumIn').value.trim();
+  const cards=autoCardsFromText(t);
+  const o=document.getElementById('sumOut');
+  o.classList.remove('hidden');
+  if(!cards.length){o.textContent='الگوی سوال‌سازی پیدا نشد. جمله‌ها را به شکل «عبارت: توضیح» بنویس.';return}
+  cards.forEach(c=>S.cards.push({id:uid(),q:c.q,a:c.a,cat:c.cat,box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()}));
+  save();addXP(cards.length*5);
+  o.textContent='✅ '+fa(cards.length)+' کارت ساخته و به جعبه لایتنر اضافه شد.';
+}
+
+// ---------------- Rest of App ----------------
+function teacher(){
+  const total=S.cards.length,due=dueCards().length,h=new Date().getHours();
+  const name=S.settings.name?'، '+S.settings.name:'';
+  const greet=(h<5?'شب‌خیر':h<12?'صبح بخیر':h<17?'ظهر بخیر':h<20?'عصر بخیر':'شب بخیر')+name;
+  const examDays=S.settings.examDate?Math.ceil((S.settings.examDate-Date.now())/DAY):null;
+  let text='',cta=null;
+  const cats=catStats().filter(c=>c.acc!==null&&(c.ok+c.wrong)>=2).sort((a,b)=>a.acc-b.acc);
+  const weak=cats[0];
+  if(total===0){text='هنوز کارتی نساختی! از درس امروزت سه کارت بساز یا از استاد هوشمند کمک بگیر.';cta={label:'ساخت اولین کارت',fn:'openCardModal()'}}
+  else if(examDays!==null&&examDays<=0){text='امروز روز «'+(S.settings.examTitle||'آزمون')+'» است! یک مرور سریع بزن و با آرامش برو سر جلسه.';cta={label:'مرور سریع',fn:'startReview()'}}
+  else if(examDays!==null&&examDays<=3){text='فقط '+fa(examDays)+' روز تا «'+(S.settings.examTitle||'آزمون')+'» مانده. روی کارت‌های ضعیف تمرکز کن.';cta={label:'مرور فوری',fn:'startReview()'}}
+  else if(due>0){
+    text=fa(due)+' کارت آماده مرور است.';
+    if(weak&&weak.acc<65)text+=' در «'+weak.cat+'» دقتت '+fa(weak.acc)+'٪ است؛ بیشتر به آن برس.';
+    if(S.streak.count>=3)text+=' 🔥 زنجیره '+fa(S.streak.count)+' روزه‌ات را نشکن!';
+    cta={label:'شروع مرور',fn:'startReview()'};
+  } else {text='مرور امروز تمام شد ✅ اگر خواستی کارت جدید بساز یا از استاد هوشمند بپرس.';cta={label:'گفتگو با استاد',fn:"switchTab('ai')"}}
+  return{title:greet,text,cta};
+}
+
+function renderDash(){
+  const t=teacher(),due=dueCards().length,total=S.cards.length;
+  const mastered=S.cards.filter(c=>(c.box||1)>=6).length;
+  const examDays=S.settings.examDate?Math.ceil((S.settings.examDate-Date.now())/DAY):null;
+  let examHtml=examDays!==null?`<div class="card exam-banner">⏳ <b>${esc(S.settings.examTitle||'آزمون')}</b>: ${examDays>0?fa(examDays)+' روز مانده':examDays===0?'امروز است!':'گذشته'}</div>`:'';
+  let askHtml='';
+  const pool=due>0?dueCards():S.cards;
+  if(pool.length){const c=pool[Math.floor(Math.random()*pool.length)];
+    askHtml=`<div class="card"><div class="askhead"><span>🧑‍🏫 سوال روز استاد</span><span class="chip">${esc(c.cat||'عمومی')}</span></div>
+    <div class="qtext small">${esc(c.q)}</div><div id="askA" class="atext hidden">${esc(c.a)}</div>
+    <button class="btn btn-ghost" onclick="document.getElementById('askA').classList.toggle('hidden')">نمایش پاسخ</button></div>`;}
+  document.getElementById('tab-dash').innerHTML=`
+    <div class="card teacher">
+      <div class="tavatar">🧑‍🏫</div>
+      <div style="flex:1"><div class="tname">${esc(t.title)}</div><div class="ttext">${t.text}</div>
+      ${t.cta?`<button class="btn btn-gold" onclick="${t.cta.fn}">${t.cta.label}</button>`:''}</div>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="n">${fa(due)}</div><div class="l">آماده مرور</div></div>
+      <div class="stat"><div class="n">${fa(total)}</div><div class="l">کل کارت‌ها</div></div>
+      <div class="stat"><div class="n">${fa(mastered)}</div><div class="l">تثبیت‌شده</div></div>
+      <div class="stat"><div class="n">${fa(S.streak.count)}</div><div class="l">روز زنجیره 🔥</div></div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="section-title">🧠 استاد هوشمند آماده کمک است</div>
+      <p class="muted small">خلاصه‌سازی، سوال‌سازی خودکار، برنامه‌ریزی و پاسخ به سوالات درسی</p>
+      <button class="btn btn-blue" onclick="switchTab('ai')">باز کردن استاد هوشمند</button>
+    </div>
+    ${examHtml}
+    <div class="card" style="text-align:center">
+      <div class="section-title">⏱ تایمر تمرکز (پومودورو ۲۵ دقیقه)</div>
+      <div id="pomoBig" class="timerbig">۲۵:۰۰</div>
+      <div class="qactions">
+        <button class="btn btn-blue" onclick="togglePomo()" id="pomoBtn">▶️ شروع تمرکز</button>
+        <button class="btn btn-ghost" onclick="resetPomo()">🔄 ریست</button>
+      </div>
+      <div class="muted small" style="margin-top:6px">جلسات تمرکز امروز: ${fa(S.pomoDone||0)}</div>
+    </div>
+    ${askHtml}
+    <div class="card"><div class="section-title">دسترسی سریع</div>
+      <div class="qactions">
+        <button class="btn btn-green" onclick="startReview()">▶️ شروع مرور</button>
+        <button class="btn btn-ghost" onclick="openCardModal()">＋ کارت جدید</button>
+        <button class="btn btn-ghost" onclick="switchTab('exam')">📝 آزمون</button>
+        <button class="btn btn-ghost" onclick="openNoteModal()">📄 فیش جدید</button>
+      </div>
+    </div>`;
+  updatePomoUI();
+}
+
+function fmtTime(sec){const m=Math.floor(sec/60),s=sec%60;return fa(String(m).padStart(2,'0'))+':'+fa(String(s).padStart(2,'0'))}
+function updatePomoUI(){const el=document.getElementById('pomoBig');if(el)el.textContent=fmtTime(POMO.sec);const b=document.getElementById('pomoBtn');if(b)b.textContent=POMO.running?'⏸ توقف':'▶️ شروع تمرکز'}
+function togglePomo(){
+  if(POMO.running){clearInterval(POMO.timer);POMO.running=false;updatePomoUI();return}
+  POMO.running=true;updatePomoUI();
+  POMO.timer=setInterval(()=>{
+    POMO.sec--;
+    if(POMO.sec<=0){clearInterval(POMO.timer);POMO.running=false;POMO.sec=1500;S.pomoDone=(S.pomoDone||0)+1;addXP(15);save();toast('آفرین! یک جلسه تمرکز کامل شد +۱۵ XP');renderDash();return}
+    updatePomoUI();
+  },1000);
+}
+function resetPomo(){clearInterval(POMO.timer);POMO.running=false;POMO.sec=1500;updatePomoUI()}
+
+function renderReview(){
+  const el=document.getElementById('tab-review');
+  if(!RV.queue.length||RV.i>=RV.queue.length){
+    const due=dueCards().length;
+    el.innerHTML=`<div class="card" style="text-align:center;padding:26px">
+      <div style="font-size:52px">${due?'📚':'🎉'}</div>
+      <h3>${due?fa(due)+' کارت آماده مرور است':'مرور امروز تمام شد!'}</h3>
+      <p class="muted">${S.cards.length?'مرور فاصله‌دار رمز ماندگاری در حافظه است.':'هنوز کارتی نساختی.'}</p>
+      ${due?`<button class="btn btn-gold" onclick="startReview()">▶️ شروع مرور</button> `:''}
+      ${S.cards.length?`<button class="btn btn-ghost" onclick="startReview(true)">🎲 مرور زودهنگام</button>`:''}
+    </div>`;return;
+  }
+  const c=RV.queue[RV.i],p=Math.round(RV.i/RV.queue.length*100);
+  el.innerHTML=`
+    <div class="revhead" style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 2px">
+      <span>کارت ${fa(RV.i+1)} از ${fa(RV.queue.length)}</span><span class="chip">${esc(c.cat||'عمومی')}</span></div>
+    <div class="bar"><i style="width:${p}%"></i></div>
+    <div class="card qcard"><div class="qlabel">پرسش</div><div class="qtext">${esc(c.q)}</div>
+      ${RV.revealed?`<hr class="sep"><div class="qlabel green">پاسخ</div><div class="atext">${esc(c.a)}</div>
+        <div class="qactions"><button class="btn btn-green" onclick="gradeReview(true)">✅ یادم بود</button>
+        <button class="btn btn-red" onclick="gradeReview(false)">❌ یادم نبود</button></div>`:`<div class="qactions"><button class="btn btn-gold" onclick="RV.revealed=true;renderReview()">نمایش پاسخ</button></div>`}
+    </div>`;
+}
+
+function renderExam(){
+  const el=document.getElementById('tab-exam');
+  if(!EX.active){
+    const cats=uniqueCats();
+    el.innerHTML=`<div class="card"><div class="section-title">📝 آزمون سریع</div>
+      <p class="muted small">از کارت‌های خودت؛ نمره و لیست اشتباه‌ها ثبت می‌شود.</p>
+      <label>تعداد سؤال</label><select id="examCount"><option>5</option><option selected>10</option><option>20</option><option>30</option></select>
+      <label>دسته</label><select id="examCat"><option value="">همه دسته‌ها</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+      <button class="btn btn-gold" onclick="startExam()">شروع آزمون 🚀</button></div>`;return;
+  }
+  if(EX.i>=EX.queue.length){
+    const n=EX.queue.length,pct=Math.round(EX.score/n*100);
+    const msg=pct>=90?'فوق‌العاده! 🌟':pct>=70?'خوب بود، ادامه بده 💪':pct>=50?'نصف راهی؛ ضعیف‌ها را مرور کن 📚':'ضعیف بود؛ لایتنر را مرور کن 📖';
+    addXP(EX.score*2);
+    el.innerHTML=`<div class="card" style="text-align:center;padding:22px">
+      <div class="ring" style="--p:${pct}"><div class="ring-in">${fa(pct)}٪</div></div>
+      <h3>${fa(EX.score)} از ${fa(n)} درست</h3><p class="muted">${msg}</p>
+      ${EX.wrongs.length?`<div class="card" style="text-align:right"><div class="section-title">❌ اشتباه‌ها</div>${EX.wrongs.map(c=>`<div class="item"><div class="itemq">${esc(c.q)}</div><div class="atext" style="margin:0">${esc(c.a)}</div></div>`).join('')}</div>`:''}
+      <button class="btn btn-gold" onclick="EX.active=false;renderExam()">آزمون جدید</button></div>`;return;
+  }
+  const c=EX.queue[EX.i],p=Math.round(EX.i/EX.queue.length*100);
+  el.innerHTML=`<div class="revhead" style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 2px">
+    <span>سؤال ${fa(EX.i+1)} از ${fa(EX.queue.length)}</span><span class="chip">نمره: ${fa(EX.score)}</span></div>
+    <div class="bar"><i style="width:${p}%"></i></div>
+    <div class="card qcard"><div class="qlabel">پرسش <span class="chip" style="margin-right:6px">${esc(c.cat||'عمومی')}</span></div>
+    <div class="qtext">${esc(c.q)}</div>
+    ${EX.revealed?`<hr class="sep"><div class="qlabel green">پاسخ</div><div class="atext">${esc(c.a)}</div>
+      <div class="qactions"><button class="btn btn-green" onclick="gradeExam(true)">✅ درست بود</button>
+      <button class="btn btn-red" onclick="gradeExam(false)">❌ غلط بود</button></div>`:`<div class="qactions"><button class="btn btn-gold" onclick="EX.revealed=true;renderExam()">نمایش پاسخ</button></div>`}
+    </div>`;
+}
+
+function renderCards(){
+  const cats=uniqueCats();
+  document.getElementById('tab-cards').innerHTML=`
+    <div class="card"><input id="cardSearch" placeholder="🔍 جستجو در کارت‌ها..." oninput="renderCardList()">
+    <div class="row"><select id="cardCat" onchange="renderCardList()"><option value="">همه دسته‌ها</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+    <button class="btn btn-gold" onclick="openCardModal()">＋ کارت جدید</button></div></div>
+    <div id="cardList"></div>`;
+  renderCardList();
+}
+function renderCardList(){
+  const q=(document.getElementById('cardSearch')?.value||'').trim();
+  const cat=document.getElementById('cardCat')?.value||'';
+  let list=S.cards.slice();
+  if(q)list=list.filter(c=>(c.q+' '+c.a).includes(q));
+  if(cat)list=list.filter(c=>(c.cat||'عمومی')===cat);
+  list.sort((a,b)=>(a.box||1)-(b.box||1));
+  document.getElementById('cardList').innerHTML=list.length?list.map(c=>`
+    <div class="item" onclick="openCardModal('${c.id}')"><div class="itemq">${esc(c.q)}</div>
+    <div class="itemmeta"><span class="chip">${esc(c.cat||'عمومی')}</span><span class="box">${BOX_LABEL[c.box||1]||'نو'}</span>
+    <span>✅ ${fa(c.correct||0)} · ❌ ${fa(c.wrong||0)}</span></div></div>`).join(''):`<div class="empty">📭<div>کارتی یافت نشد</div></div>`;
+}
+
+function renderNotes(){
+  document.getElementById('tab-notes').innerHTML=`
+    <div class="card"><input id="noteSearch" placeholder="🔍 جستجو در فیش‌ها..." oninput="renderNoteList()">
+    <button class="btn btn-gold" onclick="openNoteModal()">＋ فیش جدید</button></div><div id="noteList"></div>`;
+  renderNoteList();
+}
+function renderNoteList(){
+  const q=(document.getElementById('noteSearch')?.value||'').trim();
+  let list=S.notes.slice();
+  if(q)list=list.filter(n=>(n.title+' '+n.content).includes(q));
+  list.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||b.created-a.created);
+  document.getElementById('noteList').innerHTML=list.length?list.map(n=>`
+    <div class="item" onclick="openNoteModal('${n.id}')"><div class="itemq">${n.pinned?'📌 ':''}${esc(n.title)}</div>
+    <div class="muted small">${esc(n.content.slice(0,140))}${n.content.length>140?'…':''}</div>
+    <div class="itemmeta"><span class="chip">${esc(n.cat||'عمومی')}</span></div></div>`).join(''):`<div class="empty">📭<div>فیشی نیست</div></div>`;
+}
+
+function renderStats(){
+  const total=S.cards.length,mastered=S.cards.filter(c=>(c.box||1)>=6).length,due=dueCards().length,acc=accuracy();
+  const cats=catStats().sort((a,b)=>b.cards-a.cards);
+  const names=['ی','د','س','چ','پ','ج','ش'],days=[];
+  for(let i=6;i>=0;i--){const ts=Date.now()-i*DAY,k=dateKey(ts);days.push({cnt:S.log.filter(l=>dateKey(l.t)===k).length,label:names[new Date(ts).getDay()]})}
+  const max=Math.max(1,...days.map(d=>d.cnt));
+  const badges=[
+    {i:'📝',t:'اولین قدم',on:total>=1},{i:'🗂',t:'۱۰ کارت',on:total>=10},{i:'💯',t:'۵۰ مرور',on:S.log.length>=50},
+    {i:'🔥',t:'۳ روز پیوسته',on:S.streak.count>=3},{i:'🧠',t:'دقت بالای ۸۰٪',on:acc!==null&&acc>=80},{i:'⏱',t:'اولین تمرکز',on:(S.pomoDone||0)>=1}
+  ];
+  document.getElementById('tab-stats').innerHTML=`
+    <div class="card" style="text-align:center"><div class="ring" style="--p:${acc||0}"><div class="ring-in">${acc===null?'—':fa(acc)+'٪'}</div></div>
+    <div class="muted small" style="margin-top:8px">دقت کلی پاسخ‌ها</div></div>
+    <div class="grid"><div class="stat"><div class="n">${fa(total)}</div><div class="l">کل کارت‌ها</div></div>
+    <div class="stat"><div class="n">${fa(mastered)}</div><div class="l">تثبیت‌شده</div></div>
+    <div class="stat"><div class="n">${fa(due)}</div><div class="l">آماده مرور</div></div>
+    <div class="stat"><div class="n">${fa(S.streak.count)}</div><div class="l">روز زنجیره</div></div></div>
+    <div class="card"><div class="section-title">🏅 نشان‌ها</div><div class="grid3">${badges.map(b=>`<div class="badge ${b.on?'on':''}"><span class="bi">${b.i}</span>${b.t}</div>`).join('')}</div></div>
+    <div class="card"><div class="section-title">۷ روز گذشته</div><div class="chart">${days.map(d=>`<div class="col"><i style="height:${Math.round(d.cnt/max*100)}%"></i><span>${d.label}</span></div>`).join('')}</div></div>
+    <div class="card"><div class="section-title">دسته‌ها</div>${cats.length?cats.map(c=>`<div class="catrow"><div class="catname">${esc(c.cat)}<small style="display:block;color:var(--muted);font-size:10px">${fa(c.cards)} کارت</small></div><div class="bar"><i style="width:${c.acc||0}%"></i></div><div class="catpct">${c.acc===null?'—':fa(c.acc)+'٪'}</div></div>`).join(''):'<div class="empty">هنوز کارتی نیست</div>'}</div>`;
+}
+
+function renderSettings(){
+  const s=S.settings,examVal=s.examDate?new Date(s.examDate).toISOString().slice(0,10):'';
+  document.getElementById('tab-settings').innerHTML=`
+    <div class="card"><div class="section-title">👤 پروفایل</div>
+      <label>نام</label><input id="sName" value="${esc(s.name||'')}" placeholder="مثلاً محمد">
+      <label>هدف روزانه (کارت)</label><input id="sGoal" type="number" min="1" value="${s.dailyGoal||20}">
+      <label>حالت نمایش</label><select id="sTheme"><option value="dark" ${s.theme!=='light'?'selected':''}>تیره (شبانه)</option><option value="light" ${s.theme==='light'?'selected':''}>روشن (کاغذی برای مطالعه)</option></select>
+      <button class="btn btn-gold" onclick="saveSettings()">💾 ذخیره</button></div>
+    <div class="card"><div class="section-title">⏳ آزمون</div>
+      <label>عنوان آزمون</label><input id="sExamTitle" value="${esc(s.examTitle||'')}" placeholder="مثلاً امتحان اصول">
+      <label>تاریخ آزمون</label><input id="sExamDate" type="date" value="${examVal}">
+      <div class="qactions"><button class="btn btn-gold" onclick="saveExam()">💾 ثبت</button><button class="btn btn-ghost" onclick="clearExam()">حذف</button></div></div>
+    <div class="card"><div class="section-title">🧠 هوش مصنوعی آنلاین (اختیاری)</div>
+      <p class="muted small">بدون این هم استاد هوشمند آفلاین کار می‌کند. اگر کلید رایگان Gemini یا OpenAI-compatible داری، اینجا بگذار تا پاسخ‌های عمیق‌تر بدهد.</p>
+      <label>آدرس API</label><input id="sAiUrl" value="${esc(s.aiUrl||'')}" placeholder="https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent">
+      <label>کلید API</label><input id="sAiKey" type="password" value="${esc(s.aiKey||'')}" placeholder="API Key">
+      <button class="btn btn-blue" onclick="saveAI()">💾 ذخیره تنظیمات AI</button></div>
+    <div class="card"><div class="section-title">🔐 قفل امنیتی</div>
+      <p class="muted small">رمز ۴ رقمی (خالی = بدون قفل)</p>
+      <input id="sPin" inputmode="numeric" maxlength="4" value="${esc(s.pin||'')}" placeholder="مثلاً 1234">
+      <button class="btn btn-blue" onclick="savePin()">ذخیره رمز</button></div>
+    <div class="card"><div class="section-title">🗄 پشتیبان‌گیری</div>
+      <div class="qactions">
+        <button class="btn btn-ghost" onclick="exportData()">⬇️ خروجی JSON</button>
+        <label class="btn btn-ghost" style="display:inline-flex;cursor:pointer">⬆️ ورود پشتیبان<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+        <button class="btn btn-red" onclick="resetAll()">🗑 حذف همه</button>
+      </div>
+      <button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="installPWA()">📲 نصب روی صفحه اصلی گوشی</button>
+    </div>`;
+}
+
+function openCardModal(id){
+  const c=id?S.cards.find(x=>x.id===id):null,cats=uniqueCats();
+  openModal(`<h3>${c?'✏️ ویرایش کارت':'＋ کارت جدید'}</h3>
+    <label>پرسش</label><textarea id="fq" rows="2">${c?esc(c.q):''}</textarea>
+    <label>پاسخ</label><textarea id="fa" rows="4">${c?esc(c.a):''}</textarea>
+    <label>دسته</label><input id="fc" list="catlist" value="${c?esc(c.cat||''):''}" placeholder="مثلاً اصول">
+    <datalist id="catlist">${cats.map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>
+    <div class="qactions"><button class="btn btn-gold" onclick="saveCard('${c?c.id:''}')">💾 ذخیره</button>
+    ${c?`<button class="btn btn-red" onclick="deleteCard('${c.id}')">🗑 حذف</button>`:''}
+    <button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);
+}
+function saveCard(id){
+  const q=document.getElementById('fq').value.trim(),a=document.getElementById('fa').value.trim(),cat=document.getElementById('fc').value.trim()||'عمومی';
+  if(!q||!a){toast('پرسش و پاسخ را کامل بنویس');return}
+  if(id){const c=S.cards.find(x=>x.id===id);c.q=q;c.a=a;c.cat=cat}
+  else{S.cards.push({id:uid(),q:q,a:a,cat:cat,box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()});addXP(5)}
+  save();closeModal();renderCards();toast('کارت ذخیره شد ✅');
+}
+function deleteCard(id){if(!confirm('این کارت حذف شود؟'))return;S.cards=S.cards.filter(c=>c.id!==id);save();closeModal();renderCards();toast('حذف شد')}
+
+function openNoteModal(id){
+  const n=id?S.notes.find(x=>x.id===id):null;
+  openModal(`<h3>${n?'✏️ ویرایش فیش':'＋ فیش جدید'}</h3>
+    <label>عنوان</label><input id="nt" value="${n?esc(n.title):''}">
+    <label>دسته</label><input id="nc" list="nclist" value="${n?esc(n.cat||''):''}" placeholder="مثلاً روش مطالعه">
+    <datalist id="nclist">${uniqueCats().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>
+    <label>متن فیش</label><textarea id="nb" rows="7">${n?esc(n.content):''}</textarea>
+    <label style="display:flex;align-items:center;gap:8px;margin:6px 0 12px"><input type="checkbox" id="np" ${n&&n.pinned?'checked':''} style="width:auto;margin:0"> سنجاق شود</label>
+    <div class="qactions"><button class="btn btn-gold" onclick="saveNote('${n?n.id:''}')">💾 ذخیره</button>
+    ${n?`<button class="btn btn-red" onclick="deleteNote('${n.id}')">🗑 حذف</button>`:''}
+    <button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);
+}
+function saveNote(id){
+  const t=document.getElementById('nt').value.trim(),b=document.getElementById('nb').value.trim(),c=document.getElementById('nc').value.trim()||'عمومی',p=document.getElementById('np').checked;
+  if(!t||!b){toast('عنوان و متن را بنویس');return}
+  if(id){const n=S.notes.find(x=>x.id===id);n.title=t;n.content=b;n.cat=c;n.pinned=p}
+  else{S.notes.push({id:uid(),title:t,content:b,cat:c,pinned:p,created:Date.now()});addXP(5)}
+  save();closeModal();renderNotes();toast('فیش ذخیره شد ✅');
+}
+function deleteNote(id){if(!confirm('این فیش حذف شود؟'))return;S.notes=S.notes.filter(n=>n.id!==id);save();closeModal();renderNotes();toast('حذف شد')}
+
+function startReview(force){
+  let q=force?S.cards.slice():dueCards().slice();
+  if(force)shuffle(q);else q.sort((a,b)=>(a.box||1)-(b.box||1));
+  if(!q.length){toast(S.cards.length?'الان کارتی برای مرور نیست':'اول کارت بساز');return}
+  RV={queue:q,i:0,revealed:false};switchTab('review');
+}
+function gradeReview(ok){
+  const c=RV.queue[RV.i];if(!c)return;
+  if(ok){c.correct=(c.correct||0)+1;c.box=Math.min(6,(c.box||1)+1);c.due=Date.now()+(INTERVALS[c.box]||0)*DAY;addXP(3)}
+  else{c.wrong=(c.wrong||0)+1;c.box=1;c.due=Date.now()+10*60000}
+  S.log.push({t:Date.now(),ok:!!ok});if(S.log.length>700)S.log=S.log.slice(-700);
+  bumpStreak();save();RV.i++;RV.revealed=false;
+  if(RV.i>=RV.queue.length)toast('مرور تمام شد 🎉');
+  renderReview();
+}
+function startExam(){
+  const n=parseInt(document.getElementById('examCount').value)||10,cat=document.getElementById('examCat').value;
+  let pool=S.cards.filter(c=>!cat||(c.cat||'عمومی')===cat);shuffle(pool);pool=pool.slice(0,n);
+  if(!pool.length){toast('کارتی موجود نیست');return}
+  EX={active:true,queue:pool,i:0,revealed:false,score:0,wrongs:[]};renderExam();
+}
+function gradeExam(ok){
+  const c=EX.queue[EX.i];if(!c)return;
+  if(ok){EX.score++;c.correct=(c.correct||0)+1;c.box=Math.min(6,(c.box||1)+1);c.due=Date.now()+(INTERVALS[c.box]||0)*DAY}
+  else{EX.wrongs.push(c);c.wrong=(c.wrong||0)+1;c.box=1;c.due=Date.now()+10*60000}
+  S.log.push({t:Date.now(),ok:!!ok});bumpStreak();save();EX.i++;EX.revealed=false;renderExam();
+}
+function saveSettings(){
+  S.settings.name=document.getElementById('sName').value.trim();
+  S.settings.dailyGoal=parseInt(document.getElementById('sGoal').value)||20;
+  S.settings.theme=document.getElementById('sTheme').value;
+  applyTheme();save();toast('ذخیره شد ✅');
+}
+function saveExam(){
+  const title=document.getElementById('sExamTitle').value.trim(),d=document.getElementById('sExamDate').value;
+  if(!d){toast('تاریخ را انتخاب کن');return}
+  S.settings.examTitle=title||'آزمون';S.settings.examDate=new Date(d+'T00:00:00').getTime();save();renderSettings();toast('آزمون ثبت شد ✅');
+}
+function clearExam(){S.settings.examDate=null;save();renderSettings();toast('حذف شد')}
+function savePin(){const p=document.getElementById('sPin').value.trim();if(p&&!/^\d{4}$/.test(p)){toast('رمز باید ۴ رقم باشد');return}S.settings.pin=p;save();toast(p?'قفل فعال شد 🔐':'قفل برداشته شد')}
+function saveAI(){S.settings.aiUrl=document.getElementById('sAiUrl').value.trim();S.settings.aiKey=document.getElementById('sAiKey').value.trim();save();toast('تنظیمات AI ذخیره شد ✅')}
+function checkPin(){const v=document.getElementById('pinInput').value;if(v===S.settings.pin){document.getElementById('lockScreen').classList.add('hidden')}else{document.getElementById('pinErr').textContent='رمز اشتباه است'}}
+function exportData(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='motale-ai-backup.json';document.body.appendChild(a);a.click();a.remove()}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(defaultState(),JSON.parse(r.result));save();toast('بازگردانی شد');setTimeout(()=>location.reload(),500)}catch(e){toast('فایل نامعتبر است')}};r.readAsText(f)}
+function resetAll(){if(!confirm('همه داده‌ها پاک شود؟'))return;localStorage.removeItem(KEY);location.reload()}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null})}else{toast('در Chrome منو ← افزودن به صفحه اصلی را بزنید')}}
+const TABS={dash:renderDash,ai:renderAI,review:renderReview,cards:renderCards,exam:renderExam,notes:renderNotes,stats:renderStats,settings:renderSettings};
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+t));
+  if(TABS[t])TABS[t]();window.scrollTo({top:0,behavior:'smooth'});
+}
+function seedDemo(){
+  if(S.seeded)return;S.seeded=true;
+  const D=[
+    ['فرق «تصور» و «تصدیق» چیست؟','تصور: صورت ذهنی بدون حکم (مثل مفهوم انسان). تصدیق: حکم به نسبت میان دو تصور (مثل انسان حیوان است).','منطق'],
+    ['«حد» و «رسم» را تعریف کن.','حد: تعریف به جنس و فصل (ذاتیات). رسم: تعریف به اعراض و لوازم؛ مثل تعریف انسان به خندان.','منطق'],
+    ['«وضع» چیست؟','تخصیص لفظ برای معنا؛ اقسامش: تعیینی و تعینی (به اعتبار واضع)، و شخصی و نوعی (به اعتبار لفظ).','اصول'],
+    ['فرق «وضع» و «استعمال» چیست؟','وضع قرارداد اولیه لفظ برای معناست؛ استعمال به‌کاربردن لفظ در مقام تفهیم است.','اصول'],
+    ['شرایط مرجع تقلید چیست؟','اجتهاد، عدالت، شیعه اثناعشری بودن و (بنابر احتیاط) اعلمیت.','فقه'],
+    ['باب «افعال» چه معنایی دارد؟','غالباً برای تعدیه است؛ مثل أکرمَ یعنی گرامی داشت. مصدرش اِفعال است.','عربی']
+  ];
+  D.forEach(d=>S.cards.push({id:uid(),q:d[0],a:d[1],cat:d[2],box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()}));
+  S.notes.push({id:uid(),title:'قاعده طلایی مرور',cat:'روش مطالعه',content:'بهترین زمان‌های مرور: ۱۰ دقیقه بعد، ۱ روز بعد، ۳ روز بعد، ۱ هفته بعد، ۲ هفته بعد، ۱ ماه بعد.\nهر بار که یادت نبود، کارت به جعبه اول برگردد.',pinned:true,created:Date.now()});
+  S.notes.push({id:uid(),title:'نکته اصولی: مقدمه واجب',cat:'اصول',content:'وجوب مقدمه از باب ملازمه عقلی است؛ نزاع در ملازمه بین وجوب ذی‌المقدمه و وجوب مقدمه است.',pinned:false,created:Date.now()});
+  save();
+}
+function init(){
+  S=loadState();
+  if(!S.settings.pin)document.getElementById('lockScreen').classList.add('hidden');
+  else document.getElementById('lockScreen').classList.remove('hidden');
+  applyTheme();seedDemo();updateXPBadge();
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+  switchTab('dash');
+}
+init();
+</script>
+</body>
+</html>
