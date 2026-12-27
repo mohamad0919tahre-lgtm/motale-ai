@@ -6,85 +6,65 @@
 <title>مُطالِع AI</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Tahoma,'Segoe UI',sans-serif;background:#0b1220;background-image:radial-gradient(900px 500px at 88% -10%,#1f3363 0,transparent 60%),radial-gradient(800px 500px at -10% 112%,#123b35 0,transparent 55%);color:#eef3ff;font-size:15px;min-height:100vh}
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 30%,#1b2b52,#0b1220);text-align:center;transition:opacity .6s}
+body{margin:0;font-family:Tahoma,'Segoe UI',sans-serif;background:#0b1220;color:#eef3ff;font-size:15px}
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1220;text-align:center;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
-.sp-logo{font-size:74px;filter:drop-shadow(0 0 26px rgba(247,201,72,.6));animation:pulse 1.6s infinite}
-.sp-title{font-size:27px;font-weight:900;color:#f7c948;margin-top:8px}
-.sp-sub{color:#93a5c9;font-size:12px;margin-top:4px}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(11,18,32,.9);backdrop-filter:blur(12px);border-bottom:1px solid #2a3b61}
-.logo{font-size:24px}h1{margin:0;font-size:16px;color:#f7c948;font-weight:900}
-.sub{font-size:11px;color:#93a5c9}
-.xp{margin-right:auto;font-size:11px;background:rgba(247,201,72,.14);border:1px solid rgba(247,201,72,.45);color:#f7c948;padding:4px 10px;border-radius:99px;font-weight:700}
-nav{display:flex;gap:7px;padding:9px 14px;overflow-x:auto;background:rgba(11,18,32,.65);position:sticky;top:57px;z-index:20}
-nav::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;padding:8px 13px;border-radius:99px;border:1px solid #2a3b61;background:#16223d;color:#93a5c9;font:inherit;font-size:12.5px;cursor:pointer;transition:.2s}
-.tab.active{background:linear-gradient(135deg,#f7c948,#dfa71f);color:#1a1206;font-weight:800;border-color:transparent;box-shadow:0 6px 16px rgba(247,201,72,.3)}
-main{padding:13px 14px 95px;max-width:780px;margin:0 auto}
-.panel{display:none}.panel.active{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(180deg,#16223d,#141d36);border:1px solid #2a3b61;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-.hero{display:flex;gap:12px;align-items:flex-start;border-color:rgba(247,201,72,.4);background:linear-gradient(160deg,rgba(247,201,72,.12),#16223d)}
-.av{font-size:28px;background:rgba(247,201,72,.16);border-radius:14px;width:52px;height:52px;display:grid;place-items:center;flex:0 0 auto}
-.tname{font-weight:900;color:#f7c948;margin-bottom:4px}
-.ttext{font-size:13.5px;line-height:1.9;margin-bottom:10px}
-.sec{font-weight:900;font-size:14px;margin-bottom:10px}
+.sp-logo{font-size:70px}.sp-title{font-size:26px;font-weight:900;color:#f7c948;margin-top:8px}.sp-sub{color:#93a5c9;font-size:12px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:11px 14px;background:#0b1220ee;border-bottom:1px solid #2a3b61}
+.logo{font-size:24px}h1{margin:0;font-size:16px;color:#f7c948}.sub{font-size:11px;color:#93a5c9}
+.xp{margin-right:auto;font-size:11px;background:#f7c94822;border:1px solid #f7c94866;color:#f7c948;padding:4px 10px;border-radius:99px;font-weight:bold}
+nav{display:flex;gap:7px;padding:9px 14px;overflow-x:auto;background:#0b1220aa;position:sticky;top:57px;z-index:20}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:99px;border:1px solid #2a3b61;background:#16223d;color:#93a5c9;font:inherit;font-size:12.5px}
+.tab.active{background:#f7c948;color:#1a1206;font-weight:bold;border-color:transparent}
+main{padding:13px 14px 90px;max-width:780px;margin:0 auto}
+.panel{display:none}.panel.active{display:block}
+.card{background:#16223d;border:1px solid #2a3b61;border-radius:16px;padding:14px;margin-bottom:12px}
+.hero{display:flex;gap:12px;border-color:#f7c94866;background:#1a2744}
+.av{font-size:28px;background:#f7c94822;border-radius:14px;width:50px;height:50px;display:grid;place-items:center;flex:0 0 auto}
+.tname{font-weight:bold;color:#f7c948;margin-bottom:4px}.ttext{font-size:13.5px;line-height:1.9;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#16223d;border:1px solid #2a3b61;border-radius:15px;padding:11px 12px}
-.stat .n{font-size:20px;font-weight:900;color:#f7c948}
-.stat .l{font-size:11px;color:#93a5c9;margin-top:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:13px;padding:10px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s}
-.btn:active{transform:scale(.97)}
-.btn-gold{background:linear-gradient(135deg,#f7c948,#dfa71f);color:#1a1206}
-.btn-green{background:linear-gradient(135deg,#33d18f,#1ea26f);color:#04291b}
-.btn-red{background:linear-gradient(135deg,#ff7b7b,#dd4b4b);color:#3b0404}
-.btn-blue{background:linear-gradient(135deg,#54aaff,#2a7de1);color:#031936}
+.stat{background:#16223d;border:1px solid #2a3b61;border-radius:14px;padding:11px}
+.stat .n{font-size:20px;font-weight:bold;color:#f7c948}.stat .l{font-size:11px;color:#93a5c9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;padding:10px 14px;font:inherit;font-weight:bold;font-size:13.5px;cursor:pointer}
+.btn-gold{background:#f7c948;color:#1a1206}.btn-green{background:#38d996;color:#04291b}
+.btn-red{background:#ff6b6b;color:#3b0404}.btn-blue{background:#4da6ff;color:#031936}
 .btn-ghost{background:#1e2e52;color:#eef3ff;border:1px solid #2a3b61}
 .qactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qactions .btn{flex:1 1 auto}
-.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(247,201,72,.14);color:#f7c948;border:1px solid rgba(247,201,72,.35)}
-.bar{height:8px;background:#1e2e52;border-radius:99px;overflow:hidden;margin:6px 0}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#f7c948,#38d996);border-radius:99px}
-.qtext{font-size:17px;font-weight:700;line-height:2}
-.qlabel{font-size:11px;color:#93a5c9;margin-bottom:6px}
-.atext{font-size:14px;line-height:2;color:#c9f5df;background:rgba(56,217,150,.08);border:1px solid rgba(56,217,150,.3);border-radius:12px;padding:11px;margin:8px 0;white-space:pre-wrap}
-.item{background:#16223d;border:1px solid #2a3b61;border-radius:14px;padding:11px 12px;margin-bottom:9px;cursor:pointer}
-.itemq{font-weight:700;line-height:1.8;margin-bottom:6px}
-.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#93a5c9}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:#f7c94822;color:#f7c948;border:1px solid #f7c94844}
+.bar{height:8px;background:#1e2e52;border-radius:99px;overflow:hidden;margin:6px 0}.bar>i{display:block;height:100%;background:#f7c948}
+.qtext{font-size:17px;font-weight:bold;line-height:2}.qlabel{font-size:11px;color:#93a5c9;margin-bottom:6px}
+.atext{font-size:14px;line-height:2;color:#c9f5df;background:#38d99612;border:1px solid #38d99644;border-radius:12px;padding:11px;margin:8px 0;white-space:pre-wrap}
+.item{background:#16223d;border:1px solid #2a3b61;border-radius:14px;padding:11px;margin-bottom:9px;cursor:pointer}
+.itemq{font-weight:bold;line-height:1.8;margin-bottom:6px}.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#93a5c9}
 .empty{text-align:center;color:#93a5c9;padding:30px 10px}
-input,textarea,select{width:100%;background:#101a30;border:1px solid #2a3b61;border-radius:12px;padding:10px 12px;color:#eef3ff;font:inherit;font-size:14px;margin:4px 0 11px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:#f7c948}
+input,textarea,select{width:100%;background:#101a30;border:1px solid #2a3b61;border-radius:11px;padding:10px;color:#eef3ff;font:inherit;font-size:14px;margin:4px 0 10px;outline:none}
 label{font-size:12.5px;color:#93a5c9;display:block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:12px}
-.modal.hidden,.hidden{display:none!important}
-.modal-box{background:#101a30;border:1px solid #2a3b61;border-radius:22px;padding:16px;width:100%;max-width:520px;max-height:86vh;overflow:auto}
-.modal-box h3{margin:0 0 10px;color:#f7c948}
-.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(16px);background:#1f2c49;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:90}
-.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
-.ring{width:106px;height:106px;border-radius:50%;background:conic-gradient(#38d996 calc(var(--p)*1%),#1e2e52 0);display:grid;place-items:center;margin:0 auto}
-.ring-in{width:82px;height:82px;border-radius:50%;background:#101a30;display:grid;place-items:center;font-weight:900;font-size:19px}
-.chatbox{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;max-height:360px;overflow-y:auto}
-.bubble{max-width:90%;padding:11px 13px;border-radius:16px;line-height:1.9;font-size:13.5px;white-space:pre-wrap;word-break:break-word}
-.bubble.ai{background:#16223d;border:1px solid rgba(247,201,72,.4);align-self:flex-start}
-.bubble.me{background:linear-gradient(135deg,#2a7de1,#1b5fb8);color:#fff;align-self:flex-end}
+.modal{position:fixed;inset:0;background:#000b;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.hidden{display:none!important}
+.modal-box{background:#101a30;border:1px solid #2a3b61;border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:85vh;overflow:auto}
+.toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#1f2c49;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.3s;z-index:90}
+.toast.show{opacity:1}
+.ring{width:104px;height:104px;border-radius:50%;background:conic-gradient(#38d996 calc(var(--p)*1%),#1e2e52 0);display:grid;place-items:center;margin:0 auto}
+.ring-in{width:80px;height:80px;border-radius:50%;background:#101a30;display:grid;place-items:center;font-weight:bold;font-size:18px}
+.chatbox{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;max-height:340px;overflow-y:auto}
+.bubble{max-width:90%;padding:11px 13px;border-radius:15px;line-height:1.9;font-size:13.5px;white-space:pre-wrap}
+.bubble.ai{background:#16223d;border:1px solid #f7c94855;align-self:flex-start}
+.bubble.me{background:#2a7de1;color:#fff;align-self:flex-end}
 .qchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
-.qchips .btn{flex:0 0 auto;font-size:12px;padding:7px 11px}
+.qchips .btn{flex:0 0 auto;font-size:12px;padding:7px 10px}
 .aiinput{display:flex;gap:8px}.aiinput input{margin:0;flex:1}
-.timerbig{font-size:38px;font-weight:900;color:#f7c948;margin:8px 0}
+.timerbig{font-size:38px;font-weight:bold;color:#f7c948;margin:8px 0}
 .badge{background:#16223d;border:1px solid #2a3b61;border-radius:14px;padding:10px;text-align:center;font-size:11px}
-.badge.on{border-color:#f7c948;background:rgba(247,201,72,.12)}
-.badge .bi{font-size:22px;display:block;margin-bottom:4px}
+.badge.on{border-color:#f7c948;background:#f7c9481f}
 .catrow{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;margin-bottom:9px;font-size:12px}
-.catrow small{display:block;color:#93a5c9;font-size:10px}
 .cpct{text-align:left;color:#93a5c9;font-size:11px}
 </style>
 </head>
 <body>
-<div id="splash"><div><div class="sp-logo">📚</div><div class="sp-title">مُطالِع AI</div><div class="sp-sub">دستیار هوشمند طلبگی</div></div></div>
+<div id="splash"><div class="sp-logo">📚</div><div class="sp-title">مُطالِع AI</div><div class="sp-sub">دستیار هوشمند طلبگی</div></div>
 <header>
-<div class="logo">📚</div>
-<div><h1>مُطالِع AI</h1><div class="sub">استاد هوشمند آفلاین</div></div>
+<div class="logo">📚</div><div><h1>مُطالِع AI</h1><div class="sub">استاد هوشمند آفلاین</div></div>
 <div id="xpBadge" class="xp">سطح ۱ · ۰ XP</div>
 </header>
 <nav>
@@ -110,74 +90,102 @@ label{font-size:12.5px;color:#93a5c9;display:block}
 <div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
 <div id="toast" class="toast"></div>
 <script>
-const KEY='motale_v14',DAY=864e5,INTV={1:0,2:1,3:3,4:7,5:15,6:30},BOXL={1:'نو',2:'۱ روز',3:'۳ روز',4:'۱ هفته',5:'۲ هفته',6:'تثبیت'};
-let S,RV={q:[],i:0,rev:false},EX={on:false,q:[],i:0,rev:false,score:0,wrong:[]},PM={on:false,sec:1500,t:null},CHAT=[],QZ={on:false,list:[],i:0,score:0};
+var KEY='motale_v22', DAY=86400000;
+var INTV={1:0,2:1,3:3,4:7,5:15,6:30};
+var BOXL={1:'نو',2:'۱ روز',3:'۳ روز',4:'۱ هفته',5:'۲ هفته',6:'تثبیت'};
+var S, RV={q:[],i:0,rev:false}, EX={on:false,q:[],i:0,rev:false,score:0,wrong:[]}, PM={on:false,sec:1500,t:null}, CHAT=[], QZ={on:false,list:[],i:0,score:0};
+
+function storeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storeSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+
 function def(){return{cards:[],notes:[],log:[],streak:{last:null,count:0},xp:0,pomo:0,seed:false,set:{name:'',level:'',howzeh:'',goal:20,examDate:null,examTitle:'آزمون',onboarded:false}}}
-function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r),st=Object.assign(def(),d);st.set=Object.assign(def().set,d.set||{});return st}}catch(e){}return def()}
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function load(){try{var r=storeGet(KEY);if(r){var d=JSON.parse(r),st=Object.assign(def(),d);st.set=Object.assign(def().set,d.set||{});return st}}catch(e){}return def()}
+function save(){storeSet(KEY,JSON.stringify(S))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d])}
-function en(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
-function dkey(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function due(){const n=Date.now();return S.cards.filter(c=>!c.due||c.due<=n)}
-function acc(){let o=0,a=0;S.cards.forEach(c=>{o+=c.correct||0;a+=(c.correct||0)+(c.wrong||0)});return a?Math.round(o/a*100):null}
-function cats(){const s=new Set();S.cards.forEach(c=>c.cat&&s.add(c.cat));S.notes.forEach(n=>n.cat&&s.add(n.cat));return[...s]}
-function cstats(){const m={};S.cards.forEach(c=>{const k=c.cat||'عمومی';m[k]=m[k]||{cat:k,n:0,o:0,w:0};m[k].n++;m[k].o+=c.correct||0;m[k].w+=c.wrong||0});return Object.values(m).map(x=>Object.assign(x,{acc:(x.o+x.w)?Math.round(x.o/(x.o+x.w)*100):null}))}
-function streak(){const t=dkey(Date.now());if(S.streak.last===t)return;if(S.streak.last===dkey(Date.now()-DAY))S.streak.count++;else S.streak.count=1;S.streak.last=t}
+function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]})}
+function en(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})}
+function dkey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function due(){var n=Date.now();return S.cards.filter(function(c){return !c.due||c.due<=n})}
+function acc(){var o=0,a=0;S.cards.forEach(function(c){o+=c.correct||0;a+=(c.correct||0)+(c.wrong||0)});return a?Math.round(o/a*100):null}
+function cats(){var s={};S.cards.forEach(function(c){if(c.cat)s[c.cat]=1});S.notes.forEach(function(n){if(n.cat)s[n.cat]=1});return Object.keys(s)}
+function cstats(){var m={};S.cards.forEach(function(c){var k=c.cat||'عمومی';if(!m[k])m[k]={cat:k,n:0,o:0,w:0};m[k].n++;m[k].o+=c.correct||0;m[k].w+=c.wrong||0});return Object.keys(m).map(function(k){var x=m[k];x.acc=(x.o+x.w)?Math.round(x.o/(x.o+x.w)*100):null;return x})}
+function streak(){var t=dkey(Date.now());if(S.streak.last===t)return;if(S.streak.last===dkey(Date.now()-DAY))S.streak.count++;else S.streak.count=1;S.streak.last=t}
 function xp(n){S.xp=(S.xp||0)+n;updXP()}
-function updXP(){const l=Math.floor((S.xp||0)/100)+1,b=document.getElementById('xpBadge');if(b)b.textContent='سطح '+fa(l)+' · '+fa(S.xp||0)+' XP'}
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function updXP(){var l=Math.floor((S.xp||0)/100)+1,b=document.getElementById('xpBadge');if(b)b.textContent='سطح '+fa(l)+' · '+fa(S.xp||0)+' XP'}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('show')},2200)}
 function modal(h){document.getElementById('modalBox').innerHTML=h;document.getElementById('modal').classList.remove('hidden')}
 function closeM(){document.getElementById('modal').classList.add('hidden')}
-document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
-const KB=[
-{k:['تصور','تصدیق'],t:'فرق تصور و تصدیق',d:'تصور: صورت ذهنی بدون حکم (مثل مفهوم انسان).\nتصدیق: حکم به نسبت میان دو تصور (مثل انسان حیوان است).',n:'در منطق ادراکات حصولی دو قسم‌اند: تصور و تصدیق.',e:'«انسان» تصور است؛ «انسان ناطق است» تصدیق است.'},
-{k:['حد','رسم','تعریف'],t:'حد و رسم',d:'حد: تعریف به جنس و فصل (ذاتیات).\nرسم: تعریف به اعراض و لوازم (مثل خندان).',n:'حد کامل‌ترین تعریف است.',e:'انسان: حیوان + ناطق = حد تام.'},
-{k:['کلیات خمس','جنس','فصل','نوع'],t:'کلیات خمس',d:'جنس (حیوان)، فصل (ناطق)، نوع (انسان)، عرض عام (متحرک)، عرض خاص (خندان).',n:'در حد تام جنس و فصل به کار می‌رود.'},
-{k:['قیاس','استقراء','تمثیل'],t:'اقسام استدلال',d:'قیاس: کلی به جزئی.\nاستقراء: جزئی به کلی.\nتمثیل: تشبیه جزئی به جزئی.',n:'قیاس یقین‌آورترین شکل استدلال است.'},
+
+var KB=[
+{k:['تصور','تصدیق'],t:'فرق تصور و تصدیق',d:'تصور: صورت ذهنی بدون حکم (مثل مفهوم انسان).\nتصدیق: حکم به نسبت میان دو تصور (مثل انسان حیوان است).',n:'در منطق ادراکات حصولی دو قسم‌اند: تصور و تصدیق.'},
+{k:['حد','رسم','تعریف'],t:'حد و رسم',d:'حد: تعریف به جنس و فصل.\nرسم: تعریف به اعراض و لوازم (مثل خندان).',n:'حد کامل‌ترین تعریف است.'},
 {k:['وضع','استعمال'],t:'وضع و استعمال',d:'وضع: تخصیص لفظ برای معنا.\nاستعمال: به‌کاربردن لفظ برای تفهیم.',n:'وضع مقدم بر استعمال است.'},
-{k:['مقدمه واجب','ملازمه'],t:'مقدمه واجب',d:'نزاع در ملازمه وجوب ذی‌المقدمه و مقدمه است.\nقول حق: ملازمه عقلی است.',n:'مقدمه داخلی (جزء) و خارجی.'},
-{k:['عام','خاص','مطلق','مقید'],t:'عام و خاص و مطلق و مقید',d:'عام شامل همه افراد؛ خاص محدود.\nمطلق بدون قید؛ مقید همراه قید.',n:'تخصیص عام به خاص و تقیید مطلق به مقید.'},
+{k:['مقدمه واجب','ملازمه'],t:'مقدمه واجب',d:'نزاع در ملازمه وجوب ذی‌المقدمه و مقدمه است.\nقول حق: ملازمه عقلی است.',n:'مقدمه داخلی و خارجی.'},
+{k:['عام','خاص','مطلق','مقید'],t:'عام و خاص',d:'عام شامل همه افراد؛ خاص محدود.\nمطلق بدون قید؛ مقید با قید.',n:'تخصیص عام به خاص.'},
 {k:['اصول عملیه','برائت','احتیاط','تخییر','استصحاب'],t:'اصول عملیه',d:'برائت، احتیاط، تخییر، استصحاب.',n:'استصحاب اصل محرز است.'},
-{k:['وضو','طهارت','غسل','تیمم'],t:'احکام طهارت',d:'وضو، غسل، تیمم؛ طهارت شرط نماز است.',n:'ترتیب و موالات در وضو واجب است.'},
+{k:['وضو','طهارت','غسل','تیمم'],t:'طهارت',d:'وضو، غسل، تیمم؛ طهارت شرط نماز است.',n:'ترتیب و موالات در وضو واجب است.'},
 {k:['نماز','ارکان نماز'],t:'نماز',d:'ارکان: نیت، تکبیرة‌الاحرام، قیام، رکوع، سجود.',n:'رکن اگر سهواً کم/زیاد شود باطل است.'},
-{k:['تقليد','مرجع تقلید','اجتهاد'],t:'تقليد',d:'رجوع به مجتهد جامع‌الشرایط: اجتهاد، عدالت، شیعه اثناعشری.',n:'در مسائل اختلافی نظر مرجع خود.'},
-{k:['باب افعال','ثلاثی مزید','صرف'],t:'باب‌های ثلاثی مزید',d:'افعال: تعدیه (أکرمَ).\nتفعیل: کثرت (علّمَ).\nمفاعله: مشارکت.\nتفاعل: مطاوعه.',n:'مصدر اِفعال «إفعال» است.'},
-{k:['مبتدا','خبر','فاعل','مفعول'],t:'ارکان جمله',d:'مبتدا و خبر (مرفوع)؛ فاعل (مرفوع)؛ مفعول‌به (منصوب).',n:'جمله اسمیه و فعلیه.'},
+{k:['باب افعال','صرف'],t:'باب افعال',d:'غالباً برای تعدیه؛ مثل أکرمَ.',n:'مصدرش اِفعال است.'},
 {k:['توحید','نبوت','امامت','معاد','عدل'],t:'اصول دین',d:'توحید، عدل، نبوت، امامت، معاد.',n:'امامیه هر پنج اصل را قبول دارد.'},
-{k:['روش مطالعه','مرور','لایتنر','پومودورو'],t:'روش مطالعه',d:'پومودورو ۲۵ دقیقه؛ خلاصه‌نویسی؛ تبدیل به سوال؛ مرور فاصله‌دار: ۱۰ دقیقه، ۱ روز، ۳ روز، ۱ هفته، ۲ هفته، ۱ ماه.',n:'هر جلسه با یک کارت یا فیش تمام شود.'}
+{k:['روش مطالعه','مرور','لایتنر','پومودورو'],t:'روش مطالعه',d:'پومودورو ۲۵ دقیقه؛ خلاصه‌نویسی؛ مرور فاصله‌دار: ۱۰ دقیقه، ۱ روز، ۳ روز، ۱ هفته، ۲ هفته، ۱ ماه.',n:'هر جلسه با یک کارت یا فیش تمام شود.'}
 ];
+
 function norm(s){return String(s||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآا]/g,'ا').replace(/[ًٌٍَُِّْ]/g,'').replace(/[؟?!.,،؛:\-()"']/g,' ').replace(/\s+/g,' ').trim()}
-function kbSearch(q){const nq=norm(q),ws=nq.split(' ').filter(w=>w.length>2);let best=null,bs=0;for(const it of KB){let sc=0;for(const k of it.k){const nk=norm(k);if(nq.includes(nk))sc+=5;else if(nk.includes(nq)&&nq.length>3)sc+=3}for(const w of ws){if(it.k.some(k=>norm(k).includes(w)))sc+=2;if(norm(it.d).includes(w))sc+=1;if(norm(it.t).includes(w))sc+=2}if(sc>bs){bs=sc;best=it}}return bs>=3?best:null}
-function summarize(t){const c=String(t||'').trim();if(!c)return 'متنی برای خلاصه‌سازی نیست.';const ss=c.split(/[.!؟!\n؛]+/).map(x=>x.trim()).filter(x=>x.length>10);if(ss.length<=2)return '📌 خلاصه:\n• '+c;const stop=['از','به','در','با','که','این','آن','را','برای','است','می','شود','یک','و','یا','تا','بر'];const f={};c.replace(/[^\u0600-\u06FF\s]/g,' ').split(/\s+/).forEach(w=>{if(w.length>2&&!stop.includes(w))f[w]=(f[w]||0)+1});const kw=Object.keys(f).sort((a,b)=>f[b]-f[a]).slice(0,10);const sc=ss.map((s,i)=>({s,i,v:kw.reduce((a,k)=>a+(s.includes(k)?1:0),0)+s.length/200}));sc.sort((a,b)=>b.v-a.v);return '📌 خلاصه هوشمند:\n'+sc.slice(0,4).sort((a,b)=>a.i-b.i).map(x=>'• '+x.s).join('\n')}
-function plan(){const d=due().length,ex=S.set.examDate?Math.ceil((S.set.examDate-Date.now())/DAY):null,cs=cstats().filter(c=>c.acc!==null).sort((a,b)=>a.acc-b.acc);let o='📅 برنامه مطالعاتی امروز:\n';if(!S.cards.length)return o+'۱) از درس امروز ۳ کارت بساز.\n۲) یک جلسه ۲۵ دقیقه‌ای تمرکز بزن.\n۳) یک فیش کوتاه بنویس.';o+='۱) '+fa(d||Math.min(10,S.cards.length))+' کارت مرور کن.\n';if(cs.length)o+='۲) دسته «'+cs[0].cat+'» (دقت '+(cs[0].acc===null?'—':fa(cs[0].acc)+'٪')+') را دوباره بخوان و ۲ کارت بساز.\n';else o+='۲) از فیش‌های امروز ۲ کارت بساز.\n';if(ex!==null&&ex>0)o+='۳) '+fa(ex)+' روز تا امتحان مانده.\n';else o+='۳) یک آزمون ۵ سوالی بزن.\n';return o+'۴) بعد از مرور، ۲۵ دقیقه پومودورو و ۵ دقیقه استراحت.'}
-function greetMsg(){const n=S.set.name;let m='سلام'+(n?' '+n+' عزیز':'')+'! 👋\nمن استاد هوشمند مُطالِع هستم و کاملاً آفلاین کار می‌کنم.\n';if(!n)m+='اول اسمت رو بگو (مثلاً «اسمم محمد است»).\n';if(S.set.level)m+='پایه '+fa(S.set.level)+' طلبگی هستی. ';m+='\nمی‌تونم:\n• توضیح دروس (منطق، اصول، فقه، عربی، کلام)\n• خلاصه‌سازی فیش‌ها\n• ساخت کارت و سوال از فیش‌ها\n• برنامه مطالعاتی روزانه\n• آزمون شفاهی از کارت‌ها';return m}
-function startQuiz(n){const pool=S.cards.slice().sort(()=>Math.random()-.5).slice(0,n||5);if(!pool.length)return 'اول چند کارت بساز تا ازت امتحان بگیرم 😊';QZ={on:true,list:pool,i:0,score:0};return '🎯 آزمون شروع شد ('+fa(pool.length)+' سؤال).\n\nسؤال ۱:\n'+pool[0].q+'\n\nاگر بلد بودی بگو «بلد بودم»، وگرنه بگو «نمی‌دونم».'}
-function quizAnswer(txt){const t=norm(txt),c=QZ.list[QZ.i];const neg=/(نمی|نیستم|بلد نیستم|نمی دونم|نمیدونم)/.test(t);const ok=!neg&&/(بلد|می دونم|میدونم|آره|بله|درست)/.test(t);let out='';if(ok){QZ.score++;c.correct=(c.correct||0)+1;c.box=Math.min(6,(c.box||1)+1);c.due=Date.now()+(INTV[c.box]||0)*DAY;out='✅ آفرین! درست بود.\n'}else{c.wrong=(c.wrong||0)+1;c.box=1;c.due=Date.now()+600000;out='❌ اشکالی نداره. جواب درست:\n'+c.a+'\n'}S.log.push({t:Date.now(),ok:ok});streak();save();QZ.i++;if(QZ.i>=QZ.list.length){QZ.on=false;const n=QZ.list.length,pct=Math.round(QZ.score/n*100);return out+'\n🏁 آزمون تمام شد! نمره: '+fa(QZ.score)+' از '+fa(n)+' ('+fa(pct)+'٪)'}return out+'\n➡️ سؤال '+fa(QZ.i+1)+' از '+fa(QZ.list.length)+':\n'+QZ.list[QZ.i].q}
+function kbSearch(q){var nq=norm(q),ws=nq.split(' ').filter(function(w){return w.length>2}),best=null,bs=0;for(var i=0;i<KB.length;i++){var it=KB[i],sc=0;for(var j=0;j<it.k.length;j++){var nk=norm(it.k[j]);if(nq.indexOf(nk)>=0)sc+=5;else if(nk.indexOf(nq)>=0&&nq.length>3)sc+=3}for(var w=0;w<ws.length;w++){for(var j=0;j<it.k.length;j++){if(norm(it.k[j]).indexOf(ws[w])>=0)sc+=2}if(norm(it.d).indexOf(ws[w])>=0)sc+=1;if(norm(it.t).indexOf(ws[w])>=0)sc+=2}if(sc>bs){bs=sc;best=it}}return bs>=3?best:null}
+
+function summarize(t){var c=String(t||'').trim();if(!c)return 'متنی برای خلاصه‌سازی نیست.';var ss=c.split(/[.!؟!\n؛]+/).map(function(x){return x.trim()}).filter(function(x){return x.length>10});if(ss.length<=2)return '📌 خلاصه:\n• '+c;var stop=['از','به','در','با','که','این','آن','را','برای','است','می','شود','یک','و','یا','تا','بر'],f={};c.replace(/[^\u0600-\u06FF\s]/g,' ').split(/\s+/).forEach(function(w){if(w.length>2&&stop.indexOf(w)<0)f[w]=(f[w]||0)+1});var kw=Object.keys(f).sort(function(a,b){return f[b]-f[a]}).slice(0,10);var sc=ss.map(function(s,i){return {s:s,i:i,v:kw.reduce(function(a,k){return a+(s.indexOf(k)>=0?1:0)},0)+s.length/200}});sc.sort(function(a,b){return b.v-a.v});return '📌 خلاصه هوشمند:\n'+sc.slice(0,4).sort(function(a,b){return a.i-b.i}).map(function(x){return '• '+x.s}).join('\n')}
+
+function plan(){var d=due().length,ex=S.set.examDate?Math.ceil((S.set.examDate-Date.now())/DAY):null,cs=cstats().filter(function(c){return c.acc!==null}).sort(function(a,b){return a.acc-b.acc});var o='📅 برنامه مطالعاتی امروز:\n';if(!S.cards.length)return o+'۱) از درس امروز ۳ کارت بساز.\n۲) یک جلسه ۲۵ دقیقه‌ای تمرکز بزن.\n۳) یک فیش کوتاه بنویس.';o+='۱) '+fa(d||Math.min(10,S.cards.length))+' کارت مرور کن.\n';if(cs.length)o+='۲) دسته «'+cs[0].cat+'» (دقت '+(cs[0].acc===null?'—':fa(cs[0].acc)+'٪')+') را دوباره بخوان و ۲ کارت بساز.\n';else o+='۲) از فیش‌های امروز ۲ کارت بساز.\n';if(ex!==null&&ex>0)o+='۳) '+fa(ex)+' روز تا امتحان مانده.\n';else o+='۳) یک آزمون ۵ سوالی بزن.\n';return o+'۴) بعد از مرور، ۲۵ دقیقه پومودورو و ۵ دقیقه استراحت.'}
+
+function greetMsg(){var n=S.set.name;var m='سلام'+(n?' '+n+' عزیز':'')+'! 👋\nمن استاد هوشمند مُطالِع هستم و کاملاً آفلاین کار می‌کنم.\n';if(!n)m+='اول اسمت رو بگو (مثلاً «اسمم محمد است»).\n';if(S.set.level)m+='پایه '+fa(S.set.level)+' طلبگی هستی. ';m+='\nمی‌تونم:\n• توضیح دروس (منطق، اصول، فقه، عربی، کلام)\n• خلاصه‌سازی فیش‌ها\n• ساخت کارت و سوال از فیش‌ها\n• برنامه مطالعاتی روزانه\n• آزمون شفاهی از کارت‌ها';return m}
+
+function startQuiz(n){var pool=S.cards.slice().sort(function(){return Math.random()-.5}).slice(0,n||5);if(!pool.length)return 'اول چند کارت بساز تا ازت امتحان بگیرم 😊';QZ={on:true,list:pool,i:0,score:0};return '🎯 آزمون شروع شد ('+fa(pool.length)+' سؤال).\n\nسؤال ۱:\n'+pool[0].q+'\n\nاگر بلد بودی بگو «بلد بودم»، وگرنه بگو «نمی‌دونم».'}
+
+function quizAnswer(txt){var t=norm(txt),c=QZ.list[QZ.i];var neg=/(نمی|نیستم|بلد نیستم|نمی دونم|نمیدونم)/.test(t);var ok=!neg&&/(بلد|می دونم|میدونم|آره|بله|درست)/.test(t);var out='';if(ok){QZ.score++;c.correct=(c.correct||0)+1;c.box=Math.min(6,(c.box||1)+1);c.due=Date.now()+(INTV[c.box]||0)*DAY;out='✅ آفرین! درست بود.\n'}else{c.wrong=(c.wrong||0)+1;c.box=1;c.due=Date.now()+600000;out='❌ اشکالی نداره. جواب درست:\n'+c.a+'\n'}S.log.push({t:Date.now(),ok:ok});streak();save();QZ.i++;if(QZ.i>=QZ.list.length){QZ.on=false;var n=QZ.list.length,pct=Math.round(QZ.score/n*100);return out+'\n🏁 آزمون تمام شد! نمره: '+fa(QZ.score)+' از '+fa(n)+' ('+fa(pct)+'٪)'}return out+'\n➡️ سؤال '+fa(QZ.i+1)+' از '+fa(QZ.list.length)+':\n'+QZ.list[QZ.i].q}
+
 function aiReply(q){
   if(QZ.on){if(/توقف|بیخیال|لغو/.test(norm(q))){QZ.on=false;return 'باشه، آزمون لغو شد.'}return quizAnswer(q)}
-  const nq=norm(q);
-  const nm=q.match(/(?:اسمم|اسم من|نامم|نام من)\s+([^\s]+)/);
+  var nq=norm(q);
+  var nm=q.match(/(?:اسمم|اسم من|نامم|نام من)\s+([^\s]+)/);
   if(nm){S.set.name=nm[1].replace(/(است|هستم|ام|ای)$/,'');save();return 'خوشحالم '+S.set.name+' عزیز! 🌿 اسمت ثبت شد.\nبگو پایه چند طلبگی هستی (مثلاً «پایه ۹ هستم»).'}
-  const lv=q.match(/پایه\s*([۰-۹0-9]+)/);
+  var lv=q.match(/پایه\s*([۰-۹0-9]+)/);
   if(lv){S.set.level=en(lv[1]);save();return 'عالی! پایه '+fa(S.set.level)+' ثبت شد 📚\nچه درسی کار کنیم؟ منطق، اصول، فقه، عربی یا کلام؟'}
   if(/سلام|درود|خوبی|چطوری|صبح بخیر|شب بخیر/.test(nq))return greetMsg();
   if(/امتحان بگیر|آزمون بگیر|از من بپرس|شروع آزمون/.test(nq))return startQuiz(5);
-  if(/خلاصه|جمع بندی|جمع‌بندی/.test(nq)){const rest=q.replace(/خلاصه|جمع بندی|جمع‌بندی|کن|بده|از|فیش ها|فیش‌ها|فیشهایم/g,' ').trim();const src=rest.length>12?rest:S.notes.map(n=>n.title+': '+n.content).join('\n');return src?summarize(src):'اول یک فیش یا متن بنویس تا خلاصه کنم.'}
+  if(/خلاصه|جمع بندی|جمع‌بندی/.test(nq)){var rest=q.replace(/خلاصه|جمع بندی|جمع‌بندی|کن|بده|از|فیش ها|فیش‌ها|فیشهایم/g,' ').trim();var src=rest.length>12?rest:S.notes.map(function(n){return n.title+': '+n.content}).join('\n');return src?summarize(src):'اول یک فیش یا متن بنویس تا خلاصه کنم.'}
   if(/برنامه|چیکار|چی بخونم|امروز/.test(nq))return plan();
   if(/وضعیت|آمار|ضعف|چطور پیش/.test(nq)){
-    const a=acc(),d=due().length,cs=cstats().sort((x,y)=>(x.acc||0)-(y.acc||0));
-    let o='📊 وضعیت:\n• کل کارت‌ها: '+fa(S.cards.length)+'\n• آماده مرور: '+fa(d)+'\n• دقت کلی: '+(a===null?'—':fa(a)+'٪')+'\n• زنجیره: '+fa(S.streak.count)+' روز\n';
+    var a=acc(),d=due().length,cs=cstats().sort(function(x,y){return (x.acc||0)-(y.acc||0)});
+    var o='📊 وضعیت:\n• کل کارت‌ها: '+fa(S.cards.length)+'\n• آماده مرور: '+fa(d)+'\n• دقت کلی: '+(a===null?'—':fa(a)+'٪')+'\n• زنجیره: '+fa(S.streak.count)+' روز\n';
     if(cs.length)o+='• ضعیف‌ترین: «'+cs[0].cat+'» ('+(cs[0].acc===null?'—':fa(cs[0].acc)+'٪')+')\n';
     return o+'\n'+plan();
   }
-  if(/سوال بساز|کارت بساز|از فیش/.test(nq)){const src=S.notes.map(n=>n.title+': '+n.content).join('\n');const lines=src.split(/\n+/).map(l=>l.trim()).filter(l=>l.length>10),gen=[];lines.forEach(l=>{const m=l.match(/^(.{4,60}?)[:：\-–—]\s*(.+)$/);if(m)gen.push({q:m[1].trim()+' چیست؟',a:m[2].trim(),cat:'عمومی'})});if(gen.length){gen.forEach(g=>S.cards.push({id:uid(),q:g.q,a:g.a,cat:g.cat,box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()}));save();xp(gen.length*5);return '✅ '+fa(gen.length)+' کارت از فیش‌هایت ساختم.'}return 'در فیش‌ها الگوی «عنوان: توضیح» پیدا نکردم.'}
+  if(/سوال بساز|کارت بساز|از فیش/.test(nq)){var src=S.notes.map(function(n){return n.title+': '+n.content}).join('\n');var lines=src.split(/\n+/).map(function(l){return l.trim()}).filter(function(l){return l.length>10});var gen=[];lines.forEach(function(l){var m=l.match(/^(.{4,60}?)[:：\-–—]\s*(.+)$/);if(m)gen.push({q:m[1].trim()+' چیست؟',a:m[2].trim(),cat:'عمومی'})});if(gen.length){gen.forEach(function(g){S.cards.push({id:uid(),q:g.q,a:g.a,cat:g.cat,box:1,due:Date.now(),correct:0,wrong:0,created:Date.now()})});save();xp(gen.length*5);return '✅ '+fa(gen.length)+' کارت از فیش‌هایت ساختم.'}return 'در فیش‌ها الگوی «عنوان: توضیح» پیدا نکردم.'}
   if(/انگیزه|خسته|نمی\s*تونم|سخته|حوصله/.test(nq))return '💪 «العلم نور»؛ هر ۲۵ دقیقه تمرکز از ۳ ساعت پراکنده بهتره.';
-  const found=kbSearch(q);
-  if(found)return '📖 '+found.t+'\n\n'+found.d+'\n\n💡 '+found.n+(found.e?'\n\n🌰 '+found.e:'');
-  const kws=nq.split(' ').filter(w=>w.length>2);let bc=null,bs=0;
-  S.cards.forEach(c=>{const t=norm(c.q+' '+c.a+' '+c.cat);const sc=kws.reduce((a,k)=>a+(t.includes(k)?2:0),0);if(sc>bs){bs=sc;bc={c}}});
-  S.notes.forEach(n=>{const t=norm(n.title+' '+n.content+' '+n.cat);const sc=kws.reduce((a,k)=>a+(t.includes(k)?1.5:0),0);if(sc>bs){bs=sc;bc={n}}});
+  var found=kbSearch(q);
+  if(found)return '📖 '+found.t+'\n\n'+found.d+'\n\n💡 '+found.n;
+  var kws=nq.split(' ').filter(function(w){return w.length>2}),bc=null,bs=0;
+  S.cards.forEach(function(c){var t=norm(c.q+' '+c.a+' '+c.cat);var sc=kws.reduce(function(a,k){return a+(t.indexOf(k)>=0?2:0)},0);if(sc>bs){bs=sc;bc={c:c}}});
+  S.notes.forEach(function(n){var t=norm(n.title+' '+n.content+' '+n.cat);var sc=kws.reduce(function(a,k){return a+(t.indexOf(k)>=0?1.5:0)},0);if(sc>bs){bs=sc;bc={n:n}}});
   if(bs>=2)return bc.n?('📄 در فیش «'+bc.n.title+'»:\n\n'+bc.n.content):('📖 در کارت‌ها:\n\nپرسش: '+bc.c.q+'\nپاسخ: '+bc.c.a);
-  const near=KB.find(x=>x.k.some(k=>kws.some(w=>norm(k).i
+  return '🧠 برای «'+q+'» پاسخ مستقیم پیدا نکردم.\nموضوع را در «فیش‌ها» با قالب «عنوان: توضیح» ذخیره کن یا درباره منطق، اصول، فقه، عربی، کلام بپرس.';
+}
+
+function askAI(raw){var q=String(raw||'').trim();if(!q)return;CHAT.push({who:'me',text:q});CHAT.push({who:'ai',text:aiReply(q)});renderAI()}
+function sendAI(){var i=document.getElementById('aiQ');if(!i)return;var v=i.value.trim();i.value='';askAI(v)}
+
+function renderAI(){
+  var el=document.getElementById('tab-ai');
+  var bubbles=CHAT.length?CHAT.map(function(m){return '<div class="bubble '+(m.who==='me'?'me':'ai')+'">'+esc(m.text)+'</div>'}).join(''):'<div class="bubble ai">'+esc(greetMsg())+'</div>';
+  el.innerHTML='<div class="card hero"><div class="av">🧠</div><div><div class="tname">استاد هوشمند مُطالِع</div><div class="ttext">⚡ آفلاین '+(S.set.name?'· سلام '+esc(S.set.name)+' عزیز!':'')+'</div></div></div>'+
+  '<div class="qchips">'+
+  '<button class="btn btn-ghost" onclick="askAI(\'برنامه امروز چیست؟\')">📅 برنامه امروز</button>'+
+  '<button class="btn btn-ghost" onclick="askAI(\'از فیش‌هایم خلاصه کن\')">📝 خلاصه فیش‌ها</button>'+
+  '<button class="btn btn-ghost" onclick="askAI(\'از فیش‌هایم سوال بساز\')">❓ سوال‌ساز</button>'+
+  '<button class="btn btn-ghost" onclick="askAI(\'از من امتحان بگیر\')">🎯 آزمون شفاهی</button>'+
+  '<button class="btn btn-ghost" onclick="askAI(\'فرق تصور و تصدیق چیست؟\')">📖 تصور و تصدیق</button>'+
+  '<button class="btn btn-ghost" onclick="askAI(\'وضعیت و نقاط ضعفی من چیست؟\')">📊 تحلیل ضعف‌ها</button>'+
+  '</div>'+
+  '<div class="card"><div class="chatbox" id="chatBox">'+bubbles+'</div><div class="aiinput"><input id="aiQ" placeholder="سوال درسی بپرس..." onkeydown="if(event.key===\'Enter\'){sendAI()}"><button class="btn btn-gold" onclick="sendAI()">ارسال</button></div><div class="qactions"><button class="btn btn-ghost" onclick="CHAT=[];renderAI()">🧹 پاک کردن چت</button></div></div>';
+  var cb=document.getElementById('chatBox');if(cb)
