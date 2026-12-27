@@ -19,7 +19,7 @@ jobs:
             keytool -genkeypair -keystore keystore.jks -alias motale -keyalg RSA -keysize 2048 -validity 10000 -storepass motale123 -keypass motale123 -dname "CN=Motale,O=Motale,C=IR"
           fi
 
-      - name: Build APK v2.4
+      - name: Build APK
         run: |
           python3 - << 'PY'
           import os, struct, zlib
@@ -28,176 +28,74 @@ jobs:
           os.makedirs('app/assets', exist_ok=True)
           os.makedirs('app/res/drawable', exist_ok=True)
 
-          html = r'''<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مطالع AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,sans-serif;background:#0b1220;color:#eef3ff;font-size:14px}
-#sp{position:fixed;inset:0;z-index:99;background:#0b1220;display:flex;align-items:center;justify-content:center;flex-direction:column;animation:spOut .5s 1.2s forwards}
-@keyframes spOut{to{opacity:0;visibility:hidden}}
-.sp1{font-size:64px}.sp2{font-size:24px;font-weight:bold;color:#f7c948;margin-top:8px}
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0b1220ee;border-bottom:1px solid #2a3b61}
-h1{margin:0;font-size:16px;color:#f7c948}
-.sub{font-size:11px;color:#93a5c9}
-.xp{margin-right:auto;font-size:11px;background:#f7c94822;border:1px solid #f7c94866;color:#f7c948;padding:4px 9px;border-radius:99px}
-nav{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:#0b1220aa;position:sticky;top:52px;z-index:20}
-.tab{flex:0 0 auto;padding:7px 12px;border-radius:99px;border:1px solid #2a3b61;background:#16223d;color:#93a5c9;font:inherit;font-size:12px}
-.tab.on{background:#f7c948;color:#1a1206;font-weight:bold;border-color:transparent}
-main{padding:12px 12px 80px;max-width:760px;margin:0 auto}
-.panel{display:none}.panel.on{display:block}
-.card{background:#16223d;border:1px solid #2a3b61;border-radius:15px;padding:12px;margin-bottom:10px}
-.row{display:flex;gap:8px;align-items:center}
-.av{font-size:26px;background:#f7c94822;border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center}
-.tname{font-weight:bold;color:#f7c948;margin-bottom:4px}
-.ttext{font-size:13px;line-height:1.8;margin-bottom:8px;white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.stat{background:#16223d;border:1px solid #2a3b61;border-radius:13px;padding:10px}
-.stat .n{font-size:19px;font-weight:bold;color:#f7c948}
-.stat .l{font-size:11px;color:#93a5c9}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:9px 13px;font:inherit;font-weight:bold;font-size:13px;cursor:pointer}
-.bg{background:#f7c948;color:#1a1206}
-.bgreen{background:#38d996;color:#04291b}
-.bred{background:#ff6b6b;color:#3b0404}
-.bblue{background:#4da6ff;color:#031936}
-.bghost{background:#1e2e52;color:#eef3ff;border:1px solid #2a3b61}
-.qa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.qa .btn{flex:1 1 auto}
-.chip{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:#f7c94822;color:#f7c948;border:1px solid #f7c94844}
-.bar{height:7px;background:#1e2e52;border-radius:99px;overflow:hidden;margin:5px 0}
-.bar i{display:block;height:100%;background:#f7c948}
-.q{font-size:16px;font-weight:bold;line-height:1.9}
-.a{font-size:13px;line-height:1.9;color:#c9f5df;background:#38d99612;border:1px solid #38d99644;border-radius:11px;padding:10px;margin:7px 0;white-space:pre-wrap}
-.item{background:#16223d;border:1px solid #2a3b61;border-radius:13px;padding:10px;margin-bottom:8px;cursor:pointer}
-.iq{font-weight:bold;line-height:1.7;margin-bottom:5px}
-.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#93a5c9}
-input,textarea,select{width:100%;background:#101a30;border:1px solid #2a3b61;border-radius:10px;padding:9px;color:#eef3ff;font:inherit;font-size:13px;margin:4px 0 9px}
-label{font-size:12px;color:#93a5c9;display:block}
-.modal{position:fixed;inset:0;background:#000b;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:10px}
-.hide{display:none!important}
-.mbox{background:#101a30;border:1px solid #2a3b61;border-radius:18px;padding:14px;width:100%;max-width:500px;max-height:85vh;overflow:auto}
-.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;max-height:320px;overflow-y:auto}
-.bb{max-width:90%;padding:10px 12px;border-radius:14px;line-height:1.8;font-size:13px;white-space:pre-wrap}
-.bb.ai{background:#16223d;border:1px solid #f7c94855;align-self:flex-start}
-.bb.me{background:#2a7de1;color:#fff;align-self:flex-end}
-.qchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px;margin-bottom:7px}
-.qchips .btn{flex:0 0 auto;font-size:11px;padding:6px 9px}
-.ain{display:flex;gap:6px}.ain input{margin:0;flex:1}
-.tbig{font-size:34px;font-weight:bold;color:#f7c948;text-align:center;margin:6px 0}
-</style>
-</head>
-<body>
-<div id="sp"><div class="sp1">📚</div><div class="sp2">مطالع AI</div></div>
-<header><div style="font-size:22px">📚</div><div><h1>مطالع AI</h1><div class="sub">استاد هوشمند آفلاین</div></div><div id="xp" class="xp">سطح ۱ · ۰ XP</div></header>
-<nav>
-<button class="tab on" data-t="dash">🏠 خانه</button>
-<button class="tab" data-t="ai">🧠 استاد</button>
-<button class="tab" data-t="rev">🔁 مرور</button>
-<button class="tab" data-t="cards">🗂 کارت‌ها</button>
-<button class="tab" data-t="exam">📝 آزمون</button>
-<button class="tab" data-t="notes">📄 فیش‌ها</button>
-<button class="tab" data-t="stats">📊 آمار</button>
-<button class="tab" data-t="set">⚙️ تنظیمات</button>
-</nav>
-<main>
-<div id="p-dash" class="panel on"></div>
-<div id="p-ai" class="panel"></div>
-<div id="p-rev" class="panel"></div>
-<div id="p-cards" class="panel"></div>
-<div id="p-exam" class="panel"></div>
-<div id="p-notes" class="panel"></div>
-<div id="p-stats" class="panel"></div>
-<div id="p-set" class="panel"></div>
-</main>
-<div id="mod" class="modal hide"><div class="mbox" id="mbox"></div></div>
-<script>
-var KEY='motale_v24',DAY=86400000,INTV={1:0,2:1,3:3,4:7,5:15,6:30},BOXL={1:'نو',2:'۱ روز',3:'۳ روز',4:'۱ هفته',5:'۲ هفته',6:'تثبیت'};
-var MEM={},S,RV={q:[],i:0,rev:0},EX={on:0,q:[],i:0,rev:0,sc:0,wr:[]},PM={on:0,sec:1500,t:0},CHAT=[],QZ={on:0,l:[],i:0,sc:0};
+          # کپی کردن فایل HTML از مخزن به پوشه assets
+          if os.path.exists('index.html'):
+              import shutil
+              shutil.copy('index.html', 'app/assets/index.html')
+          else:
+              print("ERROR: index.html not found in repository root!")
 
-function gs(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]||null}}
-function ss(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}}
-function def(){return{cards:[],notes:[],log:[],streak:{last:null,count:0},xp:0,pomo:0,seed:0,set:{name:'',level:'',goal:20,examDate:null,examTitle:'آزمون',onb:0}}}
-function load(){try{var r=gs(KEY);if(r){var d=JSON.parse(r),s=def(),k;for(k in d)if(d.hasOwnProperty(k))s[k]=d[k];if(!s.set)s.set=def().set;return s}}catch(e){}return def()}
-function save(){ss(KEY,JSON.stringify(S))}
-function uid(){return Date.now().toString(36)+Math.floor(Math.random()*1000)}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d]})}
-function en(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})}
-function dkey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function due(){var n=Date.now(),r=[];for(var i=0;i<S.cards.length;i++){var c=S.cards[i];if(!c.due||c.due<=n)r.push(c)}return r}
-function acc(){var o=0,a=0;for(var i=0;i<S.cards.length;i++){var c=S.cards[i];o+=c.correct||0;a+=(c.correct||0)+(c.wrong||0)}return a?Math.round(o/a*100):null}
-function cats(){var m={},i;for(i=0;i<S.cards.length;i++)if(S.cards[i].cat)m[S.cards[i].cat]=1;for(i=0;i<S.notes.length;i++)if(S.notes[i].cat)m[S.notes[i].cat]=1;var r=[];for(var k in m)if(m.hasOwnProperty(k))r.push(k);return r}
-function cstats(){var m={},i;for(i=0;i<S.cards.length;i++){var c=S.cards[i],k=c.cat||'عمومی';if(!m[k])m[k]={cat:k,n:0,o:0,w:0};m[k].n++;m[k].o+=c.correct||0;m[k].w+=c.wrong||0}var r=[];for(var j in m)if(m.hasOwnProperty(j)){var x=m[j];x.acc=(x.o+x.w)?Math.round(x.o/(x.o+x.w)*100):null;r.push(x)}return r}
-function streak(){var t=dkey(Date.now());if(S.streak.last===t)return;if(S.streak.last===dkey(Date.now()-DAY))S.streak.count++;else S.streak.count=1;S.streak.last=t}
-function xp(n){S.xp=(S.xp||0)+n;updXP()}
-function updXP(){var l=Math.floor((S.xp||0)/100)+1,el=document.getElementById('xp');if(el)el.textContent='سطح '+fa(l)+' · '+fa(S.xp||0)+' XP'}
-function toast(m){var t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';t.style.cssText='position:fixed;bottom:20px;right:50%;transform:translateX(50%);background:#1f2c49;padding:8px 14px;border-radius:99px;font-size:12px;z-index:99';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.opacity=0},2000)}
-function mod(h){document.getElementById('mbox').innerHTML=h;document.getElementById('mod').classList.remove('hide')}
-function cmod(){document.getElementById('mod').classList.add('hide')}
+          # ساخت آیکون
+          icon_path='app/res/drawable/ic_launcher.png'
+          if not os.path.exists(icon_path):
+              W=H=192
+              raw=bytearray()
+              for y in range(H):
+                  raw.append(0)
+                  for x in range(W):
+                      raw.extend((247, 201, 72, 255))
+              def chunk(t,d):
+                  return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+              png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(bytes(raw),9))+chunk(b'IEND',b'')
+              with open(icon_path,'wb') as f: f.write(png)
 
-var KB=[
-{k:['تصور','تصدیق'],t:'تصور و تصدیق',d:'تصور: صورت ذهنی بدون حکم (مثل مفهوم انسان).\nتصدیق: حکم به نسبت میان دو تصور (مثل انسان حیوان است).',n:'ادراکات حصولی دو قسم‌اند: تصور و تصدیق.'},
-{k:['حد','رسم','تعریف'],t:'حد و رسم',d:'حد: تعریف به جنس و فصل.\nرسم: تعریف به اعراض و لوازم (مثل خندان).',n:'حد کامل‌ترین تعریف است.'},
-{k:['وضع','استعمال'],t:'وضع و استعمال',d:'وضع: تخصیص لفظ برای معنا.\nاستعمال: به‌کاربردن لفظ برای تفهیم.',n:'وضع مقدم بر استعمال است.'},
-{k:['مقدمه واجب','ملازمه'],t:'مقدمه واجب',d:'نزاع در ملازمه وجوب ذی‌المقدمه و مقدمه است.\nقول حق: ملازمه عقلی است.',n:'مقدمه داخلی و خارجی.'},
-{k:['عام','خاص','مطلق','مقید'],t:'عام و خاص',d:'عام شامل همه افراد؛ خاص محدود.\nمطلق بدون قید؛ مقید با قید.',n:'تخصیص عام به خاص.'},
-{k:['اصول عملیه','برائت','احتیاط','تخییر','استصحاب'],t:'اصول عملیه',d:'برائت، احتیاط، تخییر، استصحاب.',n:'استصحاب اصل محرز است.'},
-{k:['وضو','طهارت','غسل','تیمم'],t:'طهارت',d:'وضو، غسل، تیمم؛ طهارت شرط نماز است.',n:'ترتیب و موالات در وضو واجب است.'},
-{k:['نماز','ارکان نماز'],t:'نماز',d:'ارکان: نیت، تکبیرة‌الاحرام، قیام، رکوع، سجود.',n:'رکن اگر سهواً کم/زیاد شود باطل است.'},
-{k:['باب افعال','صرف'],t:'باب افعال',d:'غالباً برای تعدیه؛ مثل أکرمَ.',n:'مصدرش اِفعال است.'},
-{k:['توحید','نبوت','امامت','معاد','عدل'],t:'اصول دین',d:'توحید، عدل، نبوت، امامت، معاد.',n:'امامیه هر پنج اصل را قبول دارد.'},
-{k:['روش مطالعه','مرور','لایتنر','پومودورو'],t:'روش مطالعه',d:'پومودورو ۲۵ دقیقه؛ خلاصه‌نویسی؛ مرور فاصله‌دار: ۱۰ دقیقه، ۱ روز، ۳ روز، ۱ هفته، ۲ هفته، ۱ ماه.',n:'هر جلسه با یک کارت یا فیش تمام شود.'}
-];
+          manifest='''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.motale.ai">
+            <application android:label="مطالع AI" android:icon="@drawable/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>'''
+          with open('app/AndroidManifest.xml','w',encoding='utf-8') as f: f.write(manifest)
 
-function norm(s){return String(s||'').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[أإآا]/g,'ا').replace(/[ًٌٍَُِّْ]/g,'').replace(/[؟?!.,،؛:\-()"']/g,' ').replace(/\s+/g,' ').trim()}
-function kbSearch(q){var nq=norm(q),ws=nq.split(' ').filter(function(w){return w.length>2}),best=null,bs=0;for(var i=0;i<KB.length;i++){var it=KB[i],sc=0,j;for(j=0;j<it.k.length;j++){var nk=norm(it.k[j]);if(nq.indexOf(nk)>=0)sc+=5;else if(nk.indexOf(nq)>=0&&nq.length>3)sc+=3}for(var w=0;w<ws.length;w++){for(j=0;j<it.k.length;j++)if(norm(it.k[j]).indexOf(ws[w])>=0)sc+=2;if(norm(it.d).indexOf(ws[w])>=0)sc+=1}if(sc>bs){bs=sc;best=it}}return bs>=3?best:null}
-function summarize(t){var c=String(t||'').trim();if(!c)return 'متنی برای خلاصه‌سازی نیست.';var ss=c.split(/[.!؟!\n؛]+/).filter(function(x){return x.trim().length>10});if(ss.length<=2)return '📌 خلاصه:\n• '+c;var stop=['از','به','در','با','که','این','آن','را','برای','است','می','شود','یک','و'],f={};c.replace(/[^\u0600-\u06FF\s]/g,' ').split(/\s+/).forEach(function(w){if(w.length>2&&stop.indexOf(w)<0)f[w]=(f[w]||0)+1});var kw=Object.keys(f).sort(function(a,b){return f[b]-f[a]}).slice(0,8);var arr=ss.map(function(s,i){var v=0;for(var j=0;j<kw.length;j++)if(s.indexOf(kw[j])>=0)v++;return{s:s,i:i,v:v}});arr.sort(function(a,b){return b.v-a.v});return '📌 خلاصه هوشمند:\n'+arr.slice(0,3).map(function(x){return '• '+x.s.trim()}).join('\n')}
-function plan(){var d=due().length,ex=S.set.examDate?Math.ceil((S.set.examDate-Date.now())/DAY):null,cs=cstats().sort(function(a,b){return (a.acc||0)-(b.acc||0)});var o='📅 برنامه امروز:\n';if(!S.cards.length)return o+'۱) از درس امروز ۳ کارت بساز.\n۲) ۲۵ دقیقه تمرکز کن.\n۳) یک فیش بنویس.';o+='۱) '+fa(d||Math.min(10,S.cards.length))+' کارت مرور کن.\n';if(cs.length)o+='۲) دسته «'+cs[0].cat+'» را بیشتر بخوان.\n';if(ex!==null&&ex>0)o+='۳) '+fa(ex)+' روز تا امتحان مانده.\n';else o+='۳) یک آزمون ۵ سوالی بزن.\n';return o+'۴) بعد از مرور، ۵ دقیقه استراحت.'}
-function greetMsg(){var n=S.set.name,m='سلام'+(n?' '+n+' عزیز':'')+'! 👋\nمن استاد هوشمند مطالع هستم (آفلاین).\n';if(!n)m+='اول اسمت را بگو (مثلاً «اسمم محمد است»).\n';return m+'\nمی‌تونم توضیح دروس (منطق، اصول، فقه، عربی، کلام)، خلاصه‌سازی، سوال‌سازی، برنامه‌ریزی و آزمون شفاهی انجام بدم.'}
-function startQuiz(n){var pool=S.cards.slice().sort(function(){return Math.random()-.5}).slice(0,n||5);if(!pool.length)return 'اول چند کارت بساز تا امتحان بگیرم.';QZ={on:1,l:pool,i:0,sc:0};return '🎯 آزمون شروع شد ('+fa(pool.length)+' سؤال).\n\nسؤال ۱:\n'+pool[0].q+'\n\nاگر بلد بودی بگو «بلد بودم»، وگرنه «نمی‌دونم».'}
-function quizAns(txt){var t=norm(txt),c=QZ.l[QZ.i],neg=/(نمی|نیستم|نمی دونم|نمیدونم)/.test(t),ok=!neg&&/(بلد|می دونم|میدونم|آره|بله|درست)/.test(t),out='';if(ok){QZ.sc++;c.correct=(c.correct||0)+1;c.box=Math.min(6,(c.box||1)+1);c.due=Date.now()+(INTV[c.box]||0)*DAY;out='✅ آفرین!\n'}else{c.wrong=(c.wrong||0)+1;c.box=1;c.due=Date.now()+600000;out='❌ جواب درست:\n'+c.a+'\n'}S.log.push({t:Date.now(),ok:ok});streak();save();QZ.i++;if(QZ.i>=QZ.l.length){QZ.on=0;return out+'\n🏁 تمام شد! نمره: '+fa(QZ.sc)+' از '+fa(QZ.l.length)}return out+'\n➡️ سؤال '+fa(QZ.i+1)+':\n'+QZ.l[QZ.i].q}
-function aiReply(q){
-  if(QZ.on){if(/توقف|لغو/.test(norm(q))){QZ.on=0;return 'آزمون لغو شد.'}return quizAns(q)}
-  var nq=norm(q),nm=q.match(/(?:اسمم|اسم من|نامم)\s+([^\s]+)/),lv=q.match(/پایه\s*([۰-۹0-9]+)/);
-  if(nm){S.set.name=nm[1].replace(/(است|هستم|ام)$/,'');save();return 'خوشحالم '+S.set.name+' عزیز! 🌿 پایه چند طلبگی هستی؟'}
-  if(lv){S.set.level=en(lv[1]);save();return 'عالی! پایه '+fa(S.set.level)+' ثبت شد 📚 چه درسی کار کنیم؟'}
-  if(/سلام|درود|خوبی|چطوری/.test(nq))return greetMsg();
-  if(/امتحان|آزمون بگیر|از من بپرس/.test(nq))return startQuiz(5);
-  if(/خلاصه|جمع بندی/.test(nq)){var rest=q.replace(/خلاصه|جمع بندی|کن|بده|از|فیش ها|فیش‌ها/g,' ').trim(),src=rest.length>12?rest:S.notes.map(function(n){return n.title+': '+n.content}).join('\n');return src?summarize(src):'اول یک فیش بنویس.'}
-  if(/برنامه|چیکار|چی بخونم|امروز/.test(nq))return plan();
-  if(/وضعیت|آمار|ضعف/.test(nq)){var a=acc(),d=due().length;return '📊 کل کارت‌ها: '+fa(S.cards.length)+'\nآماده مرور: '+fa(d)+'\nدقت: '+(a===null?'—':fa(a)+'٪')+'\nزنجیره: '+fa(S.streak.count)+' روز\n\n'+plan()}
-  if(/سوال بساز|کارت بساز/.test(nq)){var src2=S.notes.map(function(n){return n.title+': '+n.content}).join('\n'),lines=src2.split(/\n+/).filter(function(l){return l.length>10}),gen=[];lines.forEach(function(l){var m=l.match(/^(.{3,50}?)[:：\-]\s*(.+)$/);if(m)gen.push({q:m[1].trim()+' چیست؟',a:m[2].trim(),cat:'عمومی'})});if(gen.length){gen.forEach(function(g){S.cards.push({id:uid(),q:g.q,a:g.a,cat:g.cat,box:1,due:Date.now(),correct:0,wrong:0})});save();return '✅ '+fa(gen.length)+' کارت ساختم.'}return 'در فیش‌ها «عنوان: توضیح» پیدا نکردم.'}
-  if(/انگیزه|خسته|سخته/.test(nq))return '💪 «العلم نور»؛ ۲۵ دقیقه تمرکز واقعی کافیه.';
-  var f=kbSearch(q);
-  if(f)return '📖 '+f.t+'\n\n'+f.d+'\n\n💡 '+f.n;
-  var kws=nq.split(' ').filter(function(w){return w.length>2}),bc=null,bs=0;
-  S.cards.forEach(function(c){var t=norm(c.q+' '+c.a+' '+c.cat),sc=0;kws.forEach(function(k){if(t.indexOf(k)>=0)sc+=2});if(sc>bs){bs=sc;bc={c:c}}});
-  S.notes.forEach(function(n){var t=norm(n.title+' '+n.content+' '+n.cat),sc=0;kws.forEach(function(k){if(t.indexOf(k)>=0)sc+=1.5});if(sc>bs){bs=sc;bc={n:n}}});
-  if(bs>=2)return bc.n?('📄 در فیش «'+bc.n.title+'»:\n'+bc.n.content):('📖 پرسش: '+bc.c.q+'\nپاسخ: '+bc.c.a);
-  return '🧠 پاسخ مستقیم پیدا نکردم. موضوع را در «فیش‌ها» با قالب «عنوان: توضیح» ذخیره کن یا درباره منطق، اصول، فقه، عربی و کلام بپرس.';
-}
-function askAI(raw){var q=String(raw||'').trim();if(!q)return;CHAT.push({who:'me',text:q});CHAT.push({who:'ai',text:aiReply(q)});renderAI()}
-function sendAI(){var i=document.getElementById('aiQ');if(!i)return;var v=i.value.trim();i.value='';askAI(v)}
+          java='''package com.motale.ai;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
 
-function renderAI(){
-  var el=document.getElementById('p-ai'),bub='';
-  if(CHAT.length){for(var i=0;i<CHAT.length;i++)bub+='<div class="bb '+(CHAT[i].who==='me'?'me':'ai')+'">'+esc(CHAT[i].text)+'</div>'}else bub='<div class="bb ai">'+esc(greetMsg())+'</div>';
-  el.innerHTML='<div class="card row"><div class="av">🧠</div><div><div class="tname">استاد هوشمند مطالع</div><div class="sub">⚡ آفلاین '+(S.set.name?'· سلام '+esc(S.set.name)+' عزیز!':'')+'</div></div></div>'+
-  '<div class="qchips"><button class="btn bghost" onclick="askAI(\'برنامه امروز چیست؟\')">📅 برنامه</button><button class="btn bghost" onclick="askAI(\'از فیش‌هایم خلاصه کن\')">📝 خلاصه</button><button class="btn bghost" onclick="askAI(\'از فیش‌هایم سوال بساز\')">❓ سوال‌ساز</button><button class="btn bghost" onclick="askAI(\'از من امتحان بگیر\')">🎯 آزمون شفاهی</button><button class="btn bghost" onclick="askAI(\'فرق تصور و تصدیق چیست؟\')">📖 تصور و تصدیق</button></div>'+
-  '<div class="card"><div class="chat" id="cb">'+bub+'</div><div class="ain"><input id="aiQ" placeholder="سوال درسی بپرس..." onkeydown="if(event.key===\'Enter\')sendAI()"><button class="btn bg" onclick="sendAI()">ارسال</button></div><div class="qa"><button class="btn bghost" onclick="CHAT=[];renderAI()">🧹 پاک کردن چت</button></div></div>';
-  var cb=document.getElementById('cb');if(cb)cb.scrollTop=cb.scrollHeight;
-}
+          public class MainActivity extends Activity {
+            @Override
+            protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              WebView w = new WebView(this);
+              w.setBackgroundColor(0xFF0B1220);
+              WebSettings s = w.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setAllowFileAccess(true);
+              w.setWebViewClient(new WebViewClient());
+              w.loadUrl("file:///android_asset/index.html");
+              setContentView(w);
+            }
+          }'''
+          with open('app/src/com/motale/ai/MainActivity.java','w') as f: f.write(java)
+          PY
 
-function teacher(){var tot=S.cards.length,d=due().length,h=new Date().getHours(),nm=S.set.name?'، '+S.set.name:'';var gr=(h<12?'صبح بخیر':h<18?'ظهر بخیر':'شب بخیر')+nm;var ex=S.set.examDate?Math.ceil((S.set.examDate-Date.now())/DAY):null;var tx='',cta=null;if(!tot){tx='هنوز کارتی نساختی! از درس امروزت سه کارت بساز.';cta={l:'کارت جدید',f:'openCard()'}}else if(d>0){tx=fa(d)+' کارت آماده مرور است.';cta={l:'شروع مرور',f:'startRev()'}}else{tx='مرور امروز تمام شد ✅ با استاد حرف بزن یا کارت بساز.';cta={l:'گفتگو با استاد',f:"go('ai')"}}return{gr:gr,tx:tx,cta:cta}}
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          PLAT=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -1)/android.jar
 
-function renderDash(){
-  var d=due().length,tot=S.cards.length,mst=S.cards.filter(function(c){return (c.box||1)>=6}).length,t=teacher();
-  var ex=S.set.examDate?Math.ceil((S.set.examDate-Date.now())/DAY):null;
-  var pool=d>0?due():S.cards,ask='';
-  if(pool.length){var c=pool[Math.floor(Math.random()*pool.length)];ask='<div class="card"><div class="sub">🧑‍🏫 سوال روز استاد</div><div class="q" style="font-size:14px">'+esc(c.q)+'</div><div id="askA" class="a hide">'+esc(c.a)+'</div><button class="btn bghost" onclick="document.getElementById(\'askA\').classList.toggle(\'hide\')">نمایش پاسخ</button></div>'}
-  document.getElementById('p-dash').innerHTML='<div class="card row"><div class="av">🧑‍🏫</div><div style="flex:1"><div class="tname">'+esc(t.gr)+'</div><div class="ttext">'+t.tx+'</div>'+(t.cta?'<button class="btn bg" onclick="'+t.cta.f+'">'+t.cta.l+'</button>':'')+'</div></div>'+
-  '<div class="grid"><div class="stat"><div class="n">'+fa(d)+'</div><div class="l">آماده مرور</div></div><div class="stat"><div class="n">'+fa(tot)+'</div><div class="l">کل کارت‌ها</div></div><div class="stat"><div class="n">'+fa(mst)+'</div><div class="l">تثبیت‌شده</div></div><div class="stat"><div class="n">'+fa(S.streak.count)+'</div><div class="l">روز زنجیره 🔥</div></div></div>'+
-  (ex!==null?'<div class="card" style="text-align:center">⏳ <b>'+esc(S.se
+          $BT/aapt2 compile --dir app/res -o res.zip
+          $BT/aapt2 link -o base.apk -I $PLAT --manifest app/AndroidManifest.xml -A app/assets --min-sdk-version 21 --target-sdk-version 33 res.zip
+          javac -source 8 -target 8 -bootclasspath $PLAT -d app/classes app/src/com/motale/ai/MainActivity.java
+          $BT/d8 --lib $PLAT --output . $(find app/classes -name '*.class')
+          zip -j base.apk classes.dex
+          $BT/zipalign -f 4 base.apk aligned.apk
+          $BT/apksigner sign --ks keystore.jks --ks-pass pass:motale123 --key-pass pass:motale123 --out motale-ai.apk aligned.apk
+          gh release create v2.5 motale-ai.apk --title "مطالع AI v2.5" --notes "نسخه ساده و مطمئن" || gh release upload v2.5 motale-ai.apk --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
