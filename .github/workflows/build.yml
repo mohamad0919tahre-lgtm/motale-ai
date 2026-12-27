@@ -13,7 +13,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Android APK v1.7
+      - name: Setup fixed keystore
+        run: |
+          if [ ! -f keystore.jks ]; then
+            keytool -genkeypair -keystore keystore.jks -alias motale -keyalg RSA -keysize 2048 -validity 10000 -storepass motale123 -keypass motale123 -dname "CN=Motale,O=Motale,C=IR"
+            git config user.email "builder@users.noreply.github.com"
+            git config user.name "Motale Builder"
+            git add keystore.jks
+            git commit -m "Add fixed signing keystore [skip ci]"
+            git push
+          fi
+
+      - name: Build Android APK v2.1
         run: |
           python3 - << 'PY'
           import os, struct, zlib, shutil
@@ -103,6 +114,7 @@ jobs:
               WebSettings s = w.getSettings();
               s.setJavaScriptEnabled(true);
               s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
               s.setAllowFileAccess(true);
               w.setWebViewClient(new WebViewClient());
               String html = "";
@@ -131,8 +143,7 @@ jobs:
           $BT/d8 --lib $PLAT --output . $(find app/classes -name '*.class')
           zip -j base.apk classes.dex
           $BT/zipalign -f 4 base.apk aligned.apk
-          keytool -genkeypair -v -keystore debug.keystore -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
-          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out motale-ai.apk aligned.apk
-          gh release create v1.7 motale-ai.apk --title "مطالع AI v1.7" --notes "بارگذاری امن HTML و رفع کرش" || gh release upload v1.7 motale-ai.apk --clobber
+          $BT/apksigner sign --ks keystore.jks --ks-pass pass:motale123 --key-pass pass:motale123 --out motale-ai.apk aligned.apk
+          gh release create v2.1 motale-ai.apk --title "مطالع AI v2.1" --notes "امضای ثابت، آپدیت بدون حذف" || gh release upload v2.1 motale-ai.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
