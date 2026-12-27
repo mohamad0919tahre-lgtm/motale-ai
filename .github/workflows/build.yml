@@ -24,7 +24,7 @@ jobs:
             git push
           fi
 
-      - name: Build Android APK v2.1
+      - name: Build Android APK v2.2
         run: |
           python3 - << 'PY'
           import os, struct, zlib, shutil
@@ -116,6 +116,7 @@ jobs:
               s.setDomStorageEnabled(true);
               s.setDatabaseEnabled(true);
               s.setAllowFileAccess(true);
+              s.setAllowContentAccess(true);
               w.setWebViewClient(new WebViewClient());
               String html = "";
               try {
@@ -126,7 +127,7 @@ jobs:
                 while ((n = is.read(buf)) > 0) bos.write(buf, 0, n);
                 html = new String(bos.toByteArray(), "UTF-8");
               } catch (Exception e) {}
-              w.loadDataWithBaseURL("https://motale.local/", html, "text/html", "UTF-8", null);
+              w.loadDataWithBaseURL("http://localhost/", html, "text/html", "UTF-8", null);
               setContentView(w);
             }
           }'''
@@ -144,6 +145,6 @@ jobs:
           zip -j base.apk classes.dex
           $BT/zipalign -f 4 base.apk aligned.apk
           $BT/apksigner sign --ks keystore.jks --ks-pass pass:motale123 --key-pass pass:motale123 --out motale-ai.apk aligned.apk
-          gh release create v2.1 motale-ai.apk --title "مطالع AI v2.1" --notes "امضای ثابت، آپدیت بدون حذف" || gh release upload v2.1 motale-ai.apk --clobber
+          gh release create v2.2 motale-ai.apk --title "مطالع AI v2.2" --notes "رفع گیر کردن روی اسپلش" || gh release upload v2.2 motale-ai.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
