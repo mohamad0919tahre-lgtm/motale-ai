@@ -1,1 +1,77 @@
+name: Build APK
 
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Android APK
+        run: |
+          python3 - << 'PY'
+          import os
+          os.makedirs('app/src/com/motale/ai', exist_ok=True)
+          os.makedirs('app/assets', exist_ok=True)
+
+          with open('index.html', 'rb') as f, open('app/assets/index.html', 'wb') as w:
+              w.write(f.read())
+
+          manifest = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.motale.ai">
+            <application android:label="مطالع AI" android:theme="@android:style/Theme.Material.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>'''
+          with open('app/AndroidManifest.xml', 'w', encoding='utf-8') as f:
+              f.write(manifest)
+
+          java = '''package com.motale.ai;
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+            @Override
+            protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              WebView w = new WebView(this);
+              WebSettings s = w.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
+              s.setAllowFileAccess(true);
+              w.setWebViewClient(new WebViewClient());
+              w.loadUrl("file:///android_asset/index.html");
+              setContentView(w);
+            }
+          }'''
+          with open('app/src/com/motale/ai/MainActivity.java', 'w') as f:
+              f.write(java)
+          PY
+
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          PLAT=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -1)/android.jar
+
+          $BT/aapt2 link -o base.apk -I $PLAT --manifest app/AndroidManifest.xml -A app/assets --min-sdk-version 21 --target-sdk-version 33
+          javac -source 8 -target 8 -bootclasspath $PLAT -d app/classes app/src/com/motale/ai/MainActivity.java
+          $BT/d8 --lib $PLAT --output . app/classes/com/motale/ai/MainActivity.class
+          zip -j base.apk classes.dex
+          $BT/zipalign -f 4 base.apk aligned.apk
+          keytool -genkeypair -v -keystore debug.keystore -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out motale-ai.apk aligned.apk
+          gh release create v1.0 motale-ai.apk --title "مطالع AI" --notes "نسخه آفلاین اندروید" || gh release upload v1.0 motale-ai.apk --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
