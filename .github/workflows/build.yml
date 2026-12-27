@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Android APK v1.6
+      - name: Build Android APK v1.7
         run: |
           python3 - << 'PY'
           import os, struct, zlib, shutil
@@ -91,6 +91,8 @@ jobs:
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import java.io.InputStream;
+          import java.io.ByteArrayOutputStream;
 
           public class MainActivity extends Activity {
             @Override
@@ -101,11 +103,18 @@ jobs:
               WebSettings s = w.getSettings();
               s.setJavaScriptEnabled(true);
               s.setDomStorageEnabled(true);
-              s.setDatabaseEnabled(true);
               s.setAllowFileAccess(true);
-              s.setAllowContentAccess(true);
               w.setWebViewClient(new WebViewClient());
-              w.loadUrl("file:///android_asset/index.html");
+              String html = "";
+              try {
+                InputStream is = getAssets().open("index.html");
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = is.read(buf)) > 0) bos.write(buf, 0, n);
+                html = new String(bos.toByteArray(), "UTF-8");
+              } catch (Exception e) {}
+              w.loadDataWithBaseURL("https://motale.local/", html, "text/html", "UTF-8", null);
               setContentView(w);
             }
           }'''
@@ -124,6 +133,6 @@ jobs:
           $BT/zipalign -f 4 base.apk aligned.apk
           keytool -genkeypair -v -keystore debug.keystore -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out motale-ai.apk aligned.apk
-          gh release create v1.6 motale-ai.apk --title "مطالع AI v1.6" --notes "نسخه سالم و بدون کرش" || gh release upload v1.6 motale-ai.apk --clobber
+          gh release create v1.7 motale-ai.apk --title "مطالع AI v1.7" --notes "بارگذاری امن HTML و رفع کرش" || gh release upload v1.7 motale-ai.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
