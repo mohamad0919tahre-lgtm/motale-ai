@@ -8,78 +8,67 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="مطالع، همراه علمی و هوشمند طلاب حوزه‌های علمیه">
 <title>مطالع | آمادگی امتحان پایه نهم</title>
 <style>
 *{box-sizing:border-box}
 :root{--green:#103f35;--green2:#1d6653;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981;--card:#fffefa;--border:#e8e9e1}
 body.dark{--bg:#101917;--white:#182622;--card:#182622;--text:#e8f0ea;--muted:#9fb0a6;--border:#263b34}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:22px 18px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
-.logo{font-size:27px;font-weight:bold;color:#f5e6bd}
-.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:5px}
-.header-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.avatar{width:46px;height:46px;border-radius:50%;background:#ffffff20;border:1px solid #c8a65d;display:grid;place-items:center;font-size:21px;color:#f5e6bd;font-weight:bold}
-header h2{font-size:19px;margin:22px 0 6px;position:relative;z-index:2}
-header p{font-size:12px;color:#d7e7dd;line-height:1.9;margin:0;position:relative;z-index:2}
-main{max-width:760px;margin:auto;padding:16px 13px 105px}
+header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:20px 16px 26px;border-radius:0 0 26px 26px}
+.logo{font-size:25px;font-weight:bold;color:#f5e6bd}
+.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:4px}
+.header-row{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:#ffffff20;border:1px solid #c8a65d;display:grid;place-items:center;font-size:20px;color:#f5e6bd;font-weight:bold}
+header h2{font-size:18px;margin:18px 0 5px}
+header p{font-size:11.5px;color:#d7e7dd;line-height:1.8;margin:0}
+main{max-width:760px;margin:auto;padding:14px 12px 100px}
 .page{display:none}.page.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 4px 16px #173c3010}
-h3{font-size:16px;margin:14px 0 6px}
-.muted{font-size:11px;color:var(--muted);line-height:1.9}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:14px 8px;min-height:98px;color:var(--green);font-weight:bold;text-align:center}
+.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #173c3010}
+h3{font-size:15.5px;margin:12px 0 6px}
+.muted{font-size:11px;color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tile{border:1px solid var(--border);background:var(--card);border-radius:15px;padding:13px 7px;min-height:94px;color:var(--green);font-weight:bold;text-align:center}
 body.dark .tile{color:#9fe0c4}
-.tile span{display:block;font-size:24px;margin-bottom:6px}
-.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dfe5dc;border-radius:11px;background:var(--white);color:var(--text);margin:6px 0 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green2)}
+.tile span{display:block;font-size:23px;margin-bottom:5px}
+.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dfe5dc;border-radius:10px;background:var(--white);color:var(--text);margin:5px 0 11px;outline:none}
 label{font-size:12px;font-weight:bold}
-.primary{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:12px}
-.secondary{border:0;background:#e8f0e9;color:var(--green);padding:9px 12px;border-radius:10px;font-size:12px}
+.primary{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:11px}
+.secondary{border:0;background:#e8f0e9;color:var(--green);padding:9px 11px;border-radius:9px;font-size:12px}
 body.dark .secondary{background:#243a33;color:#cfe9dc}
 .full{width:100%}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;max-width:130px;border:0;background:transparent;color:#7a8980;font-size:10px;padding:6px 0}
-nav button span{display:block;font-size:20px;margin-bottom:3px}
+nav button{flex:1;max-width:130px;border:0;background:transparent;color:#7a8980;font-size:10px;padding:5px 0}
+nav button span{display:block;font-size:19px;margin-bottom:2px}
 nav button.active{color:var(--green);font-weight:bold}
 body.dark nav button.active{color:#9fe0c4}
-.item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;font-size:12.5px;line-height:1.9}
+.item{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:11px;margin:7px 0;font-size:12px;line-height:1.8}
 .hidden{display:none!important}
 .bar{height:8px;background:#e8ece6;border-radius:20px;overflow:hidden}
 .bar div{height:100%;background:#24725a;transition:.3s}
-.auth{max-width:500px;margin:28px auto;padding:10px}
-.auth .card{padding:20px}
-.auth h2{color:var(--green)}
+.auth{max-width:500px;margin:24px auto;padding:10px}
+.auth .card{padding:18px}
+.auth h2{color:var(--green);font-size:18px}
 body.dark .auth h2{color:#9fe0c4}
 .auth .logo{color:var(--green)}
 .auth .logo small{color:var(--muted)}
 .step{display:none}.step.active{display:block}
-footer{text-align:center;color:#8b968d;font-size:10px;padding:18px}
-.hero-banner{width:100%;height:105px;border-radius:16px;overflow:hidden;margin-bottom:10px;background:linear-gradient(135deg,#103f35,#24725a);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;color:white}
-.hero-banner h4{margin:0 0 5px;font-size:14px;color:#f5e6bd}
-.hero-banner p{margin:0;font-size:11px;color:#d7e7dd}
-.flash-card{min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;background:linear-gradient(145deg,#103f35,#1d6653);color:white;border-radius:18px;margin:10px 0}
-.flash-card b{font-size:15px;margin-bottom:8px;color:#f5e6bd}
-.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--white);color:var(--text)}
-.timer-box{text-align:center;padding:18px}
-.timer-num{font-size:38px;font-weight:bold;color:var(--green);direction:ltr}
-body.dark .timer-num{color:#9fe0c4}
-.arabic{font-size:16.5px;line-height:2.25;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:11px 13px;border-radius:10px;margin:8px 0;font-family:"Traditional Arabic","Amiri",Tahoma,serif;color:#1a2b24}
+footer{text-align:center;color:#8b968d;font-size:10px;padding:16px}
+.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--white);color:var(--text)}
+.timer-box{text-align:center;padding:16px}
+.timer-num{font-size:36px;font-weight:bold;color:var(--green);direction:ltr}
+.arabic{font-size:16px;line-height:2.2;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:10px 12px;border-radius:9px;margin:7px 0;font-family:"Traditional Arabic","Amiri",Tahoma,serif;color:#1a2b24}
 body.dark .arabic{background:#1e302a;color:#e8f0ea}
-.trans{background:#eef5ef;padding:11px 13px;border-radius:10px;margin:8px 0;font-size:12.5px;line-height:2}
+.trans{background:#eef5ef;padding:10px 12px;border-radius:9px;margin:7px 0;font-size:12.5px;line-height:1.9}
 body.dark .trans{background:#22352f}
-.explain{font-size:12.5px;line-height:2;margin:8px 0}
-.explain ul{margin:6px 0;padding-right:18px}
-.qa-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0}
-.qa-q{font-weight:bold;font-size:12.5px;margin-bottom:5px}
-.qa-a{font-size:12px;line-height:1.9;color:var(--muted);margin-top:5px}
+.explain{font-size:12.5px;line-height:1.9;margin:7px 0}
+.explain ul{margin:5px 0;padding-right:16px}
+.qa-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}
+.qa-q{font-weight:bold;font-size:12px;margin-bottom:4px}
+.qa-a{font-size:12px;line-height:1.8;color:var(--muted);margin-top:4px}
 .done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 8px;font-size:10px}
-.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
-.sub-tabs button{white-space:nowrap;border:1px solid var(--border);background:var(--white);color:var(--text);border-radius:20px;padding:7px 12px;font-size:11.5px}
-.sub-tabs button.on{background:var(--green);color:white;border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -89,6 +78,9 @@ body.dark .trans{background:#22352f}
   <div class="logo">مطالع <small>همراه علمی طلبه</small></div>
   <h2>به خانواده مطالع خوش آمدی 🌱</h2>
   <p class="muted">مرکز آمادگی امتحان پایه نهم (نیم‌سال اول)</p>
+
+  <button class="secondary full" style="margin:10px 0" onclick="quickEnter()">⚡ ورود سریع (بدون وارد کردن دوباره اطلاعات)</button>
+
   <div id="step1" class="step active">
    <label>نام و نام خانوادگی</label>
    <input id="name" placeholder="نام کامل خود را وارد کن">
@@ -96,6 +88,7 @@ body.dark .trans{background:#22352f}
    <input id="phone" type="tel" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11">
    <button class="primary full" onclick="nextStep()">ادامه ثبت‌نام</button>
   </div>
+
   <div id="step2" class="step">
    <p><b>مشخصات طلبگی</b></p>
    <label>استان</label>
@@ -107,18 +100,16 @@ body.dark .trans{background:#22352f}
    <label>پایه تحصیلی</label>
    <select id="grade">
     <option>پایه نهم</option>
-    <option>پایه اول</option><option>پایه دوم</option>
-    <option>پایه سوم</option><option>پایه چهارم</option>
-    <option>پایه پنجم</option><option>پایه ششم</option>
-    <option>پایه هفتم</option><option>پایه هشتم</option>
-    <option>پایه دهم</option><option>سطح دو</option><option>سطح سه</option>
-    <option>سطح چهار</option><option>خارج فقه و اصول</option><option>فارغ‌التحصیل</option>
+    <option>پایه اول</option><option>پایه دوم</option><option>پایه سوم</option>
+    <option>پایه چهارم</option><option>پایه پنجم</option><option>پایه ششم</option>
+    <option>پایه هفتم</option><option>پایه هشتم</option><option>پایه دهم</option>
+    <option>سطح دو</option><option>سطح سه</option><option>سطح چهار</option>
    </select>
    <label>وضعیت تحصیل</label>
    <select id="status">
     <option>مشغول به تحصیل</option><option>فارغ‌التحصیل</option><option>وقفه تحصیلی</option>
    </select>
-   <button class="primary full" onclick="finish()">ساخت حساب کاربری</button>
+   <button class="primary full" onclick="finish()">ساخت حساب و ورود</button>
   </div>
  </div>
 </div>
@@ -135,12 +126,6 @@ body.dark .trans{background:#22352f}
 
 <main>
 <section id="home" class="page active">
- <div class="hero-banner">
-  <div>
-   <h4>📖 محدوده کامل امتحان پایه نهم</h4>
-   <p id="streakText">استریک مطالعه: ۰ روز</p>
-  </div>
- </div>
  <button id="installBtn" class="primary full" style="margin-bottom:8px" onclick="installApp()">📲 نصب برنامه روی گوشی</button>
  <div class="card">
   <b>پیشرفت کل آمادگی</b>
@@ -235,8 +220,25 @@ body.dark .trans{background:#22352f}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("motale_"+k))??d}catch(e){return d}};
-const put=(k,v)=>localStorage.setItem("motale_"+k,JSON.stringify(v));
+
+// ذخیره‌سازی ایمن (localStorage + کوکی + حافظه موقت)
+const memStore={};
+function get(k,d){
+ try{const v=localStorage.getItem("motale_"+k);if(v!==null)return JSON.parse(v);}catch(e){}
+ try{
+  const m=document.cookie.match(new RegExp('(?:^|; )motale_'+k+'=([^;]*)'));
+  if(m)return JSON.parse(decodeURIComponent(m[1]));
+ }catch(e){}
+ return (k in memStore)?memStore[k]:d;
+}
+function put(k,v){
+ memStore[k]=v;
+ try{localStorage.setItem("motale_"+k,JSON.stringify(v));}catch(e){}
+ try{
+  document.cookie="motale_"+k+"="+encodeURIComponent(JSON.stringify(v))+"; max-age=31536000; path=/; SameSite=Lax";
+ }catch(e){}
+}
+
 let user=get("user",null), tasks=get("tasks",[]), notes=get("notes",[]), dark=get("dark",false);
 let doneMap=get("doneMap",{});
 let currentSubj=null, timerSec=25*60, timerRun=false, timerInt=null;
@@ -253,41 +255,52 @@ const syllabus={
 };
 
 const contentData=[
- // 1. MAKASIB 4
  {subj:"makasib4",id:"m4_1",title:"شرط اول: المال (مالیت عوضین)",
   ar:`الْقَوْلُ فِي شَرَائِطِ الْعِوَضَيْنِ: يُشْتَرَطُ فِي الْعِوَضَيْنِ أَنْ يَكُونَا مَالَيْنِ؛ فَلا يَصِحُّ بَيْعُ مَا لا مَالِيَّةَ فِيهِ كَالْخَمْرِ وَالْخِنْزِيرِ وَالْمَيْتَةِ وَالدَّمِ. وَالْمَالُ مَا يَتَمَوَّلُهُ الْعُقَلاءُ وَيَبْذُلُونَ بِإِزَائِهِ الْمَالَ.`,
   trans:`گفتار در شرایط عوضین: شرط است که دو عوض مال باشند؛ پس بیع چیزی که مالیت ندارد صحیح نیست، مانند شراب، خوک، مردار و خون. و مال آن است که عقلا آن را مال بدانند و در برابر آن مال بپردازند.`,
-  explain:`<ul><li>مراد از مال در مکاسب: مالیت عرفی/عقلایی است؛ اگر مالی در نزد عقلا مالیت داشته باشد، بیعش صحیح است.</li><li>اموالی مثل خمر و خنزیر در نظر عرف مسلمانان مال نیستند و بیعشان باطل است (ولو نزد غیرمسلمانان مال باشند).</li><li>منفعت نیز مال است و در برابر آن مال پرداخت می‌شود؛ لذا بیع منافع صحیح است.</li></ul>`,
-  vocab:`<b>واژگان:</b> الْعِوَضَيْن (دو عوض: مبیع و ثمن)، مَالَيْن (دو مال)، مَا لا مَالِيَّةَ فِيهِ (چیزی که مالیت ندارد)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار)، الدَّم (خون)، الْعُقَلاء (خردمندان).`,
-  qa:[
-   {q:"شرط اول در عوضین چیست؟",a:"مال بودن عوضین (مبیع و ثمن)؛ پس بیع آنچه عرفاً مال نیست (خمر، خنزیر، میته) باطل است."},
-   {q:"مال به چه معناست؟",a:"آنچه عقلا آن را مال بدانند و در برابر آن مال بدهند."}
-  ]},
+  explain:`<ul><li>مراد از مال در مکاسب: مالیت عرفی/عقلایی است.</li><li>اموالی مثل خمر و خنزیر در نظر عرف مسلمانان مال نیستند و بیعشان باطل است.</li><li>منفعت نیز مال است و بیع منافع صحیح است.</li></ul>`,
+  vocab:`<b>واژگان:</b> الْعِوَضَيْن (دو عوض)، مَالَيْن (دو مال)، مَا لا مَالِيَّةَ فِيهِ (چیزی که مالیت ندارد)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار)، الدَّم (خون)، الْعُقَلاء (خردمندان).`,
+  qa:[{q:"شرط اول در عوضین چیست؟",a:"مال بودن عوضین؛ پس بیع آنچه عرفاً مال نیست (خمر، خنزیر، میته) باطل است."},{q:"مال به چه معناست؟",a:"آنچه عقلا آن را مال بدانند و در برابر آن مال بدهند."}]},
  {subj:"makasib4",id:"m4_2",title:"شرط دوم: الملکیة و عدم کونها وقفاً",
   ar:`يُشْتَرَطُ أَنْ يَكُونَ الْمَبِيعُ مَمْلُوكاً؛ فَلا يَصِحُّ بَيْعُ الْمَالِ الْمُبَاحِ (مِثْلُ الْمَاءِ وَالْمَعَادِنِ قَبْلَ الْحِيَازَةِ) وَلا بَيْعُ الْمَوْقُوفِ إِلا بِوِلايَةٍ شَرْعِيَّةٍ أَوْ عَلَى وَجْهٍ خَاصٍّ.`,
   trans:`شرط است که مبیع مملوک باشد؛ پس بیع مال مباح (مثل آب و معادن پیش از حیازت) صحیح نیست و بیع مال موقوفه نیز مگر با ولایت شرعی یا بر وجه خاص صحیح نیست.`,
-  explain:`<ul><li>اصل اولیه: بیع مال مباح (مباحات اولیه) جایز نیست؛ چون ملکیت ندارد.</li><li>حیازت سبب تملک مباحات است؛ بعد از حیازت، ملک حاصل می‌شود و بیعش صحیح است.</li><li>بیع وقف: خروج از وقف جایز نیست، مگر در موارد استثنایی (مثل بیع وقف در صورت خرابی یا بنای خاص) که جای بحث دارد.</li></ul>`,
-  vocab:`<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد/بی‌صاحب)، الْمَعَادِن (کان‌ها)، الْحِيَازَة (تصرف و قبضه کردن)، الْمَوْقُوف (وقف‌شده)، وِلايَة شَرْعِيَّة (ولایت شرعی).`,
+  explain:`<ul><li>بیع مال مباح جایز نیست؛ چون ملکیت ندارد.</li><li>حیازت سبب تملک مباحات است.</li><li>بیع وقف در اصل جایز نیست مگر در موارد خاص.</li></ul>`,
+  vocab:`<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد)، الْمَعَادِن (کان‌ها)، الْحِيَازَة (تصرف و قبضه کردن)، الْمَوْقُوف (وقف‌شده)، وِلايَة شَرْعِيَّة (ولایت شرعی).`,
   qa:[{q:"آیا بیع مال مباح صحیح است؟",a:"خیر، مگر بعد از حیازت و تملک."},{q:"حکم بیع وقف چیست؟",a:"در اصل جایز نیست چون ملک طلق نیست؛ مگر در موارد خاص شرعی."}]},
  {subj:"makasib4",id:"m4_3",title:"شرط سوم: القدرة علی التسلیم",
-  ar:`يُشْتَرَطُ فِي صِحَّةِ الْبَيْعِ الْقُدْرَةُ عَلَى التَّسْلِيمِ؛ فَلا يَصِحُّ بَيْعُ الْعَبْدِ الآبِقِ وَالطَّيْرِ فِي الْهَوَاءِ إِلا مَعَ الْقُدْرَةِ عَلَى تَحْصِيلِهِ، لِقَوْلِهِ تَعَالَى: «وَلا تَأْكُلُوا أَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ».`,
+  ar:`يُشْتَرَطُ فِي صِحَّةِ الْبَيْعِ الْقُدْرَةُ عَلَى التَّسْلِيمِ؛ فَلا يَصِحُّ بَيْعُ الْعَبْدِ الآبِقِ وَالطَّيْرِ فِي الْهَوَاءِ إِلا مَعَ الْقُدْرَةِ عَلَى تَحْصِيلِهِ.`,
   trans:`شرط صحت بیع، توانایی بر تسلیم است؛ پس بیع بنده فراری و پرنده در هوا صحیح نیست، مگر با توانایی بر به دست آوردن آن.`,
-  explain:`<ul><li>ملاک صحت: قدرت بر تسلیم عرفی.</li><li>اگر فروشنده بتواند مبیع را به دست آورد و تسلیم کند، بیع صحیح است.</li><li>اگر فروش عبد آبق صحیح باشد، تلف آن از کیسه مشتری است یا بایع؟ بحث مهم فقهی.</li></ul>`,
+  explain:`<ul><li>ملاک صحت: قدرت بر تسلیم عرفی.</li><li>اگر فروشنده بتواند مبیع را به دست آورد و تسلیم کند، بیع صحیح است.</li></ul>`,
   vocab:`<b>واژگان:</b> الْقُدْرَة (توانایی)، التَّسْلِيم (تحویل دادن)، الْعَبْدِ الآبِق (بنده فراری)، الطَّيْر (پرنده)، الْهَوَاء (هوا).`,
   qa:[{q:"دلیل بطلان بیع عبد آبق چیست؟",a:"عدم قدرت بر تسلیم و نهی از اکل مال به باطل."}]},
- {subj:"makasib4",id:"m4_4",title:"شرط چهارم: عدم کون العوضین مما یقصد منهما الحرام (حرمت بیع آلات لهو)",
-  ar:`يَحْرُمُ بَيْعُ آلَاتِ اللَّهْوِ وَالْقِمَارِ وَمَا يَكُونُ مِنْهُمَا؛ لِأَنَّهُ إِعَانَةٌ عَلَى الإِثْمِ وَالْعُدْوَانِ. وَفِي بَيْعِ السِّلاحِ مِنْ أَهْلِ الْحَرْبِ إِشْكَالٌ، وَقَدْ يُفَصَّلُ بَيْنَ زَمَنِ الْحَرْبِ وَغَيْرِهِ.`,
-  trans:`بیع ابزار لهو و قمار و آنچه از آن‌هاست حرام است؛ زیرا کمک بر گناه و دشمنی است. و در بیع سلاح به اهل حرب اشکال است و بین زمان جنگ و غیر آن تفصیل داده شده است.`,
-  explain:`<ul><li>حرمت بیع آلات لهو و قمار به خاطر اعانه بر اثم و عرفاً از مصادیق باطل است.</li><li>تفصیل در بیع سلاح: اگر برای تقویت کفار باشد حرام است.</li><li>بیع وسایل مشترک (مثل چاقو) که هم منفعت حلال و هم حرام دارند، فی نفسه جایز است و اگر برای حرام باشد، خرید و فروشش حرام می‌شود.</li></ul>`,
-  vocab:`<b>واژگان:</b> آلَاتُ اللَّهْو (ابزار لهو و بازی)، الْقِمَار (قمار)، إِعَانَة (کمک کردن)، الإِثْم (گناه)، الْعُدْوَان (تجاوز/دشمنی)، السِّلاح (اسلحه)، أَهْلِ الْحَرْب (کافران در حال جنگ).`,
+ {subj:"makasib4",id:"m4_4",title:"شرط چهارم: حرمت بیع آلات لهو و قمار",
+  ar:`يَحْرُمُ بَيْعُ آلَاتِ اللَّهْوِ وَالْقِمَارِ وَمَا يَكُونُ مِنْهُمَا؛ لِأَنَّهُ إِعَانَةٌ عَلَى الإِثْمِ وَالْعُدْوَانِ.`,
+  trans:`بیع ابزار لهو و قمار و آنچه از آن‌هاست حرام است؛ زیرا کمک بر گناه و دشمنی است.`,
+  explain:`<ul><li>حرمت بیع آلات لهو و قمار به خاطر اعانه بر اثم است.</li><li>در بیع سلاح به اهل حرب تفصیل است.</li></ul>`,
+  vocab:`<b>واژگان:</b> آلَاتُ اللَّهْو (ابزار لهو)، الْقِمَار (قمار)، إِعَانَة (کمک کردن)، الإِثْم (گناه)، الْعُدْوَان (تجاوز/دشمنی).`,
   qa:[{q:"حکم بیع آلات قمار و لهو؟",a:"حرام است، چون اعانه بر اثم و باطل است."}]},
 
- // 2. MAKASIB 5
  {subj:"makasib5",id:"m5_1",title:"أقسام الخیارات و خیار المجلس",
-  ar:`الْخِيَارُ عِبَارَةٌ عَنْ تَمَلُّكِ الْفَسْخِ. وَأَقْسَامُهُ عَشَرَةٌ: خِيَارُ الْمَجْلِسِ، وَخِيَارُ الْحَيَوَانِ، وَخِيَارُ الشَّرْطِ، وَخِيَارُ التَّأْخِيرِ، وَخِيَارُ الرُّؤْيَةِ، وَخِيَارُ الْغَبْنِ... وَخِيَارُ الْمَجْلِسِ ثَابِتٌ لِلْمُتَبَايِعَيْنِ مَا لَمْ يَفْتَرِقَا؛ لِقَوْلِ النَّبِيِّ ﷺ: «الْبَيِّعَانِ بِالْخِيَارِ مَا لَمْ يَتَفَرَّقَا».`,
-  trans:`خیار عبارت است از اختیار مالکیت بر فسخ. و اقسام آن ده چیز است: خیار مجلس، حیوان، شرط، تأخیر، رؤیت، غبن... و خیار مجلس برای دو طرف معامله ثابت است تا زمانی که از هم جدا نشوند.`,
-  explain:`<ul><li>تعریف خیار: توانایی بر فسخ معامله با شرایط شرعی.</li><li>خیار مجلس: از حین عقد تا افتراق عرفی.</li><li>مستند آن حدیث «البیعان بالخیار ما لم یتفرقا» است.</li><li>افتراق عرفی ملاک است (نه صرف حرکت جسمی).</li></ul>`,
+  ar:`الْخِيَارُ عِبَارَةٌ عَنْ تَمَلُّكِ الْفَسْخِ. وَأَقْسَامُهُ عَشَرَةٌ: خِيَارُ الْمَجْلِسِ، وَخِيَارُ الْحَيَوَانِ، وَخِيَارُ الشَّرْطِ... وَخِيَارُ الْمَجْلِسِ ثَابِتٌ لِلْمُتَبَايِعَيْنِ مَا لَمْ يَفْتَرِقَا؛ لِقَوْلِ النَّبِيِّ ﷺ: «الْبَيِّعَانِ بِالْخِيَارِ مَا لَمْ يَتَفَرَّقَا».`,
+  trans:`خیار عبارت است از اختیار مالکیت بر فسخ. و اقسام آن ده چیز است: خیار مجلس، حیوان، شرط... و خیار مجلس برای دو طرف معامله ثابت است تا زمانی که از هم جدا نشوند.`,
+  explain:`<ul><li>تعریف خیار: توانایی بر فسخ معامله.</li><li>خیار مجلس: از حین عقد تا افتراق عرفی.</li><li>مستند آن حدیث «البیعان بالخیار ما لم یتفرقا» است.</li></ul>`,
   vocab:`<b>واژگان:</b> الْفَسْخ (برهم زدن معامله)، الْمُتَبَايِعَيْن (فروشنده و خریدار)، افْتَرَقَا (از هم جدا شدند).`,
   qa:[{q:"خیار به چه معناست؟",a:"تملک فسخ؛ یعنی اختیار برهم زدن عقد."},{q:"مستند خیار مجلس چیست؟",a:"حدیث «البیعان بالخیار ما لم یتفرقا»."}]},
  {subj:"makasib5",id:"m5_2",title:"خیار الحیوان و خیار الشرط",
-  ar:`خِيَارُ الْحَيَوَانِ ثَابِتٌ لِلْمُشْتَرِي خَاصَّةً ثَلاثَةَ أَيَّامٍ إِذَا كَانَ الْمَبِيعُ حَيَوَاناً. وَأَمَّا خِيَارُ الشَّرْطِ فَهُوَ جَائِزٌ بِاتِّفَاقِ الْفُقَهَاءِ، وَيَكُونُ ل
+  ar:`خِيَارُ الْحَيَوَانِ ثَابِتٌ لِلْمُشْتَرِي خَاصَّةً ثَلاثَةَ أَيَّامٍ إِذَا كَانَ الْمَبِيعُ حَيَوَاناً. وَأَمَّا خِيَارُ الشَّرْطِ فَهُوَ جَائِزٌ بِاتِّفَاقِ الْفُقَهَاءِ.`,
+  trans:`خیار حیوان مخصوص مشتری است و سه روز ثابت است، هرگاه مبیع حیوان باشد. و اما خیار شرط به اتفاق فقها جایز است.`,
+  explain:`<ul><li>خیار حیوان مخصوص مشتری و سه روز است.</li><li>خیار شرط با توافق و معلوم بودن مدت است.</li></ul>`,
+  vocab:`<b>واژگان:</b> الْحَيَوَان (جانور)، الْمُشْتَرِي (خریدار)، ثَلاثَةَ أَيَّام (سه روز)، خِيَارُ الشَّرْط (خیار قراردادی).`,
+  qa:[{q:"خیار حیوان برای کیست و چند روز است؟",a:"برای مشتری و سه روز است."}]},
+ {subj:"makasib5",id:"m5_3",title:"خیار التأخیر و خیار الرؤیة",
+  ar:`خِيَارُ التَّأْخِيرِ ثَابِتٌ لِلْبَائِعِ إِذَا لَمْ يُقْبَضِ الْمَبِيعُ فِي ثَلاثَةِ أَيَّامٍ... وَخِيَارُ الرُّؤْيَةِ إِذَا اشْتَرَى مَا لَمْ يَرَهُ صَحَّ الْبَيْعُ وَثَبَتَ الْخِيَارُ عِنْدَ رُؤْيَتِهِ إِذَا خَالَفَ الْوَصْف.`,
+  trans:`خیار تأخیر برای فروشنده ثابت است اگر مبیع در سه روز قبض نشود... و خیار رؤیت: اگر چیزی را که ندیده بخرد، بیع صحیح است و هنگام دیدنش در صورت مخالفت وصف، خیار ثابت می‌شود.`,
+  explain:`<ul><li>خیار تأخیر: عین شخصی که مشتری در سه روز نپرداخته و بایع شرط خیار نکرده.</li><li>خیار رؤیت: ملاک مخالفت وصف است.</li></ul>`,
+  vocab:`<b>واژگان:</b> الْبَائِع (فروشنده)، يُقْبَض (قبض شود)، خِيَارُ الرُّؤْيَة (خیار دیدن)، خَالَفَ الْوَصْف (مخالفت با وصف).`,
+  qa:[{q:"شرط ثبوت خیار تأخیر چیست؟",a:"عدم قبض مبیع در سه روز و عدم اشتراط خیار از سوی بایع."}]},
+
+ {subj:"kifaya",id:"kf_1",title:"مقدمة: موضوع علم اصول و عوارض ذاتی",
+  ar:`اعْلَمْ أَنَّ مَوْضُوعَ كُلِّ عِلْمٍ هُوَ مَا يُبْحَثُ فِيهِ عَنْ عَوَارِضِهِ الذَّاتِيَّةِ... وَالْأُصُولُ هِيَ الْقَوَاعِدُ الْمُمَهِّدَةُ لِاسْتِنْبَاطِ الْأَحْكَامِ الشَّرْعِيَّةِ الْفَرْعِيَّةِ عَنْ أَدِلَّتِهَا.`,
+  trans:`بدان که موضوع هر علم، چیزی است که در آن از عوارض ذاتی آن بحث می‌شود... و اصول فقه قواعدی است که برای استنباط احکام شرعی فرعی از ادله‌شان آماده شده است.`,
+  explain:`<ul><li>عوارض ذاتی: عارض بدون واسطه در عروض.</li><li>واسطه در اثبات مانع ذاتی بودن نیست.</li><li>تفاوت موضوع علم و موضوع مسئله.</li></ul>`,
+  vocab:`<b>واژگان:</b> عَوَارِض (ویژگی‌ها)، ذَاتِيَّة (ذاتی)، الْعُرُوض (عارض شدن)، مُمَهِّدَة (آماده‌کننده)
