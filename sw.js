@@ -1,4 +1,4 @@
-const CACHE = 'motale-v1';
+const CACHE = 'motale-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
