@@ -28,21 +28,19 @@ h3{font-size:16.5px;margin:12px 0 6px;color:var(--green)}
 .hidden{display:none!important}
 .bar{height:9px;background:#e5ebe5;border-radius:20px;overflow:hidden}
 .bar div{height:100%;background:linear-gradient(90deg,#1d6653,#2e8f73)}
-/* طراحی متن کتاب بازشونده و خوش‌خط */
 details.book-text{margin:10px 0;border:2px solid var(--gold);border-radius:14px;background:#fffdf2;overflow:hidden;box-shadow:0 3px 10px #b8923f1a}
 details.book-text summary{list-style:none;cursor:pointer;background:linear-gradient(135deg,#f7ecd0,#f3e3bc);color:#5c4512;padding:12px 14px;font-weight:bold;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 details.book-text summary::-webkit-details-marker{display:none}
-details.book-text summary::after{content:"▾ باز کردن / بستن";font-size:11px;background:#0f3d33;color:#fff;padding:3px 9px;border-radius:20px}
-details.book-text[open] summary::after{content:"▴ بستن متن"}
+details.book-text summary::after{content:"▾ لمس کن";font-size:11px;background:#0f3d33;color:#fff;padding:3px 9px;border-radius:20px}
+details.book-text[open] summary::after{content:"▴ بستن"}
 .arabic{font-size:20px;line-height:2.7;direction:rtl;padding:16px 18px;font-family:"Traditional Arabic","Amiri","Scheherazade New",Tahoma,serif;font-weight:bold;color:#111d18;letter-spacing:0.3px;text-align:justify}
-/* ترجمه و توضیح خودمونی */
 .trans{background:#eef6f1;border-right:5px solid #1d6653;padding:12px 14px;border-radius:10px;margin:10px 0;font-size:13.5px;line-height:2.1;color:#163027}
 .simple-box{background:#fff7e6;border-right:5px solid #d49b27;padding:12px 14px;border-radius:10px;margin:10px 0;font-size:13.5px;line-height:2.1;color:#3d2c08;white-space:pre-line}
 .vocab-box{background:#f4f5f8;border:1px dashed #b8c0cc;padding:10px 12px;border-radius:10px;margin:9px 0;font-size:12.5px;line-height:2;color:#33414d}
 .summary-box{background:#e9f7ef;border:1px solid #b7e2c9;border-radius:12px;padding:12px 14px;margin:10px 0}
 .summary-box b{color:#0f5132;display:block;margin-bottom:5px}
 .summary-box ul{margin:4px 0;padding-right:18px;font-size:13px;line-height:2;color:#144a30}
-.qa-box{background:#fff;border:1px solid var(--border);border-radius:11px;padding:11px;margin:8px 0;box-shadow:0 2px 6px #00000008}
+.qa-box{background:#fff;border:1px solid var(--border);border-radius:11px;padding:11px;margin:8px 0}
 .qa-q{font-weight:bold;font-size:13.5px;color:#163027;margin-bottom:6px}
 .qa-a{font-size:13px;line-height:2;color:#33473e;margin-top:7px;background:#f3f8f5;padding:9px 11px;border-radius:8px}
 .done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 9px;font-size:11px}
@@ -84,31 +82,18 @@ details.book-text[open] summary::after{content:"▴ بستن متن"}
   <p class="muted" id="subjScope"></p>
   <div class="bar"><div id="subjProgress" style="width:0%"></div></div>
   <p id="subjProgressText" class="muted"></p>
-  <button class="primary" onclick="startSubjQuiz()">✍️ آزمون این کتاب</button>
  </div>
- <div id="subjQuizBox" class="hidden"></div>
  <div id="subjList"></div>
 </section>
 </main>
 
-<script src="lessons.js"></script>
 <script>
-if("serviceWorker" in navigator){
- navigator.serviceWorker.getRegistrations().then(function(regs){
-  for(var i=0;i<regs.length;i++)regs[i].unregister();
- });
-}
-if(window.caches){
- caches.keys().then(function(keys){
-  for(var i=0;i<keys.length;i++)caches.delete(keys[i]);
- });
-}
 function $(id){return document.getElementById(id);}
 function get(k,d){try{var v=localStorage.getItem("motale_"+k);if(v!==null)return JSON.parse(v);}catch(e){}return d;}
 function put(k,v){try{localStorage.setItem("motale_"+k,JSON.stringify(v));}catch(e){}}
 var doneMap=get("doneMap",{});
 var currentSubj=null;
-var contentData=window.LESSONS||[];
+var contentData=[];
 
 var syllabus={
  makasib4:{title:"⚖️ مکاسب جلد ۴ (شیخ انصاری)",scope:"از ابتدای «القول فی شرائط العوضین» تا ابتدای «الخیارات» (ص ۹ تا ۳۷۸)"},
@@ -120,18 +105,6 @@ var syllabus={
  mizan:{title:"🕌 تفسیر المیزان جلد ۱۳",scope:"سوره مبارکه إسراء"},
  tasnim:{title:"📗 تفسیر تسنیم جلد ۲۸",scope:"سوره اعراف، از شروع سوره تا انتهای آیه ۲۲"}
 };
-
-var quizBank={
- makasib4:[{q:"شرط اول عوضین چیست؟",o:["مال بودن","ملک بودن","قدرت بر تسلیم","علم"],a:0}],
- makasib5:[{q:"خیار مجلس تا کی است؟",o:["تا افتراق","سه روز","یک هفته","تا رؤیت"],a:0}],
- kifaya:[{q:"دلالت صیغه امر بر وجوب؟",o:["وضع","حکم عقل یا اطلاق","اجماع","ضرورت"],a:1}],
- halqa3:[{q:"دلیل محرز چه ویژگی دارد؟",o:["کشف از واقع","فقط وظیفه عملی","حکم حکومتی","اجماع"],a:0}],
- nihayat:[{q:"عدم چیست؟",o:["وجود ناقص","رفع وجود","ماهیت","عرض"],a:1}],
- tajrid:[{q:"دیدگاه امامیه در افعال بندگان؟",o:["جبر","تفویض","امر بین الامرین","توقف"],a:2}],
- mizan:[{q:"سوره اسراء با چه مطلبی آغاز می‌شود؟",o:["توحید","اسراء پیامبر","قصص موسی","معاد"],a:1}],
- tasnim:[{q:"محدوده تسنیم ج۲۸ تا کدام آیه؟",o:["آیه ۱۰","آیه ۲۲","آیه ۵۰","کل سوره"],a:1}]
-};
-var subjQuizIdx=0,subjQuizScore=0;
 
 function safe(s){
  if(s===null||s===undefined)s="";
@@ -152,9 +125,8 @@ function go(id){
 function openSubject(key){
  if(!syllabus[key])return;
  currentSubj=key;
- $("subjTitle").textContent=syllabus[key].title;
- $("subjScope").textContent="محدوده: "+syllabus[key].scope;
- $("subjQuizBox").classList.add("hidden");
+ if($("subjTitle"))$("subjTitle").textContent=syllabus[key].title;
+ if($("subjScope"))$("subjScope").textContent="محدوده: "+syllabus[key].scope;
  go("subject");
  renderSubject();
 }
@@ -175,18 +147,18 @@ function renderSubject(){
   }
  }
  var pct=all?Math.round(done/all*100):0;
- $("subjProgress").style.width=pct+"%";
- $("subjProgressText").textContent="مطالعه‌شده: "+done+" از "+all+" ("+pct+"٪)";
+ if($("subjProgress"))$("subjProgress").style.width=pct+"%";
+ if($("subjProgressText"))$("subjProgressText").textContent="مطالعه‌شده: "+done+" از "+all+" ("+pct+"٪)";
  var html="";
  for(i=0;i<items.length;i++){
   d=items[i];
   html+="<div class='card'><div style='display:flex;justify-content:space-between;align-items:center'><b style='font-size:15px;color:#0f3d33'>"+safe(d.title)+"</b>"+(doneMap[d.id]?"<span class='done-badge'>خوانده شد ✓</span>":"")+"</div>";
   html+="<details class='book-text'><summary>📖 متن اصلی کتاب (برای باز شدن لمس کن)</summary><div class='arabic'>"+d.ar+"</div></details>";
   html+="<div class='trans'><b>📝 ترجمه روان:</b><br>"+d.trans+"</div>";
-  html+="<div class='simple-box'><b>💬 توضیح خودمونی و مثال ساده:</b><br>"+safe(d.simple)+"</div>";
+  if(d.simple)html+="<div class='simple-box'><b>💬 توضیح خودمونی و مثال ساده:</b><br>"+safe(d.simple)+"</div>";
   if(d.vocab)html+="<div class='vocab-box'>"+d.vocab+"</div>";
   if(d.summary&&d.summary.length){
-   html+="<div class='summary-box'><b>⚡ خلاصه امتحانی (شب امتحان):</b><ul>";
+   html+="<div class='summary-box'><b>⚡ خلاصه امتحانی:</b><ul>";
    for(var s=0;s<d.summary.length;s++)html+="<li>"+safe(d.summary[s])+"</li>";
    html+="</ul></div>";
   }
@@ -197,24 +169,13 @@ function renderSubject(){
   }
   html+="<button class='secondary full' style='margin-top:6px' onclick=\"toggleDone('"+d.id+"')\">"+(doneMap[d.id]?"لغو خوانده‌شد":"علامت خوانده‌شد")+"</button></div>";
  }
- $("subjList").innerHTML=html||"<div class='card muted'>هنوز درسی در این بخش اضافه نشده است.</div>";
+ if(!html){
+  html="<div class='card'><b>✅ این درس باز شد و آماده است.</b><p class='muted'>متن صفحات این کتاب را بفرست تا با متن عربی خوش‌خط، ترجمه روان، توضیح خودمونی و مثال ساده، خلاصه امتحانی و پرسش و پاسخ همین‌جا قرار بگیرد.</p></div>";
+ }
+ if($("subjList"))$("subjList").innerHTML=html;
 }
 function toggleQA(id){var el=$("qa_"+id);if(el)el.classList.toggle("hidden");}
 function toggleDone(id){doneMap[id]=!doneMap[id];put("doneMap",doneMap);renderSubject();renderAll();}
-function startSubjQuiz(){
- var bank=quizBank[currentSubj]||[];if(!bank.length)return;
- subjQuizIdx=0;subjQuizScore=0;$("subjQuizBox").classList.remove("hidden");renderSubjQuiz();
-}
-function renderSubjQuiz(){
- var bank=quizBank[currentSubj]||[];
- if(subjQuizIdx>=bank.length){
-  $("subjQuizBox").innerHTML="<div class='card'><b>نتیجه:</b> "+subjQuizScore+" از "+bank.length+"<br><button class='primary' onclick='startSubjQuiz()'>آزمون مجدد</button></div>";return;
- }
- var q=bank[subjQuizIdx],html="<div class='card'><b>"+q.q+"</b>";
- for(var i=0;i<q.o.length;i++)html+="<button class='q-opt' onclick='ansSubjQuiz("+i+")'>"+q.o[i]+"</button>";
- $("subjQuizBox").innerHTML=html+"</div>";
-}
-function ansSubjQuiz(i){var b=quizBank[currentSubj];if(b&&i===b[subjQuizIdx].a)subjQuizScore++;subjQuizIdx++;renderSubjQuiz();}
 
 renderAll();
 </script>
