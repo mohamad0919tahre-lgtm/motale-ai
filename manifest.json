@@ -1,0 +1,21 @@
+{
+  "name": "مطالع | همراه علمی طلبه",
+  "short_name": "مطالع",
+  "description": "همراه علمی و هوشمند طلاب حوزه‌های علمیه",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f4ed",
+  "theme_color": "#103f35",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
