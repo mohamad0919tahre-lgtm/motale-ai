@@ -7,66 +7,74 @@
 <title>مطالع | کتاب مجازی کفایه</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#0f3d33;--gold:#b8923f;--bg:#f4f1e6;--paper:#fffdf5;--text:#1f2f28;--muted:#6f7d75;--border:#e6dfc8}
+:root{--green:#0f3d33;--green2:#1d6653;--gold:#b8923f;--bg:#f4f1e6;--paper:#fffdf5;--text:#1f2f28;--muted:#5f6d65;--border:#e2d8bc}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
 button{cursor:pointer;font:inherit}
-header{background:linear-gradient(140deg,#0f3d33,#24725a);color:white;padding:16px 16px 20px;border-radius:0 0 22px 22px}
+header{background:linear-gradient(140deg,#0f3d33,#24725a);color:white;padding:16px 16px 20px;border-radius:0 0 22px 22px;box-shadow:0 4px 12px #0f3d3320}
 .logo{font-size:23px;font-weight:bold;color:#f5e6bd}
-.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:3px;font-weight:normal}
-main{max-width:800px;margin:auto;padding:12px 10px 90px}
+.logo small{display:block;font-size:11.5px;color:#d9e8df;margin-top:3px;font-weight:normal}
+main{max-width:820px;margin:auto;padding:12px 10px 90px}
 .page{display:none}.page.active{display:block}
-.card{background:#fffefa;border:1px solid var(--border);border-radius:16px;padding:13px;margin:10px 0}
-h3{font-size:16px;margin:10px 0 6px;color:var(--green)}
+.card{background:#fffefa;border:1px solid var(--border);border-radius:15px;padding:13px;margin:10px 0;box-shadow:0 2px 8px #173c3008}
+h3{font-size:16px;margin:8px 0 6px;color:var(--green)}
 .muted{font-size:12px;color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.tile{border:1px solid var(--border);background:#fffefa;border-radius:14px;padding:12px 7px;min-height:90px;color:var(--green);font-weight:bold;text-align:center}
-.tile span{display:block;font-size:22px;margin-bottom:4px}
-.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:4px}
-.primary{border:0;background:var(--green);color:white;padding:11px 14px;border-radius:11px;font-weight:bold;width:100%}
+.primary{border:0;background:var(--green);color:white;padding:11px 14px;border-radius:11px;font-weight:bold;width:100%;margin:6px 0}
 .secondary{border:0;background:#e7efe9;color:var(--green);padding:8px 11px;border-radius:9px;font-size:12px;font-weight:bold}
 .hidden{display:none!important}
+
+/* کتاب مجازی */
 .book-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
 .book-title{font-size:15px;font-weight:bold;color:var(--green)}
 .book-pages-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
-.book-pages-strip button{border:1px solid var(--border);background:#fffefa;color:var(--text);border-radius:20px;padding:5px 12px;font-size:12px;white-space:nowrap}
-.book-pages-strip button.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:bold}
-.book-paper{background:linear-gradient(160deg,#fffef9,#fdf8ea);border:2px solid #d8c99e;border-radius:18px;padding:16px 12px 14px;margin:8px 0 12px;box-shadow:inset 0 0 25px #c9b78233,0 6px 20px #00000012;position:relative;min-height:360px}
+.book-pages-strip button{border:1px solid var(--border);background:#fffefa;color:var(--text);border-radius:20px;padding:5px 13px;font-size:12.5px;white-space:nowrap;font-weight:bold}
+.book-pages-strip button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.book-paper{background:linear-gradient(160deg,#fffef9,#fdf8ea);border:2px solid #d8c99e;border-radius:18px;padding:16px 12px 14px;margin:8px 0 12px;box-shadow:inset 0 0 25px #c9b78233,0 6px 18px #00000012;position:relative}
 .book-page-num-top{text-align:center;color:#7a6840;font-size:14px;margin-bottom:6px;font-weight:bold}
 .book-page-num-top span{display:inline-block;border:1px solid #cbb886;border-radius:6px;padding:1px 12px;background:#fffdf4}
-.book-arabic{direction:rtl;text-align:center;font-family:"Noto Naskh Arabic","Droid Arabic Naskh","Amiri","Traditional Arabic","Scheherazade New","Times New Roman",serif;color:#111c17;font-size:21px;line-height:2.2;padding:6px 4px 8px;font-weight:bold}
+.book-arabic{direction:rtl;text-align:center;font-family:"Noto Naskh Arabic","Droid Arabic Naskh","Amiri","Traditional Arabic","Scheherazade New","Times New Roman",serif;color:#111c17;font-size:21px;line-height:2.25;padding:8px 6px 10px;font-weight:bold;letter-spacing:0.2px}
 .book-arabic.big{font-size:25px}
 .book-arabic .h-brown{color:#6d4c16;display:block;margin:8px 0;font-size:1.15em}
-.book-arabic .h-blue{color:#1b4e82;display:block;margin:8px 0;font-size:1.12em}
+.book-arabic .h-blue{color:#1b4e82;display:block;margin:8px 0;font-size:1.13em}
 .book-arabic .fn-num{color:#b86b1b;font-size:0.62em;vertical-align:super}
 .book-footnotes{margin-top:12px;padding-top:8px;border-top:1px solid #bfae7c;font-size:13px;line-height:1.9;color:#4b422f;text-align:right;font-family:"Noto Naskh Arabic","Droid Arabic Naskh",Tahoma,serif}
+.book-footnotes div{margin:4px 0}
 .book-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
 .book-nav button{flex:1;border:0;background:var(--green);color:#fff;padding:11px 8px;border-radius:11px;font-weight:bold;font-size:13px}
 .book-nav button:disabled{opacity:.35}
-.font-controls{display:flex;gap:6px;margin-bottom:4px}
-.sec-box{border-radius:13px;padding:12px 13px;margin:9px 0;font-size:13px;line-height:2}
-.trans{background:#eef6f1;border-right:5px solid #1d6653}
-.simple-box{background:#fff7e6;border-right:5px solid #d49b27;white-space:pre-line}
-.summary-box{background:#e9f7ef;border:1px solid #b7e2c9}
+.font-controls{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.sec-box{border-radius:13px;padding:12px 13px;margin:9px 0;font-size:13.2px;line-height:2}
+.trans{background:#eef6f1;border-right:5px solid #1d6653;color:#153027}
+.simple-box{background:#fff7e6;border-right:5px solid #d49b27;color:#3d2c08;white-space:pre-line}
+.summary-box{background:#e9f7ef;border:1px solid #b7e2c9;color:#144a30}
 .summary-box ul{margin:4px 0;padding-right:18px}
 .qa-box{background:#fffefa;border:1px solid var(--border);border-radius:11px;padding:10px;margin:7px 0}
-.qa-q{font-weight:bold;font-size:13px;margin-bottom:5px}
-.qa-a{font-size:12.5px;line-height:1.9;margin-top:6px;background:#f3f8f5;padding:8px 10px;border-radius:8px}
+.qa-q{font-weight:bold;font-size:13px;color:#163027;margin-bottom:5px}
+.qa-a{font-size:12.8px;line-height:1.95;color:#33473e;margin-top:6px;background:#f3f8f5;padding:8px 10px;border-radius:8px}
 .q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px}
 .q-res{margin-top:6px;font-weight:bold;font-size:13px}
+
+/* خلاصه نموداری شاخه‌ای */
+.tree-box{background:#f3f6fb;border:1px solid #cdd8e8;border-radius:13px;padding:12px 12px 10px;margin:9px 0;direction:rtl;font-size:12.8px;line-height:1.9}
+.tree-title{font-weight:bold;color:#173b6c;margin-bottom:6px;font-size:13.5px}
+.tree-root{display:inline-block;background:#0f3d33;color:#fff;padding:3px 10px;border-radius:8px;font-weight:bold;font-size:12.5px;margin-bottom:6px}
+.tree-branch{border-right:3px solid #7a9bc9;margin-right:10px;padding-right:10px;margin-top:5px}
+.tree-node{font-weight:bold;color:#163a66;margin-top:4px}
+.tree-sub{margin-right:12px;padding-right:8px;border-right:2px dotted #9fb5d6;color:#2c3e55}
+.tree-ex{color:#6b420b;background:#fff7e0;border-radius:6px;padding:2px 7px;display:inline-block;margin-top:3px;font-size:12px}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">مطالع <small>کتاب مجازی کفایه‌الاصول ۱ | پایه نهم</small></div>
+ <div class="logo">مطالع <small>کتاب مجازی کفایه‌الاصول ۱ (صفحات ۱۷ تا ۲۴) | پایه نهم</small></div>
 </header>
 
 <main>
 <section id="home" class="page active">
  <div class="card">
-  <b>📘 کتاب مجازی کفایه (صفحات ۱۷ تا ۲۲)</b>
-  <p class="muted">متن کتاب با فونت کتابی و اعراب، ترجمه روان، توضیح خودمونی با مثال ساده، خلاصه شب امتحان، پرسش و پاسخ و تست.</p>
-  <button class="primary" onclick="openBook()">📖 باز کردن کتاب مجازی کفایه</button>
+  <b>📘 کتاب مجازی کفایه — دقیق و امتحانی</b>
+  <p class="muted">متن اصلی با اعراب و پاورقی، ترجمه دقیق، توضیح خودمونی، <b>خلاصه نموداری شاخه‌ای با مثال کوتاه</b>، خلاصه شب امتحان، پرسش و پاسخ و تست.</p>
+  <button class="primary" onclick="openBook()">📖 باز کردن کتاب مجازی (صفحات ۱۷ تا ۲۴)</button>
  </div>
 </section>
 
@@ -79,6 +87,7 @@ h3{font-size:16px;margin:10px 0 6px;color:var(--green)}
  <div class="font-controls">
   <button class="secondary" onclick="changeFont(-1)">🔍 کوچک‌تر</button>
   <button class="secondary" onclick="changeFont(1)">🔎 بزرگ‌تر</button>
+  <button class="secondary" onclick="toggleArabic()" id="togBtn">👁️ بستن متن عربی (خودآزمایی)</button>
  </div>
  <div class="book-paper" id="bookPaper"></div>
  <div class="book-nav">
@@ -99,7 +108,7 @@ try{
 }catch(e){}
 
 function $(id){return document.getElementById(id);}
-var fontDelta=0,currentPage=0;
+var fontDelta=0,currentPage=0,hideArabic=false;
 
 var PAGES=[
 {
@@ -107,13 +116,11 @@ var PAGES=[
  label:"ص ۱۷",
  html:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ<br><br>الحمد لله ربّ العالمين ، والصلاة والسلام على<br>محمّد وآله<br>الطاهرين ، ولعنة الله على أعدائهم أجمعين<br><br>وبعد ، فقد رتّبته على مقدّمة ومقاصد وخاتمة<br><br><span class='h-brown'>أمّا المقدّمة</span><br>ففي بيان امور :",
  footnotes:[],
- trans:"به نام خداوند بخشنده مهربان. سپاس برای خداوند پروردگار جهانیان است، و صلوات و سلام بر محمد و خاندان پاکش، و لعنت خدا بر همه دشمنانشان باد. و اما بعد: من آن را بر مقدمه و مقاصد و خاتمه مرتب کردم. اما مقدمه، در بیان چند امر است.",
- simple:"خیلی خودمونی: آخوند کتاب کفایه را در سه بخش چیده است:\n۱) مقدمه: مباحث پایه‌ای پیش‌نیاز اصول.\n۲) مقاصد: اصل مباحث اصولی.\n۳) خاتمه: بحث اجتهاد و تقلید.\n\nمثال ساده: مثل ساختن خانه؛ اول نقشه و مصالح پایه (مقدمه)، بعد اتاق‌های اصلی (مقاصد) و آخر ضمیمه (خاتمه).",
- summary:["کتاب کفایه سه بخش دارد: مقدمه، مقاصد، خاتمه.","مقدمه کفایه در بیان چند امر مقدماتی است."],
- qa:[
-  {q:"کتاب کفایه بر چند بخش مرتب شده؟",a:"سه بخش: مقدمه، مقاصد و خاتمه."},
-  {q:"مقدمه کفایه درباره چیست؟",a:"در بیان چند امر مقدماتی."}
- ],
+ trans:"به نام خداوند بخشنده مهربان. سپاس برای خداوند پروردگار جهانیان است، و صلوات و سلام بر محمد و خاندان پاکش، و لعنت خدا بر همه دشمنانشان باد. و اما بعد: من آن (کتاب کفایه) را بر مقدمه و مقاصد و خاتمه مرتب کردم. اما مقدمه، در بیان چند امر (مطلب مقدماتی) است.",
+ simple:"آخوند کتاب کفایه را در سه بخش کلی چیده است:\n۱) مقدمه: مباحث پایه‌ای پیش‌نیاز اصول.\n۲) مقاصد: اصل مباحث اصولی.\n۳) خاتمه: بحث اجتهاد و تقلید.\n\nمثال ساده: مثل ساختن خانه؛ اول نقشه و مصالح پایه (مقدمه)، بعد اتاق‌های اصلی (مقاصد) و آخر ضمیمه (خاتمه).",
+ tree:"<div class='tree-title'>🌳 نمودار شاخه‌ای صفحه ۱۷</div><div class='tree-root'>ساختار کتاب کفایه</div><div class='tree-branch'><div class='tree-node'>۱) مقدّمة</div><div class='tree-sub'>مباحث پایه و پیش‌نیاز</div><div class='tree-branch'><div class='tree-node'>۲) مقاصد</div><div class='tree-sub'>اصل مباحث اصول</div></div><div class='tree-branch'><div class='tree-node'>۳) خاتمة</div><div class='tree-sub'>اجتهاد و تقلید</div></div><div class='tree-ex'>مثال کوتاه: نقشه پایه ← اتاق‌های اصلی ← ضمیمه</div></div>",
+ summary:["ساختار کتاب کفایه: ۱) مقدّمة ۲) مقاصد ۳) خاتمة.","مقدمه کفایه در بیان چند امر مقدماتی است."],
+ qa:[{q:"کتاب کفایه بر چند بخش مرتب شده؟",a:"سه بخش: مقدمة، مقاصد و خاتمة."},{q:"مقدمه کفایه درباره چیست؟",a:"در بیان چند امر مقدماتی."}],
  quiz:{q:"کتاب کفایه شامل کدام بخش‌هاست؟",o:["مقدمه، مقاصد، خاتمه","فقط مقاصد","مقدمه و خاتمه","ده باب"],a:0}
 },
 {
@@ -122,26 +129,22 @@ var PAGES=[
  html:"<span class='h-brown'>الأوّل</span><br><span class='h-brown'>[موضوع العلم ومسائله]</span><br><span class='h-blue'>[موضوع كلّ علم]</span><br>إنّ موضوع كلّ علم <span class='fn-num'>١</span> - وهو الذي يبحث فيه عن عوارضه الذاتيّة <span class='fn-num'>٢</span> ، أي",
  footnotes:["<b>(١)</b> قبل الخوض في بيان موضوع كلّ علم ، يجب التنبّه على أصل الحاجة إلى الموضوع في العلوم. وكأنّه من الأصل المسلّم عند المصنّف (ره) كما هو كذلك عند أكثر أهل التحقيق ، ولعلّه لئلا يذكره المصنّف (ره) في المقام. وقد خالفهم المحقّق العراقيّ وأنكر الحاجة إلى الجامع."],
  trans:"امر اول: [موضوع علم و مسائل آن] [موضوع هر علم]: به‌راستی که موضوع هر علم — و آن چیزی است که در آن از عوارض ذاتی‌اش بحث می‌شود، یعنی...",
- simple:"هر علم یک موضوع دارد و در آن از عوارض ذاتی آن موضوع بحث می‌شود؛ یعنی ویژگی‌هایی که مستقیم و بدون واسطه به خود موضوع مربوط‌اند.\n\nمثال ساده: موضوع علم نحو «کلمه و کلام» است و عوارض ذاتی‌اش «اعراب و بناء» است.\n\nنکته پاورقی: آخوند نیاز به موضوع واحد را مسلم می‌داند، اما محقق عراقی منکر نیاز به جامع است.",
- summary:["موضوع هر علم: آنچه از عوارض ذاتی‌اش بحث می‌شود.","پاورقی مهم: محقق عراقی منکر نیاز به جامع است."],
- qa:[
-  {q:"موضوع هر علم چیست؟",a:"آنچه در آن علم از عوارض ذاتی آن بحث می‌شود."},
-  {q:"نظر محقق عراقی درباره موضوع علم؟",a:"نیاز به جامع را انکار کرده است."}
- ],
+ simple:"هر علم یک موضوع دارد و در آن از عوارض ذاتی آن موضوع بحث می‌شود؛ یعنی ویژگی‌هایی که مستقیم و بدون واسطه به خود موضوع مربوط‌اند.\n\nمثال ساده: موضوع علم نحو «کلمه و کلام» است و عوارض ذاتی‌اش «اعراب و بناء» است.\n\nنکته پاورقی (خیلی امتحانی): آخوند نیاز به موضوع واحد را مسلم می‌داند، اما محقق عراقی منکر نیاز به جامع است.",
+ tree:"<div class='tree-title'>🌳 نمودار شاخه‌ای صفحه ۱۹</div><div class='tree-root'>موضوع کلّ علم</div><div class='tree-branch'><div class='tree-node'>تعریف</div><div class='tree-sub'>آنچه از عوارض ذاتی آن بحث می‌شود</div></div><div class='tree-branch'><div class='tree-node'>نیاز به جامع (پاورقی)</div><div class='tree-sub'>مسلّم نزد آخوند و محققان ↔ منکر: محقق عراقی</div></div><div class='tree-ex'>مثال کوتاه: نحو = کلمه و کلام (موضوع) ← اعراب و بناء (عارض ذاتی)</div>",
+ summary:["موضوع هر علم: آنچه از عوارض ذاتی‌اش بحث می‌شود.","عوارض ذاتی: بدون واسطه در عروض.","پاورقی مهم: محقق عراقی منکر نیاز به جامع است."],
+ qa:[{q:"موضوع هر علم چیست؟",a:"آنچه در آن علم از عوارض ذاتی آن بحث می‌شود."},{q:"نظر محقق عراقی درباره موضوع علم؟",a:"نیاز به جامع را انکار کرده است."}],
  quiz:{q:"موضوع هر علم از نظر آخوند چیست؟",o:["ذات موضوع و محمول","آنچه در آن از عوارض ذاتی‌اش بحث می‌شود","ادله اربعه","مسائل جزئی"],a:1}
 },
 {
  num:"۲۰",
  label:"ص ۲۰",
- html:"بلا واسطة في العروض <span class='fn-num'>١</span> - هو نفس موضوعات مسائله عيناً وما يتّحد معها خارجاً ، وإن كان يغايرها مفهوماً تغاير الكلّيّ ومصاديقه والطبيعيّ وأفراده <span class='fn-num'>٢</span>.<br><br><span class='h-blue'>[مسائل العلوم]</span><br>والمسائل عبارة عن جملة من قضايا متشتّتة ، جمعها اشتراكها في الدخل في الغرض الذي لأجله دوّن هذا العلم. فلذا قد يتداخل بعض العلوم في بعض المسائل ممّا كان له دخل في مهمّين <span class='fn-num'>٣</span> ، لأجل كلّ منهما دوّن علم على حدة ، فيصير من مسائل العلمين <span class='fn-num'>٤</span>.",
+ html:"بلا واسطة في العروض <span class='fn-num'>١</span> - هو نفس موضوعات مسائله عيناً وما يتّحد معها خارجاً ، وإن كان يغايرها مفهوماً تغاير الكلّيّ ومصاديقه والطبيعيّ وأفراده <span class='fn-num'>٢</span>.<br><br><span class='h-blue'>[مسائل العلوم]</span><br>والمسائل عبارة عن جملة من قضايا متشتّتة ، جمعها اشتراكها في الدخل في الغرض الذي لأجله دوّن هذا العلم. فلذا قد يتداخل بعض العلوم في بعض المسائل ممّا كان له دخل في مهمّين <span class='fn-num'>٣</span> ، لأجل كلّ منهما دوّن علم على حدة ، فيصبح من مسائل العلمين <span class='fn-num'>٤</span>.",
  footnotes:["<b>(١)</b> كلمة : «العروض» من الأغلاط المشهورة ، ولم تساعـد عليها اللغة ، بل الصحيح : «العرض»."],
  trans:"بدون واسطه در عروض — موضوع علم همان موضوعات مسائل آن است عیناً و در خارج با آن‌ها متحد است، هرچند مفهوماً با آن‌ها فرق دارد؛ مثل فرق کلی با مصادیقش و طبیعی با افرادش. و مسائل مجموعه‌ای از قضایای پراکنده‌اند که اشتراک آن‌ها در دخالت داشتن در غرضی که به خاطر آن این علم تدوین شده، آن‌ها را جمع کرده است. پس گاهی بعضی علوم در بعضی مسائل تداخل می‌کنند چون آن مسئله در دو هدف مهم دخالت دارد؛ به خاطر هر کدام علمی جداگانه تدوین شده، پس از مسائل هر دو علم می‌شود.",
  simple:"۱) موضوع علم با موضوعات مسائل در خارج یکی است ولی در ذهن فرق دارند (مثل مفهوم کلی «حیوان» با مصداق «انسان» و «اسب»).\n۲) مسائل علم قضایای پراکنده‌ای هستند که یک غرض مشترک آن‌ها را کنار هم جمع کرده.\n۳) اگر یک مسئله در دو غرض مهم دخیل باشد، در هر دو علم بحث می‌شود.\n\nنکته پاورقی: «العروض» غلط مشهور است و صحیح آن «العرض» است.",
- summary:["موضوع علم با موضوعات مسائل در خارج متحدند.","مسائل علم: قضایای پراکنده با غرض مشترک.","تداخل علوم در بعضی مسائل به خاطر دخالت در دو مهم است.","پاورقی: صحیح «العرض» است."],
- qa:[
-  {q:"نسبت موضوع علم با موضوعات مسائل؟",a:"در خارج متحد و در مفهوم مغایرند، مثل کلی و مصادیقش."},
-  {q:"علت تداخل یک مسئله در دو علم؟",a:"دخالت آن مسئله در دو غرض مهم."}
- ],
+ tree:"<div class='tree-title'>🌳 نمودار شاخه‌ای صفحه ۲۰</div><div class='tree-root'>نسبت موضوع علم و مسائل + تداخل</div><div class='tree-branch'><div class='tree-node'>۱) موضوع علم ↔ موضوعات مسائل</div><div class='tree-sub'>اتحاد خارجی / تغایر مفهومی (کلی و مصادیق)</div><div class='tree-ex'>مثال: «حیوان» در ذهن ↔ «انسان و اسب» در خارج</div></div><div class='tree-branch'><div class='tree-node'>۲) مسائل علوم</div><div class='tree-sub'>قضایای متشتته + غرض مشترک</div></div><div class='tree-branch'><div class='tree-node'>۳) تداخل علوم در بعضی مسائل</div><div class='tree-sub'>چون آن مسئله در دو «مهمّ» دخالت دارد</div></div><div class='tree-branch'><div class='tree-node'>پاورقی مهم</div><div class='tree-sub'>«العروض» غلط مشهور / صحیح: «العرض»</div></div>",
+ summary:["موضوع علم با موضوعات مسائل در خارج متحدند.","مسائل علم: قضایای پراکنده با غرض مشترک.","تداخل علوم در بعضی مسائل به خاطر دخالت در دو مهم است.","پاورقی: صحیح «العرض» است نه «العروض»."],
+ qa:[{q:"نسبت موضوع علم با موضوعات مسائل؟",a:"در خارج متحد و در مفهوم مغایرند، مثل کلی و مصادیقش."},{q:"علت تداخل یک مسئله در دو علم؟",a:"دخالت آن مسئله در دو غرض مهم."}],
  quiz:{q:"علت تداخل بعضی علوم در بعضی مسائل چیست؟",o:["اشتراک موضوع کلی","دخالت مسئله در دو غرض مهم","تشابه نام","جهل مؤلف"],a:1}
 },
 {
@@ -151,12 +154,9 @@ var PAGES=[
  footnotes:["<b>(١)</b> في قوله : «في جملة» وجهان : الأوّل : أن يكون متعلّقا بقوله : «تدوين» ، ومعناه : أنّ حسن تدوين علمين - كانا مشتركين في مسألة أو أزيد - في جملة من مسائلهما المختلفة لأجل مهمّين ممّا لا يخفى."],
  trans:"گفته نشود: بر این اساس می‌شود دو علم در تمام مسائلشان تداخل کنند، چون دو هدف مهم ملازم وجود دارد که از هم جدا نمی‌شوند. پس در پاسخ گفته می‌شود: علاوه بر بعید بودن بلکه امتناع عادی، اصلاً صحیح نیست دو علم تدوین شود و دو نام بگیرد، بلکه یک علم تدوین می‌شود که گاهی برای هر دو هدف و گاهی برای یکی بحث می‌کند. و این برخلاف تداخل در بعضی مسائل است که نیکوست دو علم تدوین شوند و در یک مسئله یا بیشتر مشترک باشند به خاطر دو هدف مهم. و از آنچه گفتیم روشن شد که تمایز علوم فقط به اختلاف اغراض انگیزه تدوین است، نه موضوعات و نه محمولات؛ وگرنه هر باب بلکه هر مسئله یک علم جدا می‌شد، پس اختلاف در موضوع یا محمول موجب تعدد علوم نمی‌شود.",
  simple:"اشکال: اگر غرض مشترک ملاک وحدت باشد، ممکن است دو علم کامل یکی شوند.\nجواب آخوند: اولاً محال عادی است؛ ثانیاً اگر همه مسائل یکی باشد دیگر دو علم و دو اسم معنا ندارد، بلکه یک علم است. اما اشتراک در چند مسئله اشکال ندارد.\n\nنتیجه طلایی (خیلی امتحانی): تمایز علوم به «غرض» است، نه به موضوع و نه به محمول؛ چون اگر به موضوع یا محمول بود، هر مسئله‌ای یک علم جدا می‌شد.",
- summary:["جواب اشکال تداخل کامل: یا محال عادی است یا یک علم است نه دو علم.","تداخل در بعضی مسائل اشکالی ندارد.","ملاک تمایز علوم از نظر آخوند: اختلاف اغراض تدوین، نه موضوعات و محمولات."],
- qa:[
-  {q:"آیا تداخل دو علم در تمام مسائل ممکن است؟",a:"خیر، عادتاً ممتنع است و اگر باشد دو علم معنا ندارد بلکه یک علم است."},
-  {q:"نظر آخوند در ملاک تمایز علوم؟",a:"اختلاف اغراض داعیه به تدوین، نه موضوعات و محمولات."},
-  {q:"چرا موضوع و محمول ملاک تمایز نیست؟",a:"چون هر باب و هر مسئله باید علم جداگانه می‌شد."}
- ],
+ tree:"<div class='tree-title'>🌳 نمودار شاخه‌ای صفحه ۲۱</div><div class='tree-root'>دفع اشکال تداخل کامل + تمایز علوم</div><div class='tree-branch'><div class='tree-node'>اشکال: تداخل در تمام مسائل</div><div class='tree-sub'>جواب: محال عادی / یا اصلاً یک علم است نه دو علم</div></div><div class='tree-branch'><div class='tree-node'>تداخل در بعضی مسائل</div><div class='tree-sub'>جایز و نیکوست (برای دو مهم)</div></div><div class='tree-branch'><div class='tree-node'>ملاک تمایز علوم (نظر آخوند)</div><div class='tree-sub'>اختلاف اغراض داعیه به تدوین</div><div class='tree-sub'>❌ نه موضوعات، ❌ نه محمولات</div><div class='tree-ex'>مثال: اگر موضوع/محمول ملاک بود، هر مسئله یک علم جدا می‌شد!</div></div>",
+ summary:["تداخل کامل: یا محال عادی است یا یک علم است نه دو علم.","تداخل در بعضی مسائل اشکالی ندارد.","ملاک تمایز علوم: اختلاف اغراض تدوین (نه موضوع و محمول)."],
+ qa:[{q:"آیا تداخل دو علم در تمام مسائل ممکن است؟",a:"خیر، عادتاً ممتنع است و اگر باشد یک علم است نه دو علم."},{q:"نظر آخوند در ملاک تمایز علوم؟",a:"اختلاف اغراض داعیه به تدوین، نه موضوعات و محمولات."},{q:"چرا موضوع و محمول ملاک تمایز نیست؟",a:"چون هر باب و هر مسئله باید علم جداگانه می‌شد."}],
  quiz:{q:"ملاک تمایز علوم از نظر آخوند چیست؟",o:["اختلاف موضوعات","اختلاف محمولات","اختلاف اغراض داعیه به تدوین","اختلاف واضع"],a:2}
 },
 {
@@ -164,79 +164,9 @@ var PAGES=[
  label:"ص ۲۲",
  html:"وحدتهما سبباً لأن يكون من الواحد.<br><br>ثمّ إنّه ربما لا يكون لموضوع العلم - وهو الكلّيّ المتّحد مع موضوعات المسائل - عنوان خاصّ واسم مخصوص ، فيصحّ أن يعبّر عنه بكلّ ما دلّ عليه ، بداهة عدم دخل ذلك في موضو عيّته أصلا.<br><br><span class='h-blue'>[موضوع علم الاصول]</span><br>وقد انقدح بذلك أنّ موضوع علم الاصول هو الكلّيّ المنطبق على موضوعات مسائله المتشتّتة <span class='fn-num'>١</span> ، لا خصوص الأدلّة الأربعة بما هي أدلّة <span class='fn-num'>٢</span> ، بل ولا بما هي هي <span class='fn-num'>٣</span> ، ضرورة أنّ البحث في غير واحد من مسائله المهمّة ليس عن عوارضها.<br><br>وهو <span class='fn-num'>٤</span> واضح لو كان المراد بالسنّة منها <span class='fn-num'>٥</span> هو نفس قول المعصوم أو فعله أو تقريره ، كما هو المصطلح فيها ، لوضوح عدم البحث في كثير من مباحثها المهمّة - كعمدة مباحث التعادل والترجيح ، بل ومسألة حجّيّة خبر الواحد - لا عنها ولا عن سائر الأدلّة.",
  footnotes:[],
- trans:"وحدت آن دو سبب می‌شود که از واحد باشد. سپس گاهی موضوع علم عنوان خاص و نام مخصوصی ندارد — و آن کلی است که با موضوعات مسائل متحد است — پس صحیح است با هر تعبیری که بر آن دلالت کند از آن یاد شود؛ چون داشتن عنوان خاص در موضوعیت آن دخالتی ندارد. و از آنچه گفتیم روشن شد که موضوع علم اصول، کلی منطبق بر موضوعات مسائل پراکنده‌اش است، نه خصوص ادله اربعه بما هی ادلة، و نه بما هی هی؛ چون در چندین مسئله مهم اصول بحث از عوارض آن‌ها نیست. و این روشن است اگر مراد از سنت، نفس قول معصوم یا فعل یا تقریر او باشد، چون در بسیاری از مباحث مهم اصول — مثل عمده مباحث تعادل و ترجیح و حتی حجیت خبر واحد — نه از سنت بحث می‌شود و نه از سایر ادله.",
- simple:"جمع‌بندی موضوع اصول:\n۱) موضوع علم لازم نیست اسم خاص داشته باشد؛ همان کلی جامع کافی است.\n۲) موضوع اصول: کلی جامع منطبق بر موضوعات مسائل متشتته.\n۳) ادله اربعه (کتاب، سنت، اجماع، عقل) موضوع اصول نیست؛ نه بما هی ادلة و نه بما هی هی.\n۴) دلیلش: در بحث تعادل و ترجیح یا حجیت خبر واحد، بحث از عوارض قول معصوم (سنت به معنای قول/فعل/تقریر) نیست، بلکه از حجیت و تعارض ادله است.",
- summary:["موضوع علم لازم نیست عنوان خاص داشته باشد.","موضوع اصول: کلی جامع بین مسائل متشتته.","ادله اربعه موضوع اصول نیستند (نه بما هی ادلة و نه بما هی هی).","سنت اصطلاحاً: قول، فعل یا تقریر معصوم."],
- qa:[
-  {q:"آیا موضوع علم باید عنوان خاص داشته باشد؟",a:"خیر، هر تعبیری که بر کلی جامع دلالت کند کافی است."},
-  {q:"آیا ادله اربعه موضوع علم اصول است؟",a:"خیر، چون در مسائلی مثل تعادل و ترجیح و حجیت خبر واحد بحث از عوارض آن‌ها نیست."},
-  {q:"مراد از سنت چیست؟",a:"قول، فعل یا تقریر معصوم."}
- ],
- quiz:{q:"موضوع علم اصول از نظر آخوند چیست؟",o:["ادله اربعه بما هی ادلة","ادله اربعه بما هی هی","کلی جامع منطبق بر موضوعات مسائل","فقط کتاب و سنت"],a:2}
-}
-];
-
-function go(id){
- var pages=document.querySelectorAll(".page");
- for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
- var el=$(id);if(el)el.classList.add("active");
- window.scrollTo(0,0);
-}
-function openBook(){go("book");currentPage=0;renderBook();}
-function changeFont(d){fontDelta+=d;if(fontDelta>2)fontDelta=2;if(fontDelta<-2)fontDelta=-2;renderBook();}
-function goPage(i){if(i<0||i>=PAGES.length)return;currentPage=i;renderBook();window.scrollTo(0,0);}
-function prevPage(){goPage(currentPage-1);}
-function nextPage(){goPage(currentPage+1);}
-
-function renderBook(){
- var p=PAGES[currentPage];
- var strip="";
- for(var i=0;i<PAGES.length;i++){
-  strip+="<button class='"+(i===currentPage?"on":"")+"' onclick='goPage("+i+")'>"+PAGES[i].label+"</button>";
- }
- $("pageStrip").innerHTML=strip;
- var paper="<div class='book-page-num-top'><span>"+p.num+"</span></div>";
- paper+="<div class='book-arabic "+(fontDelta>0?"big":"")+"'>"+p.html+"</div>";
- if(p.footnotes&&p.footnotes.length){
-  paper+="<div class='book-footnotes'>";
-  for(var f=0;f<p.footnotes.length;f++)paper+="<div>"+p.footnotes[f]+"</div>";
-  paper+="</div>";
- }
- $("bookPaper").innerHTML=paper;
- $("prevBtn").disabled=(currentPage===0);
- $("nextBtn").disabled=(currentPage===PAGES.length-1);
-
- var ex="";
- ex+="<div class='sec-box trans'><b>📝 ترجمه روان:</b><br>"+p.trans+"</div>";
- ex+="<div class='sec-box simple-box'><b>💬 توضیح خودمونی و مثال:</b><br>"+p.simple+"</div>";
- ex+="<div class='sec-box summary-box'><b>⚡ خلاصه شب امتحان:</b><ul>";
- for(var s=0;s<p.summary.length;s++)ex+="<li>"+p.summary[s]+"</li>";
- ex+="</ul></div>";
- if(p.qa&&p.qa.length){
-  ex+="<div class='card'><b>❓ پرسش و پاسخ</b>";
-  for(var q=0;q<p.qa.length;q++){
-   var qid="qa_"+currentPage+"_"+q;
-   ex+="<div class='qa-box'><div class='qa-q'>"+p.qa[q].q+"</div><button class='secondary' onclick=\"document.getElementById('"+qid+"').classList.toggle('hidden')\">نمایش پاسخ</button><div class='qa-a hidden' id='"+qid+"'>"+p.qa[q].a+"</div></div>";
-  }
-  ex+="</div>";
- }
- if(p.quiz){
-  ex+="<div class='card'><b>✍️ تست</b><div class='qa-q' style='margin-top:6px'>"+p.quiz.q+"</div>";
-  for(var o=0;o<p.quiz.o.length;o++){
-   ex+="<button class='q-opt' onclick='answerQuiz("+o+")'>"+p.quiz.o[o]+"</button>";
-  }
-  ex+="<div class='q-res hidden' id='qres'></div></div>";
- }
- $("extrasBox").innerHTML=ex;
-}
-function answerQuiz(opt){
- var p=PAGES[currentPage],el=$("qres");
- el.classList.remove("hidden");
- if(opt===p.quiz.a){el.textContent="✅ آفرین! پاسخ درست است.";el.style.color="#1d6653";}
- else{el.textContent="❌ پاسخ درست: "+p.quiz.o[p.quiz.a];el.style.color="#a33a2b";}
-}
-
-renderBook();
-</script>
-</body>
-</html>
+ trans:"و وحدت آن دو سبب می‌شود که از واحد باشد. سپس گاهی موضوع علم عنوان خاص و نام مخصوصی ندارد — و آن کلی است که با موضوعات مسائل متحد است — پس صحیح است با هر تعبیری که بر آن دلالت کند از آن یاد شود؛ چون داشتن عنوان خاص در موضوعیت آن دخالتی ندارد. و از آنچه گفتیم روشن شد که موضوع علم اصول، کلی منطبق بر موضوعات مسائل پراکنده‌اش است، نه خصوص ادله اربعه بما هی ادلة، و نه بما هی هی؛ چون در چندین مسئله مهم اصول بحث از عوارض آن‌ها نیست. و این روشن است اگر مراد از سنت، نفس قول معصوم یا فعل یا تقریر او باشد، چون در بسیاری از مباحث مهم اصول — مثل عمده مباحث تعادل و ترجیح و حتی حجیت خبر واحد — نه از سنت بحث می‌شود و نه از سایر ادله.",
+ simple:"جمع‌بندی موضوع اصول:\n۱) موضوع علم لازم نیست اسم خاص داشته باشد؛ همان کلی جامع کافی است.\n۲) موضوع اصول: کلی جامع منطبق بر موضوعات مسائل متشتته.\n۳) ادله اربعه (کتاب، سنت، اجماع، عقل) موضوع اصول نیست؛ نه بما هی ادلة و نه بما هی هی.\n۴) دلیلش: در تعادل و ترجیح یا حجیت خبر واحد، بحث از عوارض قول معصوم (سنت) نیست، بلکه از حجیت و تعارض ادله است.",
+ tree:"<div class='tree-title'>🌳 نمودار شاخه‌ای صفحه ۲۲</div><div class='tree-root'>موضوع علم اصول</div><div class='tree-branch'><div class='tree-node'>۱) عنوان خاص لازم نیست</div><div class='tree-sub'>همان کلی جامع کافی است</div></div><div class='tree-branch'><div class='tree-node'>۲) موضوع اصول</div><div class='tree-sub'>کلی جامع منطبق بر موضوعات مسائل متشتته</div></div><div class='tree-branch'><div class='tree-node'>۳) ادله اربعه موضوع نیستند</div><div class='tree-sub'>❌ بما هی ادلة ❌ بما هی هی</div><div class='tree-ex'>مثال: در «حجیت خبر واحد» بحث از عوارض قول معصوم نیست، بحث از حجیت خودِ خبر است.</div></div><div class='tree-branch'><div class='tree-node'>سنت اصطلاحاً</div><div class='tree-sub'>قول، فعل یا تقریر معصوم</div></div>",
+ summary:["موضوع علم لازم نیست عنوان خاص داشته باشد.","موضوع اصول: کلی جامع بین مسائل متشتته.","ادله اربعه موضوع اصول نیستند (نه بما هی ادلة و نه بما هی هی).","سنت: قول، فعل یا تقریر معصوم."],
+ qa:[{q:"آیا موضوع علم باید عنوان خاص داشته باشد؟",a:"خیر، هر تعبیری که بر کلی جامع دلالت کند کافی است."},{q:"آیا ادله اربعه موضوع علم اصول است؟",a:"خیر، چون در مسائلی مثل تعادل و ترجیح و حجیت خبر واحد بحث از عوارض آن‌ها نیست."},{q:"مراد از سنت چیست؟",a:"قول، فعل یا تقریر معصوم."}],
+ quiz:{q:"موضوع ع
