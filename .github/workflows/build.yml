@@ -1,101 +1,242 @@
-name: Build APK
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d3b32" />
+  <title>مطالع | همراه علمی طلبه</title>
+  <style>
+    :root{
+      --green:#0d3b32;--green2:#145b4c;--mint:#e7f2ed;--gold:#c7a45b;
+      --cream:#f7f6f0;--paper:#fffefa;--ink:#172b26;--muted:#718078;
+      --line:#e6e9e3;--shadow:0 12px 32px rgba(13,59,50,.08);--danger:#b64a45;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px}
+    header{background:linear-gradient(135deg,var(--green),#174f43);color:#fff;padding:22px 18px 26px;border-radius:0 0 26px 26px;box-shadow:var(--shadow)}
+    .top{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:43px;height:43px;border-radius:15px;background:rgba(255,255,255,.13);display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);font-size:23px}
+    .brand h1{font-size:22px;margin:0;letter-spacing:-1px}
+    .brand small{display:block;color:#c7ddd4;font-size:11px;margin-top:4px}
+    .avatar{border:1px solid rgba(255,255,255,.3);background:#ffffff18;color:#fff;border-radius:50%;width:40px;height:40px;font-weight:bold}
+    .welcome{margin-top:24px}
+    .welcome small{color:#c7ddd4}
+    .welcome h2{margin:7px 0 5px;font-size:22px}
+    .welcome p{margin:0;color:#d9e8e2;font-size:12px}
+    .container{padding:18px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:7px 0 13px}
+    .section-head h3{margin:0;font-size:16px}
+    .muted{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 4px 16px rgba(20,50,40,.035)}
+    .hero-card{background:linear-gradient(135deg,#e9f2ed,#f8f6e9);border:1px solid #dce8df}
+    .quick{display:flex;align-items:center;gap:11px;min-height:82px}
+    .quick .ico{width:43px;height:43px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:21px}
+    .quick b{font-size:13px;display:block}
+    .quick small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.7}
+    .progress{height:8px;background:#e4e9e3;border-radius:20px;overflow:hidden;margin:12px 0 7px}
+    .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),#70a58e);border-radius:20px}
+    .btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-size:12px;font-weight:bold}
+    .btn.gold{background:var(--gold);color:#23352d}
+    .btn.light{background:var(--mint);color:var(--green)}
+    .btn.outline{background:transparent;color:var(--green);border:1px solid #b9cec3}
+    .btn.full{width:100%}
+    .field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fffefa;outline:none;color:var(--ink);font-size:13px}
+    .field:focus{border-color:#78a995;box-shadow:0 0 0 3px #dcece4}
+    textarea.field{resize:vertical;min-height:100px;line-height:1.9}
+    label{display:block;font-size:12px;font-weight:bold;margin:13px 0 7px}
+    .page{display:none}.page.active{display:block}
+    .nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fffefa;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:8px max(5px,calc((100vw - 760px)/2)) calc(8px + env(safe-area-inset-bottom))}
+    .nav button{flex:1;max-width:145px;border:0;background:transparent;color:#7a8981;padding:7px 2px;font-size:10px}
+    .nav button span{display:block;font-size:20px;margin-bottom:4px}
+    .nav button.active{color:var(--green);font-weight:bold}
+    .row{display:flex;align-items:center;gap:9px}
+    .between{justify-content:space-between}
+    .stack{display:grid;gap:10px}
+    .item{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fffefa}
+    .item b{font-size:13px}
+    .item p{font-size:11px;color:var(--muted);line-height:1.8;margin:6px 0 0}
+    .tag{font-size:10px;color:var(--green);background:var(--mint);padding:5px 8px;border-radius:30px}
+    .empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+    .answer{border:1px solid var(--line);padding:12px;border-radius:12px;margin:8px 0;background:#fffefa;font-size:12px}
+    .answer.correct{border-color:#74aa8c;background:#eff8f1}
+    .answer.wrong{border-color:#d99a96;background:#fff2f1}
+    .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#203c33;color:white;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+    .toast.show{opacity:1}
+    .timer{text-align:center;padding:25px}
+    .timer strong{display:block;font-size:48px;color:var(--green);margin:14px}
+    .small-note{font-size:10px;line-height:1.8;color:var(--muted)}
+    @media(min-width:650px){.container{padding:24px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <div class="brand"><div class="logo">م</div><div><h1>مطالع</h1><small>همراه علمی طلبه</small></div></div>
+      <button class="avatar" onclick="showPage('profile')" title="پروفایل">ط</button>
+    </div>
+    <div class="welcome">
+      <small>السلام علیک یا طالب العلم 🌱</small>
+      <h2 id="helloName">خوش آمدی، طلبه عزیز</h2>
+      <p>قدم‌های کوچک امروز، پیشرفت بزرگ فرداست.</p>
+    </div>
+  </header>
 
-on:
-  push:
-  workflow_dispatch:
+  <main class="container">
+    <section class="page active" id="home">
+      <div class="section-head"><h3>امروز در مطالع</h3><span class="muted" id="today"></span></div>
+      <div class="card hero-card">
+        <div class="row between"><b>برنامه مطالعه امروز</b><span class="tag">مسیر پیشرفت</span></div>
+        <div class="progress"><span id="homeProgress"></span></div>
+        <div class="row between"><small class="muted" id="progressText">۰ از ۰ کار انجام‌شده</small><button class="btn light" onclick="showPage('planner')">مشاهده برنامه</button></div>
+      </div>
+      <div class="section-head"><h3>دسترسی سریع</h3><span class="muted">همه ابزارها یک‌جا</span></div>
+      <div class="grid">
+        <button class="card quick" onclick="showPage('tutor')" style="text-align:right"><span class="ico">🤖</span><span><b>استاد هوشمند</b><small>پرسش و پاسخ درسی</small></span></button>
+        <button class="card quick" onclick="showPage('library')" style="text-align:right"><span class="ico">📚</span><span><b>کتابخانه</b><small>منابع و یادداشت‌ها</small></span></button>
+        <button class="card quick" onclick="showPage('exam')" style="text-align:right"><span class="ico">✍️</span><span><b>آزمون و مرور</b><small>سنجش آموخته‌ها</small></span></button>
+        <button class="card quick" onclick="showPage('planner')" style="text-align:right"><span class="ico">🗓️</span><span><b>برنامه‌ریز</b><small>مدیریت مطالعه</small></span></button>
+      </div>
+      <div class="section-head"><h3>یادداشت آخر</h3><button class="btn outline" onclick="showPage('notes')">همه یادداشت‌ها</button></div>
+      <div class="card" id="lastNote"><div class="empty">هنوز یادداشتی ثبت نکرده‌ای.</div></div>
+      <p class="small-note">مطالع ابزار کمک‌آموزشی است. برای مسائل تخصصی فقهی و شرعی، منابع معتبر و نظر مرجع تقلید خود را بررسی کن.</p>
+    </section>
 
-permissions:
-  contents: write
+    <section class="page" id="tutor">
+      <div class="section-head"><h3>استاد هوشمند مطالع</h3><span class="tag">نسخه آزمایشی</span></div>
+      <div class="card">
+        <p class="muted" style="line-height:1.9;margin-top:0">سؤالت را درباره درس‌های حوزوی بنویس. این نسخه پاسخ‌های نمونه و راهنمای مطالعه دارد؛ برای پاسخ هوش مصنوعی واقعی باید سرویس AI و کلید API امن به سرور متصل شود.</p>
+        <label for="question">سؤال درسی</label>
+        <textarea id="question" class="field" placeholder="مثلاً استصحاب را ساده و با مثال توضیح بده..."></textarea>
+        <button class="btn full" style="margin-top:10px" onclick="askTutor()">دریافت راهنمایی</button>
+        <div id="tutorAnswer" class="item" style="display:none;margin-top:13px;line-height:2;font-size:12px"></div>
+      </div>
+      <div class="section-head"><h3>موضوعات پیشنهادی</h3></div>
+      <div class="grid">
+        <button class="item" onclick="fillQuestion('استصحاب را با تعریف و مثال توضیح بده')">اصول فقه</button>
+        <button class="item" onclick="fillQuestion('اعراب و ترجمه یک عبارت عربی را چطور تمرین کنم؟')">ادبیات عرب</button>
+        <button class="item" onclick="fillQuestion('برای امتحان شفاهی فقه چطور آماده شوم؟')">فقه</button>
+        <button class="item" onclick="fillQuestion('روش خلاصه‌نویسی درس‌های حوزوی چیست؟')">روش مطالعه</button>
+      </div>
+    </section>
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    <section class="page" id="library">
+      <div class="section-head"><h3>کتابخانه و منابع</h3><span class="muted">منابع شخصی تو</span></div>
+      <div class="card">
+        <label for="bookTitle">افزودن کتاب یا منبع</label><input id="bookTitle" class="field" placeholder="نام کتاب یا درس">
+        <label for="bookDetail">توضیح کوتاه (اختیاری)</label><input id="bookDetail" class="field" placeholder="مثلاً اصول فقه، پایه نهم">
+        <button class="btn full" style="margin-top:10px" onclick="addBook()">افزودن به کتابخانه</button>
+      </div>
+      <div class="section-head"><h3>منابع ثبت‌شده</h3></div>
+      <div class="stack" id="booksList"></div>
+      <p class="small-note">فایل کتاب را فقط در صورت داشتن مجوز یا دسترسی قانونی بارگذاری و منتشر کن.</p>
+    </section>
 
-      - name: Setup keystore
-        run: |
-          if [ ! -f keystore.jks ]; then
-            keytool -genkeypair -keystore keystore.jks -alias motale -keyalg RSA -keysize 2048 -validity 10000 -storepass motale123 -keypass motale123 -dname "CN=Motale,O=Motale,C=IR"
-          fi
+    <section class="page" id="exam">
+      <div class="section-head"><h3>مرور و آزمون</h3><span class="tag">تمرین روزانه</span></div>
+      <div class="card">
+        <b>فلش‌کارت نمونه: استصحاب</b>
+        <p id="flashText" style="font-size:13px;line-height:2">روی دکمه بزن تا پاسخ کارت را ببینی.</p>
+        <button class="btn light" onclick="flipCard()">نمایش پاسخ</button>
+        <button class="btn outline" onclick="nextCard()">کارت بعدی</button>
+      </div>
+      <div class="section-head"><h3>آزمون کوتاه</h3></div>
+      <div class="card">
+        <b>استصحاب در اصطلاح اصولی به چه معناست؟</b>
+        <div id="quizOptions"></div>
+        <div id="quizResult" class="muted"></div>
+      </div>
+    </section>
 
-      - name: Build APK
-        run: |
-          python3 - << 'PY'
-          import os, struct, zlib
+    <section class="page" id="planner">
+      <div class="section-head"><h3>برنامه‌ریز مطالعاتی</h3><span class="muted">کارهای امروز</span></div>
+      <div class="card">
+        <label for="taskInput">عنوان کار یا درس</label><input id="taskInput" class="field" placeholder="مثلاً مطالعه رسائل">
+        <button class="btn full" style="margin-top:10px" onclick="addTask()">ثبت برنامه</button>
+      </div>
+      <div class="section-head"><h3>فهرست برنامه‌ها</h3><span class="muted" id="taskCount"></span></div>
+      <div class="stack" id="tasksList"></div>
+      <div class="card timer" style="margin-top:15px">
+        <b>تمرکز مطالعاتی</b><strong id="clock">25:00</strong>
+        <div class="row" style="justify-content:center"><button class="btn" onclick="startTimer()">شروع</button><button class="btn outline" onclick="resetTimer()">بازنشانی</button></div>
+        <p class="small-note">۲۵ دقیقه مطالعه متمرکز، سپس ۵ دقیقه استراحت.</p>
+      </div>
+    </section>
 
-          os.makedirs('app/src/com/motale/ai', exist_ok=True)
-          os.makedirs('app/assets', exist_ok=True)
-          os.makedirs('app/res/drawable', exist_ok=True)
+    <section class="page" id="notes">
+      <div class="section-head"><h3>دفتر یادداشت طلبگی</h3><span class="muted">یادداشت‌های شخصی</span></div>
+      <div class="card">
+        <label for="noteTitle">عنوان یادداشت</label><input id="noteTitle" class="field" placeholder="عنوان درس یا نکته">
+        <label for="noteBody">متن یادداشت</label><textarea id="noteBody" class="field" placeholder="نکته‌ها و مطالب مهم را اینجا بنویس..."></textarea>
+        <button class="btn full" style="margin-top:10px" onclick="addNote()">ذخیره یادداشت</button>
+      </div>
+      <div class="section-head"><h3>یادداشت‌های ذخیره‌شده</h3></div>
+      <div class="stack" id="notesList"></div>
+    </section>
 
-          # کپی کردن فایل HTML از مخزن به پوشه assets
-          if os.path.exists('index.html'):
-              import shutil
-              shutil.copy('index.html', 'app/assets/index.html')
-          else:
-              print("ERROR: index.html not found in repository root!")
+    <section class="page" id="profile">
+      <div class="section-head"><h3>پروفایل طلبگی</h3><span class="tag">حساب محلی</span></div>
+      <div class="card">
+        <label for="studentName">نام نمایشی</label><input id="studentName" class="field" placeholder="نام شما">
+        <label for="studentLevel">پایه تحصیلی</label>
+        <select id="studentLevel" class="field"><option>پایه اول</option><option>پایه دوم</option><option>پایه سوم</option><option>پایه چهارم</option><option>پایه پنجم</option><option>پایه ششم</option><option>پایه هفتم</option><option>پایه هشتم</option><option>پایه نهم</option><option>پایه دهم</option><option>خارج</option></select>
+        <button class="btn full" style="margin-top:12px" onclick="saveProfile()">ذخیره پروفایل</button>
+      </div>
+      <div class="card" style="margin-top:12px"><b>آمار فعالیت</b><div class="row between" style="margin-top:14px"><span class="muted">برنامه‌های انجام‌شده</span><b id="doneStat">۰</b></div><div class="row between" style="margin-top:10px"><span class="muted">یادداشت‌ها</span><b id="noteStat">۰</b></div><div class="row between" style="margin-top:10px"><span class="muted">منابع</span><b id="bookStat">۰</b></div></div>
+      <p class="small-note">اطلاعات این نسخه روی همین مرورگر و دستگاه ذخیره می‌شود؛ هنوز حساب کاربری و همگام‌سازی ابری فعال نیست.</p>
+    </section>
+  </main>
+</div>
 
-          # ساخت آیکون
-          icon_path='app/res/drawable/ic_launcher.png'
-          if not os.path.exists(icon_path):
-              W=H=192
-              raw=bytearray()
-              for y in range(H):
-                  raw.append(0)
-                  for x in range(W):
-                      raw.extend((247, 201, 72, 255))
-              def chunk(t,d):
-                  return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
-              png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',W,H,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(bytes(raw),9))+chunk(b'IEND',b'')
-              with open(icon_path,'wb') as f: f.write(png)
+<nav class="nav">
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>خانه</button>
+  <button data-page="library" onclick="showPage('library')"><span>▤</span>کتابخانه</button>
+  <button data-page="tutor" onclick="showPage('tutor')"><span>✧</span>استاد</button>
+  <button data-page="exam" onclick="showPage('exam')"><span>✓</span>آزمون</button>
+  <button data-page="profile" onclick="showPage('profile')"><span>♙</span>پروفایل</button>
+</nav>
+<div class="toast" id="toast"></div>
 
-          manifest='''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.motale.ai">
-            <application android:label="مطالع AI" android:icon="@drawable/ic_launcher" android:theme="@android:style/Theme.Material.NoActionBar">
-              <activity android:name=".MainActivity" android:exported="true">
-                <intent-filter>
-                  <action android:name="android.intent.action.MAIN"/>
-                  <category android:name="android.intent.category.LAUNCHER"/>
-                </intent-filter>
-              </activity>
-            </application>
-          </manifest>'''
-          with open('app/AndroidManifest.xml','w',encoding='utf-8') as f: f.write(manifest)
-
-          java='''package com.motale.ai;
-          import android.app.Activity;
-          import android.os.Bundle;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-
-          public class MainActivity extends Activity {
-            @Override
-            protected void onCreate(Bundle b) {
-              super.onCreate(b);
-              WebView w = new WebView(this);
-              w.setBackgroundColor(0xFF0B1220);
-              WebSettings s = w.getSettings();
-              s.setJavaScriptEnabled(true);
-              s.setDomStorageEnabled(true);
-              s.setAllowFileAccess(true);
-              w.setWebViewClient(new WebViewClient());
-              w.loadUrl("file:///android_asset/index.html");
-              setContentView(w);
-            }
-          }'''
-          with open('app/src/com/motale/ai/MainActivity.java','w') as f: f.write(java)
-          PY
-
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          PLAT=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -1)/android.jar
-
-          $BT/aapt2 compile --dir app/res -o res.zip
-          $BT/aapt2 link -o base.apk -I $PLAT --manifest app/AndroidManifest.xml -A app/assets --min-sdk-version 21 --target-sdk-version 33 res.zip
-          javac -source 8 -target 8 -bootclasspath $PLAT -d app/classes app/src/com/motale/ai/MainActivity.java
-          $BT/d8 --lib $PLAT --output . $(find app/classes -name '*.class')
-          zip -j base.apk classes.dex
-          $BT/zipalign -f 4 base.apk aligned.apk
-          $BT/apksigner sign --ks keystore.jks --ks-pass pass:motale123 --key-pass pass:motale123 --out motale-ai.apk aligned.apk
-          gh release create v2.5 motale-ai.apk --title "مطالع AI v2.5" --notes "نسخه ساده و مطمئن" || gh release upload v2.5 motale-ai.apk --clobber
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+<script>
+const $=id=>document.getElementById(id);
+const get=(key,def=[])=>{try{return JSON.parse(localStorage.getItem('motale_'+key))??def}catch{return def}};
+const put=(key,val)=>localStorage.setItem('motale_'+key,JSON.stringify(val));
+let tasks=get('tasks'),books=get('books'),notes=get('notes'),profile=get('profile',{name:'',level:'پایه اول'});
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+function render(){
+  $('helloName').textContent=profile.name?'خوش آمدی، '+profile.name:'خوش آمدی، طلبه عزیز';
+  $('today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+  $('homeProgress').style.width=pct+'%';$('progressText').textContent=`${done} از ${total} کار انجام‌شده · ${pct}٪`;
+  $('taskCount').textContent=`${done}/${total} انجام‌شده`;$('doneStat').textContent=done;$('noteStat').textContent=notes.length;$('bookStat').textContent=books.length;
+  $('tasksList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="item row between"><div><b style="${t.done?'text-decoration:line-through;color:#819087':''}">${esc(t.title)}</b><p>${t.done?'انجام شد':'در انتظار انجام'}</p></div><div class="row"><button class="btn light" onclick="toggleTask(${i})">${t.done?'بازگردانی':'انجام شد'}</button><button class="btn outline" onclick="deleteTask(${i})">×</button></div></div>`).join(''):'<div class="empty">هنوز برنامه‌ای ثبت نشده است.</div>';
+  $('booksList').innerHTML=books.length?books.map((b,i)=>`<div class="item row between"><div><b>${esc(b.title)}</b><p>${esc(b.detail||'منبع شخصی')}</p></div><button class="btn outline" onclick="deleteBook(${i})">حذف</button></div>`).join(''):'<div class="empty">هنوز منبعی اضافه نکرده‌ای.</div>';
+  $('notesList').innerHTML=notes.length?notes.map((n,i)=>`<div class="item"><div class="row between"><b>${esc(n.title)}</b><button class="btn outline" onclick="deleteNote(${i})">حذف</button></div><p>${esc(n.body)}</p></div>`).join(''):'<div class="empty">یادداشتی ثبت نشده است.</div>';
+  $('lastNote').innerHTML=notes.length?`<b>${esc(notes[notes.length-1].title)}</b><p class="muted">${esc(notes[notes.length-1].body.slice(0,130))}</p>`:'<div class="empty">هنوز یادداشتی ثبت نکرده‌ای.</div>';
+  $('studentName').value=profile.name||'';$('studentLevel').value=profile.level||'پایه اول';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){let v=$('taskInput').value.trim();if(!v)return toast('عنوان برنامه را بنویس.');tasks.push({title:v,done:false});put('tasks',tasks);$('taskInput').value='';render();toast('برنامه ثبت شد.')}
+function toggleTask(i){tasks[i].done=!tasks[i].done;put('tasks',tasks);render()}
+function deleteTask(i){tasks.splice(i,1);put('tasks',tasks);render();toast('برنامه حذف شد.')}
+function addBook(){let title=$('bookTitle').value.trim();if(!title)return toast('نام منبع را وارد کن.');books.push({title,detail:$('bookDetail').value.trim()});put('books',books);$('bookTitle').value='';$('bookDetail').value='';render();toast('به کتابخانه اضافه شد.')}
+function deleteBook(i){books.splice(i,1);put('books',books);render()}
+function addNote(){let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body)return toast('عنوان و متن یادداشت را وارد کن.');notes.push({title,body});put('notes',notes);$('noteTitle').value='';$('noteBody').value='';render();toast('یادداشت ذخیره شد.')}
+function deleteNote(i){notes.splice(i,1);put('notes',notes);render()}
+function saveProfile(){profile={name:$('studentName').value.trim(),level:$('studentLevel').value};put('profile',profile);render();toast('پروفایل ذخیره شد.')}
+function fillQuestion(q){$('question').value=q;showPage('tutor')}
+function askTutor(){
+  const q=$('question').value.trim();if(!q)return toast('اول سؤالت را بنویس.');
+  let a='برای پاسخ دقیق، ابتدا عبارت یا مسئله را به بخش‌های کوچک تقسیم کن. تعریف اصطلاح، بیان دلیل، سپس یک مثال روشن را بنویس. اگر متن کتاب یا تصویر صفحه را اضافه کنی، می‌توان راهنمایی دقیق‌تری بر اساس همان منبع ارائه کرد.';
+  if(q.includes('استصحاب'))a='استصحاب در اصطلاح اصولی، حکم به باقی بودن چیزی است که پیش‌تر به آن یقین داشته‌ایم و اکنون در بقای آن شک کرده‌ایم؛ با فرض تحقق سایر شرایط حجیت. مثال: یقین به وضو داشتی و اکنون شک می‌کنی وضو باطل شده یا نه؛ در صورت وجود شرایط، آثار وضو را باقی می‌دانی. این توضیح آموزشی و خلاصه است؛ برای امتحان، عبارت دقیق کتاب درسی خودت را نیز مرور کن.';
+  else if(q.includes('عربی')||q.includes('اعراب'))a='برای اعراب‌گذاری، ابتدا فعل و فاعل را پیدا کن؛ سپس مبتدا و خبر، مفعول‌ها، جار و مجرور و وابسته‌ها را مشخص کن. بعد حرکت پایانی هر کلمه را با نقش نحوی آن تطبیق بده. متن عربی را بفرست تا روی همان عبارت تمرین کنیم.';
+  else if(q.includes('شفاهی'))a='برای امتحان شفاهی این الگو را تمرین کن: ۱) تعریف دقیق اصطلاح ۲) توضیح عبارت کتاب ۳) بیان دلیل یا اقسام ۴) مثال ۵) پاسخ کوتاه به اشکال استاد. بهتر است هر مبحث را در پاسخ‌های ۳۰ تا ۶۰ ثانیه‌ای تمرین کنی.';
+  $('tutorAnswer').style.display='block';$('tutorAnswer').innerHTML='<b>راهنمای مطالعاتی:</b><br>'+esc(a)+'<br><br><span class="small-note">توجه: این پاسخ نمونه داخلی نسخه آزمایشی است و به مدل هوش مصنوعی متصل نیست.</span>';
+}
+const cards=[{q:'استصحاب چیست؟',a:'ابقاء ما کان؛ یعنی بنا گذاشتن بر بقای حالت سابق در فرض شک در بقا، با وجود شرایط حجیت.'},{q:'مثال استصحاب وضو چیست؟',a:'یقین به وضو داریم و بعد در تحقق ناقض شک می‌کنیم؛ با شرایط استصحاب، آثار وضو باقی دانسته می‌شود.'},{q:'ارکان اصلی استصحاب در مثال وضو چیست؟',a:'یقین سابق به وضو، شک لاحق در بقای وضو و وحدت موضوع در قضیه متیق
