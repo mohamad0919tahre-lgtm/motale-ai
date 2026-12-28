@@ -8,52 +8,78 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="مطالع، همراه علمی و هوشمند طلاب حوزه‌های علمیه">
-<title>مطالع | همراه علمی طلبه</title>
+<title>مطالع | آمادگی امتحان پایه نهم</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#103f35;--green2:#1d6653;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+:root{--green:#103f35;--green2:#1d6653;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981;--card:#fffefa;--border:#e8e9e1}
+body.dark{--bg:#101917;--white:#182622;--card:#182622;--text:#e8f0ea;--muted:#9fb0a6;--border:#263b34}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:25px 20px 35px;border-radius:0 0 30px 30px}
-.logo{font-size:29px;font-weight:bold;color:#f5e6bd}
-.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:7px}
-.header-row{display:flex;justify-content:space-between;align-items:center}
-.avatar{width:48px;height:48px;border-radius:50%;background:#ffffff20;border:1px solid #c8a65d;display:grid;place-items:center;font-size:23px}
-header h2{font-size:21px;margin:28px 0 8px}
-header p{font-size:12px;color:#d7e7dd;line-height:2}
-main{max-width:760px;margin:auto;padding:17px 14px 100px}
+header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:22px 18px 30px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.logo{font-size:27px;font-weight:bold;color:#f5e6bd}
+.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:5px}
+.header-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.avatar{width:46px;height:46px;border-radius:50%;background:#ffffff20;border:1px solid #c8a65d;display:grid;place-items:center;font-size:21px;color:#f5e6bd;font-weight:bold}
+header h2{font-size:19px;margin:22px 0 6px;position:relative;z-index:2}
+header p{font-size:12px;color:#d7e7dd;line-height:1.9;margin:0;position:relative;z-index:2}
+main{max-width:760px;margin:auto;padding:16px 13px 105px}
 .page{display:none}.page.active{display:block}
-.card{background:var(--white);border:1px solid #e8e9e1;border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #173c3010}
-h3{font-size:17px}
-.muted{font-size:11px;color:var(--muted);line-height:2}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.tile{border:1px solid #e5e9e1;background:white;border-radius:17px;padding:17px 8px;min-height:105px;color:var(--green);font-weight:bold}
-.tile span{display:block;font-size:27px;margin-bottom:9px}
-.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dfe5dc;border-radius:11px;background:white;margin:7px 0 14px;outline:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 4px 16px #173c3010}
+h3{font-size:16px;margin:14px 0 6px}
+.muted{font-size:11px;color:var(--muted);line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:14px 8px;min-height:98px;color:var(--green);font-weight:bold;text-align:center}
+body.dark .tile{color:#9fe0c4}
+.tile span{display:block;font-size:24px;margin-bottom:6px}
+.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dfe5dc;border-radius:11px;background:var(--white);color:var(--text);margin:6px 0 12px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--green2)}
 label{font-size:12px;font-weight:bold}
-.primary{border:0;background:var(--green);color:white;padding:13px 18px;border-radius:12px}
-.secondary{border:0;background:#e8f0e9;color:var(--green);padding:10px 13px;border-radius:10px}
+.primary{border:0;background:var(--green);color:white;padding:12px 16px;border-radius:12px}
+.secondary{border:0;background:#e8f0e9;color:var(--green);padding:9px 12px;border-radius:10px;font-size:12px}
+body.dark .secondary{background:#243a33;color:#cfe9dc}
 .full{width:100%}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e6e9e2;display:flex;justify-content:center;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;max-width:125px;border:0;background:white;color:#7a8980;font-size:10px;padding:6px 0}
-nav button span{display:block;font-size:21px;margin-bottom:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:130px;border:0;background:transparent;color:#7a8980;font-size:10px;padding:6px 0}
+nav button span{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:var(--green);font-weight:bold}
-.item{background:white;border:1px solid #e8e9e1;border-radius:12px;padding:13px;margin:9px 0;font-size:13px;line-height:2}
+body.dark nav button.active{color:#9fe0c4}
+.item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0;font-size:12.5px;line-height:1.9}
 .hidden{display:none!important}
 .bar{height:8px;background:#e8ece6;border-radius:20px;overflow:hidden}
-.bar div{height:100%;background:#24725a}
-.auth{max-width:500px;margin:35px auto;padding:10px}
-.auth .card{padding:22px}
+.bar div{height:100%;background:#24725a;transition:.3s}
+.auth{max-width:500px;margin:28px auto;padding:10px}
+.auth .card{padding:20px}
 .auth h2{color:var(--green)}
+body.dark .auth h2{color:#9fe0c4}
 .auth .logo{color:var(--green)}
 .auth .logo small{color:var(--muted)}
 .step{display:none}.step.active{display:block}
-footer{text-align:center;color:#8b968d;font-size:10px;padding:20px}
+footer{text-align:center;color:#8b968d;font-size:10px;padding:18px}
+.hero-banner{width:100%;height:105px;border-radius:16px;overflow:hidden;margin-bottom:10px;background:linear-gradient(135deg,#103f35,#24725a);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;color:white}
+.hero-banner h4{margin:0 0 5px;font-size:14px;color:#f5e6bd}
+.hero-banner p{margin:0;font-size:11px;color:#d7e7dd}
+.flash-card{min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;background:linear-gradient(145deg,#103f35,#1d6653);color:white;border-radius:18px;margin:10px 0}
+.flash-card b{font-size:15px;margin-bottom:8px;color:#f5e6bd}
+.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--white);color:var(--text)}
+.timer-box{text-align:center;padding:18px}
+.timer-num{font-size:38px;font-weight:bold;color:var(--green);direction:ltr}
+body.dark .timer-num{color:#9fe0c4}
+.arabic{font-size:16.5px;line-height:2.25;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:11px 13px;border-radius:10px;margin:8px 0;font-family:"Traditional Arabic","Amiri",Tahoma,serif;color:#1a2b24}
+body.dark .arabic{background:#1e302a;color:#e8f0ea}
+.trans{background:#eef5ef;padding:11px 13px;border-radius:10px;margin:8px 0;font-size:12.5px;line-height:2}
+body.dark .trans{background:#22352f}
+.explain{font-size:12.5px;line-height:2;margin:8px 0}
+.explain ul{margin:6px 0;padding-right:18px}
+.qa-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:10px;margin:6px 0}
+.qa-q{font-weight:bold;font-size:12.5px;margin-bottom:5px}
+.qa-a{font-size:12px;line-height:1.9;color:var(--muted);margin-top:5px}
+.done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 8px;font-size:10px}
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.sub-tabs button{white-space:nowrap;border:1px solid var(--border);background:var(--white);color:var(--text);border-radius:20px;padding:7px 12px;font-size:11.5px}
+.sub-tabs button.on{background:var(--green);color:white;border-color:var(--green)}
 </style>
 </head>
 <body>
@@ -62,8 +88,7 @@ footer{text-align:center;color:#8b968d;font-size:10px;padding:20px}
  <div class="card">
   <div class="logo">مطالع <small>همراه علمی طلبه</small></div>
   <h2>به خانواده مطالع خوش آمدی 🌱</h2>
-  <p class="muted">فضای اختصاصی آموزش، مطالعه و رشد علمی طلاب حوزه‌های علمیه برادران.</p>
-
+  <p class="muted">مرکز آمادگی امتحان پایه نهم (نیم‌سال اول)</p>
   <div id="step1" class="step active">
    <label>نام و نام خانوادگی</label>
    <input id="name" placeholder="نام کامل خود را وارد کن">
@@ -71,7 +96,6 @@ footer{text-align:center;color:#8b968d;font-size:10px;padding:20px}
    <input id="phone" type="tel" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11">
    <button class="primary full" onclick="nextStep()">ادامه ثبت‌نام</button>
   </div>
-
   <div id="step2" class="step">
    <p><b>مشخصات طلبگی</b></p>
    <label>استان</label>
@@ -82,25 +106,20 @@ footer{text-align:center;color:#8b968d;font-size:10px;padding:20px}
    <input id="school" placeholder="نام مدرسه علمیه">
    <label>پایه تحصیلی</label>
    <select id="grade">
-    <option value="">انتخاب پایه</option>
+    <option>پایه نهم</option>
     <option>پایه اول</option><option>پایه دوم</option>
     <option>پایه سوم</option><option>پایه چهارم</option>
     <option>پایه پنجم</option><option>پایه ششم</option>
     <option>پایه هفتم</option><option>پایه هشتم</option>
-    <option>پایه نهم</option><option>پایه دهم</option>
-    <option>سطح دو</option><option>سطح سه</option>
-    <option>سطح چهار</option><option>خارج فقه و اصول</option>
-    <option>فارغ‌التحصیل</option>
+    <option>پایه دهم</option><option>سطح دو</option><option>سطح سه</option>
+    <option>سطح چهار</option><option>خارج فقه و اصول</option><option>فارغ‌التحصیل</option>
    </select>
    <label>وضعیت تحصیل</label>
    <select id="status">
-    <option>مشغول به تحصیل</option>
-    <option>فارغ‌التحصیل</option>
-    <option>وقفه تحصیلی</option>
+    <option>مشغول به تحصیل</option><option>فارغ‌التحصیل</option><option>وقفه تحصیلی</option>
    </select>
    <button class="primary full" onclick="finish()">ساخت حساب کاربری</button>
   </div>
-  <p class="muted">نسخه آزمایشی: این ثبت‌نام محلی است و هنوز پیامک تأیید ارسال نمی‌کند.</p>
  </div>
 </div>
 
@@ -108,227 +127,167 @@ footer{text-align:center;color:#8b968d;font-size:10px;padding:20px}
 <header>
  <div class="header-row">
   <div class="logo">مطالع <small>همراه علمی طلبه</small></div>
-  <div class="avatar">م</div>
+  <div class="avatar" id="avatarBox">م</div>
  </div>
  <h2 id="hello">سلام طلبه عزیز 🌱</h2>
- <p id="subtitle">امروز را با علم و تلاش آغاز کن.</p>
+ <p id="subtitle">پایه نهم | آمادگی امتحان نیم‌سال اول</p>
 </header>
 
 <main>
 <section id="home" class="page active">
- <button id="installBtn" class="primary full" style="margin-bottom:12px" onclick="installApp()">📲 نصب برنامه روی گوشی</button>
- <div class="card">
-  <b>مسیر علمی تو</b>
-  <p id="studentInfo" class="muted"></p>
-  <div class="bar"><div id="progress" style="width:0%"></div></div>
-  <p id="progressText" class="muted">برنامه مطالعاتی خود را بساز.</p>
+ <div class="hero-banner">
+  <div>
+   <h4>📖 محدوده کامل امتحان پایه نهم</h4>
+   <p id="streakText">استریک مطالعه: ۰ روز</p>
+  </div>
  </div>
- <h3>خدمات مطالع</h3>
+ <button id="installBtn" class="primary full" style="margin-bottom:8px" onclick="installApp()">📲 نصب برنامه روی گوشی</button>
+ <div class="card">
+  <b>پیشرفت کل آمادگی</b>
+  <div class="bar"><div id="totalProgress" style="width:0%"></div></div>
+  <p id="totalProgressText" class="muted"></p>
+ </div>
+ <h3>منابع امتحانی (۸ درس)</h3>
  <div class="grid">
-  <button class="tile" onclick="go('tutor')"><span>🤖</span>استاد هوشمند<small>پرسش و پاسخ درسی</small></button>
-  <button class="tile" onclick="go('library')"><span>📚</span>کتابخانه<small>منابع طلبگی</small></button>
-  <button class="tile" onclick="go('exam')"><span>✍️</span>آزمون‌ها<small>تمرین و سنجش</small></button>
-  <button class="tile" onclick="go('planner')"><span>🗓️</span>برنامه‌ریز<small>مدیریت مطالعه</small></button>
-  <button class="tile" onclick="go('notes')"><span>📝</span>یادداشت‌ها<small>دفتر علمی</small></button>
-  <button class="tile" onclick="go('profile')"><span>👤</span>حساب من<small>مشخصات طلبگی</small></button>
+  <button class="tile" onclick="openSubject('makasib4')"><span>⚖️</span>مکاسب ۴<small>شرائط العوضین</small></button>
+  <button class="tile" onclick="openSubject('makasib5')"><span>📜</span>مکاسب ۵<small>الخیارات تا قبل غبن</small></button>
+  <button class="tile" onclick="openSubject('kifaya')"><span>📘</span>کفایه ۱<small>تا قبل صیغه امر فصل ۲</small></button>
+  <button class="tile" onclick="openSubject('halqa3')"><span>🧠</span>حلقه ثالثه ۲<small>تا قبل المفاهیم (ص۱۱۰)</small></button>
+  <button class="tile" onclick="openSubject('nihayat')"><span>🏛️</span>نهایة الحکمة<small>مرحله ۱ تا ۵</small></button>
+  <button class="tile" onclick="openSubject('tajrid')"><span>💎</span>کشف المراد<small>مقصد ۲ تا قبل اعراض</small></button>
+  <button class="tile" onclick="openSubject('mizan')"><span>🕌</span>المیزان ۱۳<small>سوره اسراء</small></button>
+  <button class="tile" onclick="openSubject('tasnim')"><span>📗</span>تسنیم ۲۸<small>اعراف آیات ۱ تا ۲۲</small></button>
  </div>
  <div class="card">
-  <b>✨ پیشنهاد امروز</b>
-  <p class="muted">هر روز حتی یک صفحه مطالعه مستمر، تو را به هدف علمی‌ات نزدیک‌تر می‌کند.</p>
+  <button class="secondary full" onclick="go('planner')">🗓️ برنامه‌ریز مطالعه</button>
+  <button class="secondary full" style="margin-top:6px" onclick="go('timer')">⏱️ تایمر پومودورو</button>
+  <button class="secondary full" style="margin-top:6px" onclick="go('notes')">📝 یادداشت‌ها</button>
+  <button class="secondary full" style="margin-top:6px" onclick="go('profile')">👤 تنظیمات و پشتیبان‌گیری</button>
  </div>
 </section>
 
-<section id="tutor" class="page">
- <h3>🤖 استاد هوشمند مطالع</h3>
- <div class="card">
-  <p class="muted">سؤالت را بنویس یا موضوع درسی خود را انتخاب کن.</p>
-  <textarea id="question" placeholder="مثلاً استصحاب چیست؟"></textarea>
-  <button class="primary full" onclick="ask()">ارسال سؤال</button>
-  <div id="answer" class="item hidden"></div>
-  <p class="muted">توجه: پاسخ‌گویی آنلاین هوش مصنوعی در مرحله اتصال سرور فعال خواهد شد.</p>
+<section id="subject" class="page">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+  <h3 id="subjTitle">عنوان کتاب</h3>
+  <button class="secondary" onclick="go('home')">بازگشت</button>
  </div>
  <div class="card">
-  <b>موضوعات پیشنهادی</b><p>
-  <button class="secondary" onclick="sample('استصحاب را با مثال توضیح بده')">اصول فقه</button>
-  <button class="secondary" onclick="sample('اعراب عبارت عربی را آموزش بده')">ادبیات عرب</button>
-  <button class="secondary" onclick="sample('برای امتحان شفاهی از من سؤال بپرس')">امتحان شفاهی</button>
-  </p>
+  <p class="muted" id="subjScope"></p>
+  <div class="bar"><div id="subjProgress" style="width:0%"></div></div>
+  <p id="subjProgressText" class="muted"></p>
+  <input id="subjSearch" placeholder="جستجو در متن، ترجمه و پرسش‌ها..." oninput="renderSubject()">
+  <button class="primary full" onclick="startSubjQuiz()">✍️ آزمون این کتاب</button>
  </div>
-</section>
-
-<section id="library" class="page">
- <h3>📚 کتابخانه علمی</h3>
- <div class="card">
-  <label>افزودن کتاب</label>
-  <input id="book" placeholder="نام کتاب را بنویس">
-  <button class="primary" onclick="addBook()">افزودن به کتابخانه</button>
- </div>
- <div id="books"></div>
- <p class="muted">کتاب‌ها و فایل‌های قابل مطالعه بعداً به منابع مجاز متصل می‌شوند.</p>
-</section>
-
-<section id="exam" class="page">
- <h3>✍️ آزمون علمی</h3>
- <div class="card">
-  <b>استصحاب در اصول فقه به چه معناست؟</b>
-  <button class="secondary full" onclick="quiz(1)">ابقای حالت سابق در زمان شک در بقا</button><br><br>
-  <button class="secondary full" onclick="quiz(2)">شک در اصل حدوث بدون یقین سابق</button>
-  <p id="quizResult" class="muted"></p>
- </div>
+ <div id="subjQuizBox" class="hidden"></div>
+ <div id="subjList"></div>
 </section>
 
 <section id="planner" class="page">
  <h3>🗓️ برنامه مطالعاتی</h3>
  <div class="card">
-  <input id="task" placeholder="مثلاً مطالعه رسائل">
+  <input id="task" placeholder="مثلاً مرور مکاسب ۴ صفحه ۹ تا ۵۰">
   <button class="primary full" onclick="addTask()">ثبت برنامه</button>
  </div>
  <div id="tasks"></div>
 </section>
 
+<section id="timer" class="page">
+ <h3>⏱️ تایمر مطالعه</h3>
+ <div class="card timer-box">
+  <div class="timer-num" id="timerDisplay">25:00</div>
+  <button class="primary" onclick="toggleTimer()" id="timerBtn">شروع تمرکز</button>
+  <button class="secondary" onclick="resetTimer()">ریست</button>
+ </div>
+</section>
+
 <section id="notes" class="page">
- <h3>📝 دفتر یادداشت</h3>
+ <h3>📝 یادداشت‌های امتحانی</h3>
  <div class="card">
   <input id="noteTitle" placeholder="عنوان یادداشت">
   <textarea id="noteText" placeholder="متن یادداشت"></textarea>
-  <button class="primary full" onclick="addNote()">ذخیره یادداشت</button>
+  <button class="primary full" onclick="addNote()">ذخیره</button>
  </div>
  <div id="notesList"></div>
 </section>
 
 <section id="profile" class="page">
- <h3>👤 حساب طلبگی من</h3>
+ <h3>👤 حساب من</h3>
  <div class="card">
   <div id="profileData"></div>
-  <button class="secondary full" onclick="logout()">خروج از حساب</button>
+  <button class="secondary full" onclick="toggleDark()">🌙 حالت شب/روز</button>
+  <button class="secondary full" onclick="exportBackup()" style="margin-top:6px">💾 پشتیبان‌گیری JSON</button>
+  <button class="secondary full" onclick="logout()" style="margin-top:6px">خروج از حساب</button>
  </div>
 </section>
 </main>
 
 <nav>
  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button>
- <button data-page="library" onclick="go('library')"><span>📚</span>کتابخانه</button>
- <button data-page="tutor" onclick="go('tutor')"><span>🤖</span>استاد</button>
+ <button onclick="if(currentSubj)openSubject(currentSubj);else go('home')"><span>📖</span>محدوده</button>
  <button data-page="planner" onclick="go('planner')"><span>🗓️</span>برنامه</button>
- <button data-page="profile" onclick="go('profile')"><span>👤</span>حساب من</button>
+ <button data-page="timer" onclick="go('timer')"><span>⏱️</span>تایمر</button>
+ <button data-page="profile" onclick="go('profile')"><span>👤</span>من</button>
 </nav>
 </div>
 
-<footer>مطالع | همراه علمی طلبه</footer>
+<footer>مطالع | پایه نهم (نیم‌سال اول)</footer>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const get=(key,def)=>{try{return JSON.parse(localStorage.getItem("motale_"+key))??def}catch(e){return def}};
-const put=(key,value)=>localStorage.setItem("motale_"+key,JSON.stringify(value));
-let user=get("user",null);
-let tasks=get("tasks",[]);
-let books=get("books",[]);
-let notes=get("notes",[]);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("motale_"+k))??d}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem("motale_"+k,JSON.stringify(v));
+let user=get("user",null), tasks=get("tasks",[]), notes=get("notes",[]), dark=get("dark",false);
+let doneMap=get("doneMap",{});
+let currentSubj=null, timerSec=25*60, timerRun=false, timerInt=null;
 
-function nextStep(){
- const name=$("name").value.trim();
- const phone=$("phone").value.trim();
- if(name.length<3)return alert("نام و نام خانوادگی را کامل وارد کن.");
- if(!/^09\d{9}$/.test(phone))return alert("شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
- $("step1").classList.remove("active");
- $("step2").classList.add("active");
-}
-function finish(){
- const data={
- name:$("name").value.trim(),
- phone:$("phone").value.trim(),
- province:$("province").value.trim(),
- city:$("city").value.trim(),
- school:$("school").value.trim(),
- grade:$("grade").value,
- status:$("status").value
- };
- if(!data.grade||!data.school||!data.city)return alert("پایه، شهر و نام حوزه را وارد کن.");
- user=data;
- put("user",user);
- startApp();
-}
-function startApp(){
- if(!user){$("auth").classList.remove("hidden");$("app").classList.add("hidden");return}
- $("auth").classList.add("hidden");
- $("app").classList.remove("hidden");
- $("hello").textContent="سلام "+user.name+" عزیز 🌱";
- $("subtitle").textContent=user.school+" | "+user.grade+" | "+user.city;
- $("studentInfo").textContent=user.grade+"، "+user.school+"، "+user.city;
- $("profileData").innerHTML="<p>نام: "+safe(user.name)+"</p><p>شماره: "+safe(user.phone)+"</p><p>استان: "+safe(user.province)+"</p><p>شهر: "+safe(user.city)+"</p><p>حوزه: "+safe(user.school)+"</p><p>پایه: "+safe(user.grade)+"</p>";
- render();
- if (window.matchMedia('(display-mode: standalone)').matches) {
-  const b=$("installBtn"); if(b) b.style.display="none";
- }
-}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(id){
- if(!$(id))return;
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- window.scrollTo(0,0);
- render();
-}
-function sample(q){$("question").value=q}
-function ask(){
- const q=$("question").value.trim();
- if(!q)return alert("سؤال خود را بنویس.");
- let response="این نسخه هنوز به موتور هوش مصنوعی آنلاین متصل نشده است. برای دریافت پاسخ واقعی، اتصال امن به سرور هوش مصنوعی لازم است.";
- if(q.includes("استصحاب"))response="استصحاب یعنی حکم به بقای حالت سابق در زمان شک در بقا، با وجود شرایط حجیت. مثال: یقین به وضو داشتی و اکنون در باطل شدن آن شک داری. برای پاسخ دقیق‌تر باید عبارت منبع درسی را بررسی کرد.";
- $("answer").textContent=response;
- $("answer").classList.remove("hidden");
-}
-function addTask(){
- let v=$("task").value.trim();if(!v)return alert("عنوان برنامه را بنویس.");
- tasks.push({title:v,done:false});put("tasks",tasks);$("task").value="";render();
-}
-function addBook(){
- let v=$("book").value.trim();if(!v)return alert("نام کتاب را بنویس.");
- books.push(v);put("books",books);$("book").value="";render();
-}
-function addNote(){
- let title=$("noteTitle").value.trim(),text=$("noteText").value.trim();
- if(!title||!text)return alert("عنوان و متن را وارد کن.");
- notes.push({title,text});put("notes",notes);$("noteTitle").value="";$("noteText").value="";render();
-}
-function quiz(n){$("quizResult").textContent=n===1?"آفرین! پاسخ درست است.":"پاسخ درست: ابقای حالت سابق در زمان شک در بقا."}
-function render(){
- $("tasks").innerHTML=tasks.map((t,i)=>'<div class="item">'+safe(t.title)+' <button class="secondary" onclick="toggleTask('+i+')">'+(t.done?"انجام شد":"علامت انجام")+'</button> <button class="secondary" onclick="removeTask('+i+')">حذف</button></div>').join("");
- $("books").innerHTML=books.map((b,i)=>'<div class="item">'+safe(b)+' <button class="secondary" onclick="removeBook('+i+')">حذف</button></div>').join("");
- $("notesList").innerHTML=notes.map((n,i)=>'<div class="item"><b>'+safe(n.title)+'</b><p>'+safe(n.text)+'</p><button class="secondary" onclick="removeNote('+i+')">حذف</button></div>').join("");
- let done=tasks.filter(t=>t.done).length;
- $("progress").style.width=(tasks.length?done/tasks.length*100:0)+"%";
- $("progressText").textContent=done+" برنامه از "+tasks.length+" برنامه انجام شده است.";
-}
-function toggleTask(i){tasks[i].done=!tasks[i].done;put("tasks",tasks);render()}
-function removeTask(i){tasks.splice(i,1);put("tasks",tasks);render()}
-function removeBook(i){books.splice(i,1);put("books",books);render()}
-function removeNote(i){notes.splice(i,1);put("notes",notes);render()}
-function logout(){if(confirm("از حساب خارج می‌شوی؟")){localStorage.removeItem("motale_user");user=null;location.reload()}}
+const syllabus={
+ makasib4:{title:"⚖️ مکاسب جلد ۴ (شیخ انصاری)",scope:"از ابتدای مبحث «القول فی شرائط العوضین» تا ابتدای مبحث «الخیارات» (صفحه ۹ تا پایان جلد ۴، ص ۳۷۸)"},
+ makasib5:{title:"📜 مکاسب جلد ۵ (شیخ انصاری)",scope:"از ابتدای مبحث «الخیارات» تا ابتدای مبحث «الرابع: خیار الغبن» (صفحه ۱۱ تا صفحه ۱۵۶)"},
+ kifaya:{title:"📘 کفایة الاصول جلد ۱ (آخوند خراسانی)",scope:"از ابتدای کتاب (صفحه ۲۱) تا ابتدای «الفصل الثانی: فی ما یتعلق بصیغة الأمر» (صفحه ۹۹)"},
+ halqa3:{title:"🧠 دروس فی علم الاصول (حلقه ثالثه) جلد ۲",scope:"از ابتدای کتاب تا ابتدای مبحث «المفاهیم» (صفحه ۱ تا ۱۱۰)"},
+ nihayat:{title:"🏛️ نهایة الحکمة (علامه طباطبایی)",scope:"از ابتدای کتاب تا پایان «المرحلة الخامسة: فی الماهیة و احکامها»"},
+ tajrid:{title:"💎 کشف المراد فی شرح تجرید الاعتقاد (علامه حلی)",scope:"از ابتدای «المقصد الثانی» تا ابتدای «الفصل الخامس: فی الأعراض»"},
+ mizan:{title:"🕌 تفسیر المیزان جلد ۱۳ (علامه طباطبایی)",scope:"سوره مبارکه إسراء"},
+ tasnim:{title:"📗 تفسیر تسنیم جلد ۲۸ (آیت‌الله جوادی آملی)",scope:"سوره مبارکه اعراف، از شروع سوره تا انتهای آیه ۲۲"}
+};
 
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
-async function installApp() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-  } else {
-    alert("برای نصب: از منوی مرورگر Chrome گزینه «Install app» یا «Add to Home screen / افزودن به صفحه اصلی» را بزن.");
-  }
-}
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  });
-}
+const contentData=[
+ // 1. MAKASIB 4
+ {subj:"makasib4",id:"m4_1",title:"شرط اول: المال (مالیت عوضین)",
+  ar:`الْقَوْلُ فِي شَرَائِطِ الْعِوَضَيْنِ: يُشْتَرَطُ فِي الْعِوَضَيْنِ أَنْ يَكُونَا مَالَيْنِ؛ فَلا يَصِحُّ بَيْعُ مَا لا مَالِيَّةَ فِيهِ كَالْخَمْرِ وَالْخِنْزِيرِ وَالْمَيْتَةِ وَالدَّمِ. وَالْمَالُ مَا يَتَمَوَّلُهُ الْعُقَلاءُ وَيَبْذُلُونَ بِإِزَائِهِ الْمَالَ.`,
+  trans:`گفتار در شرایط عوضین: شرط است که دو عوض مال باشند؛ پس بیع چیزی که مالیت ندارد صحیح نیست، مانند شراب، خوک، مردار و خون. و مال آن است که عقلا آن را مال بدانند و در برابر آن مال بپردازند.`,
+  explain:`<ul><li>مراد از مال در مکاسب: مالیت عرفی/عقلایی است؛ اگر مالی در نزد عقلا مالیت داشته باشد، بیعش صحیح است.</li><li>اموالی مثل خمر و خنزیر در نظر عرف مسلمانان مال نیستند و بیعشان باطل است (ولو نزد غیرمسلمانان مال باشند).</li><li>منفعت نیز مال است و در برابر آن مال پرداخت می‌شود؛ لذا بیع منافع صحیح است.</li></ul>`,
+  vocab:`<b>واژگان:</b> الْعِوَضَيْن (دو عوض: مبیع و ثمن)، مَالَيْن (دو مال)، مَا لا مَالِيَّةَ فِيهِ (چیزی که مالیت ندارد)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار)، الدَّم (خون)، الْعُقَلاء (خردمندان).`,
+  qa:[
+   {q:"شرط اول در عوضین چیست؟",a:"مال بودن عوضین (مبیع و ثمن)؛ پس بیع آنچه عرفاً مال نیست (خمر، خنزیر، میته) باطل است."},
+   {q:"مال به چه معناست؟",a:"آنچه عقلا آن را مال بدانند و در برابر آن مال بدهند."}
+  ]},
+ {subj:"makasib4",id:"m4_2",title:"شرط دوم: الملکیة و عدم کونها وقفاً",
+  ar:`يُشْتَرَطُ أَنْ يَكُونَ الْمَبِيعُ مَمْلُوكاً؛ فَلا يَصِحُّ بَيْعُ الْمَالِ الْمُبَاحِ (مِثْلُ الْمَاءِ وَالْمَعَادِنِ قَبْلَ الْحِيَازَةِ) وَلا بَيْعُ الْمَوْقُوفِ إِلا بِوِلايَةٍ شَرْعِيَّةٍ أَوْ عَلَى وَجْهٍ خَاصٍّ.`,
+  trans:`شرط است که مبیع مملوک باشد؛ پس بیع مال مباح (مثل آب و معادن پیش از حیازت) صحیح نیست و بیع مال موقوفه نیز مگر با ولایت شرعی یا بر وجه خاص صحیح نیست.`,
+  explain:`<ul><li>اصل اولیه: بیع مال مباح (مباحات اولیه) جایز نیست؛ چون ملکیت ندارد.</li><li>حیازت سبب تملک مباحات است؛ بعد از حیازت، ملک حاصل می‌شود و بیعش صحیح است.</li><li>بیع وقف: خروج از وقف جایز نیست، مگر در موارد استثنایی (مثل بیع وقف در صورت خرابی یا بنای خاص) که جای بحث دارد.</li></ul>`,
+  vocab:`<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد/بی‌صاحب)، الْمَعَادِن (کان‌ها)، الْحِيَازَة (تصرف و قبضه کردن)، الْمَوْقُوف (وقف‌شده)، وِلايَة شَرْعِيَّة (ولایت شرعی).`,
+  qa:[{q:"آیا بیع مال مباح صحیح است؟",a:"خیر، مگر بعد از حیازت و تملک."},{q:"حکم بیع وقف چیست؟",a:"در اصل جایز نیست چون ملک طلق نیست؛ مگر در موارد خاص شرعی."}]},
+ {subj:"makasib4",id:"m4_3",title:"شرط سوم: القدرة علی التسلیم",
+  ar:`يُشْتَرَطُ فِي صِحَّةِ الْبَيْعِ الْقُدْرَةُ عَلَى التَّسْلِيمِ؛ فَلا يَصِحُّ بَيْعُ الْعَبْدِ الآبِقِ وَالطَّيْرِ فِي الْهَوَاءِ إِلا مَعَ الْقُدْرَةِ عَلَى تَحْصِيلِهِ، لِقَوْلِهِ تَعَالَى: «وَلا تَأْكُلُوا أَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ».`,
+  trans:`شرط صحت بیع، توانایی بر تسلیم است؛ پس بیع بنده فراری و پرنده در هوا صحیح نیست، مگر با توانایی بر به دست آوردن آن.`,
+  explain:`<ul><li>ملاک صحت: قدرت بر تسلیم عرفی.</li><li>اگر فروشنده بتواند مبیع را به دست آورد و تسلیم کند، بیع صحیح است.</li><li>اگر فروش عبد آبق صحیح باشد، تلف آن از کیسه مشتری است یا بایع؟ بحث مهم فقهی.</li></ul>`,
+  vocab:`<b>واژگان:</b> الْقُدْرَة (توانایی)، التَّسْلِيم (تحویل دادن)، الْعَبْدِ الآبِق (بنده فراری)، الطَّيْر (پرنده)، الْهَوَاء (هوا).`,
+  qa:[{q:"دلیل بطلان بیع عبد آبق چیست؟",a:"عدم قدرت بر تسلیم و نهی از اکل مال به باطل."}]},
+ {subj:"makasib4",id:"m4_4",title:"شرط چهارم: عدم کون العوضین مما یقصد منهما الحرام (حرمت بیع آلات لهو)",
+  ar:`يَحْرُمُ بَيْعُ آلَاتِ اللَّهْوِ وَالْقِمَارِ وَمَا يَكُونُ مِنْهُمَا؛ لِأَنَّهُ إِعَانَةٌ عَلَى الإِثْمِ وَالْعُدْوَانِ. وَفِي بَيْعِ السِّلاحِ مِنْ أَهْلِ الْحَرْبِ إِشْكَالٌ، وَقَدْ يُفَصَّلُ بَيْنَ زَمَنِ الْحَرْبِ وَغَيْرِهِ.`,
+  trans:`بیع ابزار لهو و قمار و آنچه از آن‌هاست حرام است؛ زیرا کمک بر گناه و دشمنی است. و در بیع سلاح به اهل حرب اشکال است و بین زمان جنگ و غیر آن تفصیل داده شده است.`,
+  explain:`<ul><li>حرمت بیع آلات لهو و قمار به خاطر اعانه بر اثم و عرفاً از مصادیق باطل است.</li><li>تفصیل در بیع سلاح: اگر برای تقویت کفار باشد حرام است.</li><li>بیع وسایل مشترک (مثل چاقو) که هم منفعت حلال و هم حرام دارند، فی نفسه جایز است و اگر برای حرام باشد، خرید و فروشش حرام می‌شود.</li></ul>`,
+  vocab:`<b>واژگان:</b> آلَاتُ اللَّهْو (ابزار لهو و بازی)، الْقِمَار (قمار)، إِعَانَة (کمک کردن)، الإِثْم (گناه)، الْعُدْوَان (تجاوز/دشمنی)، السِّلاح (اسلحه)، أَهْلِ الْحَرْب (کافران در حال جنگ).`,
+  qa:[{q:"حکم بیع آلات قمار و لهو؟",a:"حرام است، چون اعانه بر اثم و باطل است."}]},
 
-startApp();
-</script>
-</body>
-</html>
+ // 2. MAKASIB 5
+ {subj:"makasib5",id:"m5_1",title:"أقسام الخیارات و خیار المجلس",
+  ar:`الْخِيَارُ عِبَارَةٌ عَنْ تَمَلُّكِ الْفَسْخِ. وَأَقْسَامُهُ عَشَرَةٌ: خِيَارُ الْمَجْلِسِ، وَخِيَارُ الْحَيَوَانِ، وَخِيَارُ الشَّرْطِ، وَخِيَارُ التَّأْخِيرِ، وَخِيَارُ الرُّؤْيَةِ، وَخِيَارُ الْغَبْنِ... وَخِيَارُ الْمَجْلِسِ ثَابِتٌ لِلْمُتَبَايِعَيْنِ مَا لَمْ يَفْتَرِقَا؛ لِقَوْلِ النَّبِيِّ ﷺ: «الْبَيِّعَانِ بِالْخِيَارِ مَا لَمْ يَتَفَرَّقَا».`,
+  trans:`خیار عبارت است از اختیار مالکیت بر فسخ. و اقسام آن ده چیز است: خیار مجلس، حیوان، شرط، تأخیر، رؤیت، غبن... و خیار مجلس برای دو طرف معامله ثابت است تا زمانی که از هم جدا نشوند.`,
+  explain:`<ul><li>تعریف خیار: توانایی بر فسخ معامله با شرایط شرعی.</li><li>خیار مجلس: از حین عقد تا افتراق عرفی.</li><li>مستند آن حدیث «البیعان بالخیار ما لم یتفرقا» است.</li><li>افتراق عرفی ملاک است (نه صرف حرکت جسمی).</li></ul>`,
+  vocab:`<b>واژگان:</b> الْفَسْخ (برهم زدن معامله)، الْمُتَبَايِعَيْن (فروشنده و خریدار)، افْتَرَقَا (از هم جدا شدند).`,
+  qa:[{q:"خیار به چه معناست؟",a:"تملک فسخ؛ یعنی اختیار برهم زدن عقد."},{q:"مستند خیار مجلس چیست؟",a:"حدیث «البیعان بالخیار ما لم یتفرقا»."}]},
+ {subj:"makasib5",id:"m5_2",title:"خیار الحیوان و خیار الشرط",
+  ar:`خِيَارُ الْحَيَوَانِ ثَابِتٌ لِلْمُشْتَرِي خَاصَّةً ثَلاثَةَ أَيَّامٍ إِذَا كَانَ الْمَبِيعُ حَيَوَاناً. وَأَمَّا خِيَارُ الشَّرْطِ فَهُوَ جَائِزٌ بِاتِّفَاقِ الْفُقَهَاءِ، وَيَكُونُ ل
