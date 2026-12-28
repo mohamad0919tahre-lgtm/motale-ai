@@ -4,124 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#103f35">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <title>مطالع | آمادگی امتحان پایه نهم</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#103f35;--green2:#1d6653;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981;--card:#fffefa;--border:#e8e9e1}
-body.dark{--bg:#101917;--white:#182622;--card:#182622;--text:#e8f0ea;--muted:#9fb0a6;--border:#263b34}
+:root{--green:#103f35;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981;--border:#e8e9e1}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:20px 16px 26px;border-radius:0 0 26px 26px}
-.logo{font-size:25px;font-weight:bold;color:#f5e6bd}
+button{cursor:pointer;font:inherit}
+header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px}
+.logo{font-size:24px;font-weight:bold;color:#f5e6bd}
 .logo small{display:block;font-size:11px;color:#d9e8df;margin-top:4px}
-.header-row{display:flex;justify-content:space-between;align-items:center}
-.avatar{width:44px;height:44px;border-radius:50%;background:#ffffff20;border:1px solid #c8a65d;display:grid;place-items:center;font-size:20px;color:#f5e6bd;font-weight:bold}
-header h2{font-size:18px;margin:18px 0 5px}
-header p{font-size:11.5px;color:#d7e7dd;line-height:1.8;margin:0}
-main{max-width:760px;margin:auto;padding:14px 12px 100px}
+main{max-width:760px;margin:auto;padding:14px 12px 90px}
 .page{display:none}.page.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:14px;margin:10px 0;box-shadow:0 4px 14px #173c3010}
-h3{font-size:15.5px;margin:12px 0 6px}
-.muted{font-size:11px;color:var(--muted);line-height:1.8}
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px 0}
+h3{font-size:16px;margin:12px 0 6px}
+.muted{font-size:11.5px;color:var(--muted);line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.tile{border:1px solid var(--border);background:var(--card);border-radius:15px;padding:13px 7px;min-height:94px;color:var(--green);font-weight:bold;text-align:center}
-body.dark .tile{color:#9fe0c4}
-.tile span{display:block;font-size:23px;margin-bottom:5px}
+.tile{border:1px solid var(--border);background:var(--white);border-radius:15px;padding:12px 7px;min-height:92px;color:var(--green);font-weight:bold;text-align:center}
+.tile span{display:block;font-size:22px;margin-bottom:4px}
 .tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #dfe5dc;border-radius:10px;background:var(--white);color:var(--text);margin:5px 0 11px;outline:none}
-label{font-size:12px;font-weight:bold}
-.primary{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:11px}
-.secondary{border:0;background:#e8f0e9;color:var(--green);padding:9px 11px;border-radius:9px;font-size:12px}
-body.dark .secondary{background:#243a33;color:#cfe9dc}
+.primary{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:11px;width:100%;margin:6px 0}
+.secondary{border:0;background:#e8f0e9;color:var(--green);padding:8px 11px;border-radius:9px;font-size:12px}
 .full{width:100%}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);display:flex;justify-content:center;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;max-width:130px;border:0;background:transparent;color:#7a8980;font-size:10px;padding:5px 0}
-nav button span{display:block;font-size:19px;margin-bottom:2px}
-nav button.active{color:var(--green);font-weight:bold}
-body.dark nav button.active{color:#9fe0c4}
-.item{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:11px;margin:7px 0;font-size:12px;line-height:1.8}
+.item{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:11px;margin:7px 0;font-size:12.5px;line-height:1.8}
 .hidden{display:none!important}
 .bar{height:8px;background:#e8ece6;border-radius:20px;overflow:hidden}
 .bar div{height:100%;background:#24725a}
-.auth{max-width:500px;margin:24px auto;padding:10px}
-.auth .card{padding:18px}
-.auth h2{color:var(--green);font-size:18px}
-body.dark .auth h2{color:#9fe0c4}
-.auth .logo{color:var(--green)}
-.auth .logo small{color:var(--muted)}
-.step{display:none}.step.active{display:block}
-footer{text-align:center;color:#8b968d;font-size:10px;padding:16px}
-.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--white);color:var(--text)}
-.timer-box{text-align:center;padding:16px}
-.timer-num{font-size:36px;font-weight:bold;color:var(--green);direction:ltr}
-.arabic{font-size:16px;line-height:2.2;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:10px 12px;border-radius:9px;margin:7px 0;font-family:"Traditional Arabic","Amiri",Tahoma,serif;color:#1a2b24}
-body.dark .arabic{background:#1e302a;color:#e8f0ea}
+.arabic{font-size:16px;line-height:2.2;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:10px 12px;border-radius:9px;margin:7px 0;font-family:"Traditional Arabic",Tahoma,serif}
 .trans{background:#eef5ef;padding:10px 12px;border-radius:9px;margin:7px 0;font-size:12.5px;line-height:1.9}
-body.dark .trans{background:#22352f}
 .explain{font-size:12.5px;line-height:1.9;margin:7px 0}
-.explain ul{margin:5px 0;padding-right:16px}
 .qa-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}
-.qa-q{font-weight:bold;font-size:12px;margin-bottom:4px}
+.qa-q{font-weight:bold;font-size:12.5px;margin-bottom:4px}
 .qa-a{font-size:12px;line-height:1.8;color:var(--muted);margin-top:4px}
 .done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 8px;font-size:10px}
+.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--white);color:var(--text)}
 </style>
 </head>
 <body>
 
-<div id="auth" class="auth">
- <div class="card">
-  <div class="logo">مطالع <small>همراه علمی طلبه</small></div>
-  <h2>به خانواده مطالع خوش آمدی 🌱</h2>
-  <p class="muted">مرکز آمادگی امتحان پایه نهم (نیم‌سال اول)</p>
-
-  <button class="secondary full" style="margin:10px 0" onclick="quickEnter()">⚡ ورود سریع به برنامه</button>
-
-  <div id="step1" class="step active">
-   <label>نام و نام خانوادگی</label>
-   <input id="name" placeholder="نام کامل خود را وارد کن">
-   <label>شماره تلفن همراه</label>
-   <input id="phone" type="tel" inputmode="numeric" placeholder="09xxxxxxxxx" maxlength="11">
-   <button class="primary full" onclick="nextStep()">ادامه ثبت‌نام</button>
-  </div>
-
-  <div id="step2" class="step">
-   <p><b>مشخصات طلبگی (اختیاری)</b></p>
-   <label>استان</label>
-   <input id="province" placeholder="مثلاً تهران">
-   <label>شهر</label>
-   <input id="city" placeholder="مثلاً شهرری">
-   <label>نام حوزه علمیه</label>
-   <input id="school" placeholder="نام مدرسه علمیه">
-   <label>پایه تحصیلی</label>
-   <select id="grade">
-    <option>پایه نهم</option>
-    <option>پایه اول</option><option>پایه دوم</option><option>پایه سوم</option>
-    <option>پایه چهارم</option><option>پایه پنجم</option><option>پایه ششم</option>
-    <option>پایه هفتم</option><option>پایه هشتم</option><option>پایه دهم</option>
-   </select>
-   <button class="primary full" onclick="finish()">ساخت حساب و ورود به برنامه</button>
-  </div>
- </div>
-</div>
-
-<div id="app" class="hidden">
 <header>
- <div class="header-row">
-  <div class="logo">مطالع <small>همراه علمی طلبه</small></div>
-  <div class="avatar" id="avatarBox">م</div>
- </div>
- <h2 id="hello">سلام طلبه عزیز 🌱</h2>
- <p id="subtitle">پایه نهم | آمادگی امتحان نیم‌سال اول</p>
+ <div class="logo">مطالع <small>مرکز آمادگی امتحان پایه نهم (نیم‌سال اول)</small></div>
 </header>
 
 <main>
 <section id="home" class="page active">
- <button id="installBtn" class="primary full" style="margin-bottom:8px" onclick="installApp()">📲 نصب برنامه روی گوشی</button>
  <div class="card">
   <b>پیشرفت کل آمادگی</b>
   <div class="bar"><div id="totalProgress" style="width:0%"></div></div>
@@ -138,12 +63,6 @@ body.dark .trans{background:#22352f}
   <button class="tile" onclick="openSubject('mizan')"><span>🕌</span>المیزان ۱۳<small>سوره اسراء</small></button>
   <button class="tile" onclick="openSubject('tasnim')"><span>📗</span>تسنیم ۲۸<small>اعراف آیات ۱ تا ۲۲</small></button>
  </div>
- <div class="card">
-  <button class="secondary full" onclick="go('planner')">🗓️ برنامه‌ریز مطالعه</button>
-  <button class="secondary full" style="margin-top:6px" onclick="go('timer')">⏱️ تایمر پومودورو</button>
-  <button class="secondary full" style="margin-top:6px" onclick="go('notes')">📝 یادداشت‌ها</button>
-  <button class="secondary full" style="margin-top:6px" onclick="go('profile')">👤 تنظیمات و پشتیبان‌گیری</button>
- </div>
 </section>
 
 <section id="subject" class="page">
@@ -155,171 +74,229 @@ body.dark .trans{background:#22352f}
   <p class="muted" id="subjScope"></p>
   <div class="bar"><div id="subjProgress" style="width:0%"></div></div>
   <p id="subjProgressText" class="muted"></p>
-  <input id="subjSearch" placeholder="جستجو..." oninput="renderSubject()">
-  <button class="primary full" onclick="startSubjQuiz()">✍️ آزمون این کتاب</button>
+  <button class="primary" onclick="startSubjQuiz()">✍️ آزمون این کتاب</button>
  </div>
  <div id="subjQuizBox" class="hidden"></div>
  <div id="subjList"></div>
 </section>
-
-<section id="planner" class="page">
- <h3>🗓️ برنامه مطالعاتی</h3>
- <div class="card">
-  <input id="task" placeholder="مثلاً مرور مکاسب ۴">
-  <button class="primary full" onclick="addTask()">ثبت برنامه</button>
- </div>
- <div id="tasks"></div>
-</section>
-
-<section id="timer" class="page">
- <h3>⏱️ تایمر مطالعه</h3>
- <div class="card timer-box">
-  <div class="timer-num" id="timerDisplay">25:00</div>
-  <button class="primary" onclick="toggleTimer()" id="timerBtn">شروع تمرکز</button>
-  <button class="secondary" onclick="resetTimer()">ریست</button>
- </div>
-</section>
-
-<section id="notes" class="page">
- <h3>📝 یادداشت‌های امتحانی</h3>
- <div class="card">
-  <input id="noteTitle" placeholder="عنوان یادداشت">
-  <textarea id="noteText" placeholder="متن یادداشت"></textarea>
-  <button class="primary full" onclick="addNote()">ذخیره</button>
- </div>
- <div id="notesList"></div>
-</section>
-
-<section id="profile" class="page">
- <h3>👤 حساب من</h3>
- <div class="card">
-  <div id="profileData"></div>
-  <button class="secondary full" onclick="toggleDark()">🌙 حالت شب/روز</button>
-  <button class="secondary full" onclick="exportBackup()" style="margin-top:6px">💾 پشتیبان‌گیری JSON</button>
-  <button class="secondary full" onclick="logout()" style="margin-top:6px">خروج از حساب</button>
- </div>
-</section>
 </main>
 
-<nav>
- <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button>
- <button onclick="if(currentSubj)openSubject(currentSubj);else go('home')"><span>📖</span>محدوده</button>
- <button data-page="planner" onclick="go('planner')"><span>🗓️</span>برنامه</button>
- <button data-page="timer" onclick="go('timer')"><span>⏱️</span>تایمر</button>
- <button data-page="profile" onclick="go('profile')"><span>👤</span>من</button>
-</nav>
-</div>
-
-<footer>مطالع | پایه نهم (نیم‌سال اول)</footer>
-
 <script>
-"use strict";
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.getRegistrations().then(function(regs){
+  for(var i=0;i<regs.length;i++)regs[i].unregister();
+ });
+}
+if(window.caches){
+ caches.keys().then(function(keys){
+  for(var i=0;i<keys.length;i++)caches.delete(keys[i]);
+ });
+}
 function $(id){return document.getElementById(id);}
-
-var memStore={};
-function get(k,d){
- var v=null;
- try{
-  v=localStorage.getItem("motale_"+k);
-  if(v!==null)return JSON.parse(v);
- }catch(e){}
- try{
-  var m=document.cookie.match(new RegExp('(?:^|; )motale_'+k+'=([^;]*)'));
-  if(m)return JSON.parse(decodeURIComponent(m[1]));
- }catch(e){}
- if(k in memStore)return memStore[k];
- return d;
-}
-function put(k,v){
- memStore[k]=v;
- try{localStorage.setItem("motale_"+k,JSON.stringify(v));}catch(e){}
- try{document.cookie="motale_"+k+"="+encodeURIComponent(JSON.stringify(v))+"; max-age=31536000; path=/; SameSite=Lax";}catch(e){}
-}
-
-var user=get("user",null);
-var tasks=get("tasks",[]);
-var notes=get("notes",[]);
-var dark=get("dark",false);
+function get(k,d){try{var v=localStorage.getItem("motale_"+k);if(v!==null)return JSON.parse(v);}catch(e){}return d;}
+function put(k,v){try{localStorage.setItem("motale_"+k,JSON.stringify(v));}catch(e){}}
 var doneMap=get("doneMap",{});
 var currentSubj=null;
-var timerSec=25*60, timerRun=false, timerInt=null;
 
 var syllabus={
- makasib4:{title:"⚖️ مکاسب جلد ۴ (شیخ انصاری)",scope:"از ابتدای مبحث «القول فی شرائط العوضین» تا ابتدای مبحث «الخیارات» (صفحه ۹ تا پایان جلد ۴، ص ۳۷۸)"},
- makasib5:{title:"📜 مکاسب جلد ۵ (شیخ انصاری)",scope:"از ابتدای مبحث «الخیارات» تا ابتدای مبحث «الرابع: خیار الغبن» (صفحه ۱۱ تا صفحه ۱۵۶)"},
- kifaya:{title:"📘 کفایة الاصول جلد ۱ (آخوند خراسانی)",scope:"از ابتدای کتاب (صفحه ۲۱) تا ابتدای «الفصل الثانی: فی ما یتعلق بصیغة الأمر» (صفحه ۹۹)"},
- halqa3:{title:"🧠 دروس فی علم الاصول (حلقه ثالثه) جلد ۲",scope:"از ابتدای کتاب تا ابتدای مبحث «المفاهیم» (صفحه ۱ تا ۱۱۰)"},
- nihayat:{title:"🏛️ نهایة الحکمة (علامه طباطبایی)",scope:"از ابتدای کتاب تا پایان «المرحلة الخامسة: فی الماهیة و احکامها»"},
- tajrid:{title:"💎 کشف المراد فی شرح تجرید الاعتقاد (علامه حلی)",scope:"از ابتدای «المقصد الثانی» تا ابتدای «الفصل الخامس: فی الأعراض»"},
- mizan:{title:"🕌 تفسیر المیزان جلد ۱۳ (علامه طباطبایی)",scope:"سوره مبارکه إسراء"},
- tasnim:{title:"📗 تفسیر تسنیم جلد ۲۸ (آیت‌الله جوادی آملی)",scope:"سوره مبارکه اعراف، از شروع سوره تا انتهای آیه ۲۲"}
+ makasib4:{title:"⚖️ مکاسب جلد ۴ (شیخ انصاری)",scope:"از ابتدای «شرائط العوضین» تا ابتدای «الخیارات» (ص ۹ تا ۳۷۸)"},
+ makasib5:{title:"📜 مکاسب جلد ۵ (شیخ انصاری)",scope:"از ابتدای «الخیارات» تا ابتدای «الرابع: خیار الغبن» (ص ۱۱ تا ۱۵۶)"},
+ kifaya:{title:"📘 کفایة الاصول جلد ۱ (آخوند خراسانی)",scope:"از ابتدای کتاب (ص ۲۱) تا ابتدای «الفصل الثانی: فی ما یتعلق بصیغة الأمر» (ص ۹۹)"},
+ halqa3:{title:"🧠 دروس فی علم الاصول (حلقه ثالثه) جلد ۲",scope:"از ابتدای کتاب تا ابتدای «المفاهیم» (ص ۱ تا ۱۱۰)"},
+ nihayat:{title:"🏛️ نهایة الحکمة (علامه طباطبایی)",scope:"از ابتدا تا پایان «المرحلة الخامسة: فی الماهیة و احکامها»"},
+ tajrid:{title:"💎 کشف المراد (علامه حلی)",scope:"از ابتدای «المقصد الثانی» تا ابتدای «الفصل الخامس: فی الأعراض»"},
+ mizan:{title:"🕌 تفسیر المیزان جلد ۱۳",scope:"سوره مبارکه إسراء"},
+ tasnim:{title:"📗 تفسیر تسنیم جلد ۲۸",scope:"سوره اعراف، آیات ۱ تا ۲۲"}
 };
 
 var contentData=[
- {subj:"makasib4",id:"m4_1",title:"شرط اول: المال (مالیت عوضین)",
-  ar:"الْقَوْلُ فِي شَرَائِطِ الْعِوَضَيْنِ: يُشْتَرَطُ فِي الْعِوَضَيْنِ أَنْ يَكُونَا مَالَيْنِ؛ فَلا يَصِحُّ بَيْعُ مَا لا مَالِيَّةَ فِيهِ كَالْخَمْرِ وَالْخِنْزِيرِ وَالْمَيْتَةِ وَالدَّمِ. وَالْمَالُ مَا يَتَمَوَّلُهُ الْعُقَلاءُ وَيَبْذُلُونَ بِإِزَائِهِ الْمَالَ.",
-  trans:"گفتار در شرایط عوضین: شرط است که دو عوض مال باشند؛ پس بیع چیزی که مالیت ندارد صحیح نیست، مانند شراب، خوک، مردار و خون. و مال آن است که عقلا آن را مال بدانند و در برابر آن مال بپردازند.",
-  explain:"<ul><li>مراد از مال در مکاسب: مالیت عرفی/عقلایی است.</li><li>بیع خمر و خنزیر در نظر عرف مسلمانان باطل است.</li><li>منفعت نیز مال است و بیع منافع صحیح است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْعِوَضَيْن (دو عوض)، مَالَيْن (دو مال)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار)، الدَّم (خون)، الْعُقَلاء (خردمندان).",
-  qa:[{q:"شرط اول در عوضین چیست؟",a:"مال بودن عوضین؛ پس بیع آنچه عرفاً مال نیست (خمر، خنزیر، میته) باطل است."},{q:"مال به چه معناست؟",a:"آنچه عقلا آن را مال بدانند و در برابر آن مال بدهند."}]},
- {subj:"makasib4",id:"m4_2",title:"شرط دوم: الملکیة و عدم کونها وقفاً",
+ {subj:"makasib4",id:"m4_1",title:"شرط اول: المال",
+  ar:"الْقَوْلُ فِي شَرَائِطِ الْعِوَضَيْنِ: يُشْتَرَطُ فِي الْعِوَضَيْنِ أَنْ يَكُونَا مَالَيْنِ؛ فَلا يَصِحُّ بَيْعُ مَا لا مَالِيَّةَ فِيهِ كَالْخَمْرِ وَالْخِنْزِيرِ وَالْمَيْتَةِ وَالدَّمِ.",
+  trans:"گفتار در شرایط عوضین: شرط است که دو عوض مال باشند؛ پس بیع چیزی که مالیت ندارد مانند شراب، خوک، مردار و خون صحیح نیست.",
+  explain:"<ul><li>مراد از مال: مالیت عرفی/عقلایی.</li><li>بیع خمر و خنزیر باطل است.</li></ul>",
+  vocab:"<b>واژگان:</b> الْعِوَضَيْن (دو عوض)، مَالَيْن (دو مال)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار).",
+  qa:[{q:"شرط اول عوضین چیست؟",a:"مال بودن عوضین."}]},
+ {subj:"makasib4",id:"m4_2",title:"شرط دوم: الملکیة",
   ar:"يُشْتَرَطُ أَنْ يَكُونَ الْمَبِيعُ مَمْلُوكاً؛ فَلا يَصِحُّ بَيْعُ الْمَالِ الْمُبَاحِ وَلا بَيْعُ الْمَوْقُوفِ إِلا بِوِلايَةٍ شَرْعِيَّةٍ.",
-  trans:"شرط است که مبیع مملوک باشد؛ پس بیع مال مباح و بیع مال موقوفه صحیح نیست مگر با ولایت شرعی.",
-  explain:"<ul><li>بیع مال مباح جایز نیست؛ چون ملکیت ندارد.</li><li>حیازت سبب تملک مباحات است.</li></ul>",
-  vocab:"<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد)، الْحِيَازَة (تصرف)، الْمَوْقُوف (وقف‌شده).",
-  qa:[{q:"آیا بیع مال مباح صحیح است؟",a:"خیر، مگر بعد از حیازت و تملک."},{q:"حکم بیع وقف چیست؟",a:"در اصل جایز نیست مگر در موارد خاص شرعی."}]},
+  trans:"شرط است مبیع مملوک باشد؛ پس بیع مال مباح و موقوفه صحیح نیست مگر با ولایت شرعی.",
+  explain:"<ul><li>حیازت سبب تملک مباحات است.</li><li>بیع وقف در اصل جایز نیست.</li></ul>",
+  vocab:"<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد)، الْحِيَازَة (تصرف).",
+  qa:[{q:"حکم بیع مال مباح؟",a:"بعد از حیازت صحیح است."}]},
  {subj:"makasib4",id:"m4_3",title:"شرط سوم: القدرة علی التسلیم",
   ar:"يُشْتَرَطُ فِي صِحَّةِ الْبَيْعِ الْقُدْرَةُ عَلَى التَّسْلِيمِ؛ فَلا يَصِحُّ بَيْعُ الْعَبْدِ الآبِقِ وَالطَّيْرِ فِي الْهَوَاءِ.",
   trans:"شرط صحت بیع، توانایی بر تسلیم است؛ پس بیع بنده فراری و پرنده در هوا صحیح نیست.",
-  explain:"<ul><li>ملاک صحت: قدرت بر تسلیم عرفی.</li></ul>",
-  vocab:"<b>واژگان:</b> الْقُدْرَة (توانایی)، التَّسْلِيم (تحویل)، الْعَبْدِ الآبِق (بنده فراری)، الطَّيْر (پرنده).",
-  qa:[{q:"دلیل بطلان بیع عبد آبق چیست؟",a:"عدم قدرت بر تسلیم."}]},
- {subj:"makasib5",id:"m5_1",title:"أقسام الخیارات و خیار المجلس",
+  explain:"<ul><li>ملاک صحت: قدرت عرفی بر تسلیم.</li></ul>",
+  vocab:"<b>واژگان:</b> الْقُدْرَة (توانایی)، التَّسْلِيم (تحویل)، الْعَبْدِ الآبِق (بنده فراری).",
+  qa:[{q:"دلیل بطلان بیع عبد آبق؟",a:"عدم قدرت بر تسلیم."}]},
+ {subj:"makasib5",id:"m5_1",title:"الخیارات و خیار المجلس",
   ar:"الْخِيَارُ عِبَارَةٌ عَنْ تَمَلُّكِ الْفَسْخِ. وَخِيَارُ الْمَجْلِسِ ثَابِتٌ لِلْمُتَبَايِعَيْنِ مَا لَمْ يَفْتَرِقَا.",
-  trans:"خیار عبارت است از اختیار مالکیت بر فسخ. و خیار مجلس برای دو طرف معامله ثابت است تا زمانی که از هم جدا نشوند.",
-  explain:"<ul><li>تعریف خیار: توانایی بر فسخ.</li><li>خیار مجلس تا افتراق عرفی است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْفَسْخ (برهم زدن)، الْمُتَبَايِعَيْن (طرفین معامله)، افْتَرَقَا (جدا شدند).",
-  qa:[{q:"مستند خیار مجلس چیست؟",a:"حدیث «البیعان بالخیار ما لم یتفرقا»."}]},
- {subj:"makasib5",id:"m5_2",title:"خیار الحیوان و خیار الشرط",
+  trans:"خیار عبارت است از اختیار مالکیت بر فسخ. و خیار مجلس برای دو طرف معامله تا جدایی ثابت است.",
+  explain:"<ul><li>مستند: حدیث «البیعان بالخیار ما لم یتفرقا».</li></ul>",
+  vocab:"<b>واژگان:</b> الْفَسْخ (برهم زدن)، الْمُتَبَايِعَيْن (طرفین معامله).",
+  qa:[{q:"خیار مجلس تا کی است؟",a:"تا افتراق عرفی طرفین."}]},
+ {subj:"makasib5",id:"m5_2",title:"خیار الحیوان و الشرط",
   ar:"خِيَارُ الْحَيَوَانِ ثَابِتٌ لِلْمُشْتَرِي خَاصَّةً ثَلاثَةَ أَيَّامٍ. وَخِيَارُ الشَّرْطِ جَائِزٌ بِاتِّفَاقِ الْفُقَهَاءِ.",
   trans:"خیار حیوان مخصوص مشتری و سه روز است. و خیار شرط به اتفاق فقها جایز است.",
   explain:"<ul><li>خیار حیوان مخصوص مشتری و سه روز است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْحَيَوَان (جانور)، الْمُشْتَرِي (خریدار)، ثَلاثَةَ أَيَّام (سه روز).",
-  qa:[{q:"خیار حیوان چند روز است؟",a:"سه روز و مخصوص مشتری است."}]},
- {subj:"kifaya",id:"kf_1",title:"مقدمة: موضوع علم اصول و عوارض ذاتی",
-  ar:"اعْلَمْ أَنَّ مَوْضُوعَ كُلِّ عِلْمٍ هُوَ مَا يُبْحَثُ فِيهِ عَنْ عَوَارِضِهِ الذَّاتِيَّةِ... وَالْأُصُولُ هِيَ الْقَوَاعِدُ الْمُمَهِّدَةُ لِاسْتِنْبَاطِ الْأَحْكَامِ الشَّرْعِيَّةِ.",
-  trans:"بدان که موضوع هر علم، چیزی است که در آن از عوارض ذاتی آن بحث می‌شود... و اصول فقه قواعدی است که برای استنباط احکام شرعی آماده شده است.",
-  explain:"<ul><li>عوارض ذاتی: عارض بدون واسطه در عروض.</li><li>واسطه در اثبات مانع ذاتی بودن نیست.</li></ul>",
-  vocab:"<b>واژگان:</b> عَوَارِض (ویژگی‌ها)، ذَاتِيَّة (ذاتی)، الْعُرُوض (عارض شدن)، مُمَهِّدَة (آماده‌کننده).",
-  qa:[{q:"موضوع علم اصول چیست؟",a:"جامع بین مسائل، عوارض ذاتی است."}]},
+  vocab:"<b>واژگان:</b> الْحَيَوَان (جانور)، الْمُشْتَرِي (خریدار)، خِيَارُ الشَّرْط (خیار قراردادی).",
+  qa:[{q:"خیار حیوان چند روز است؟",a:"سه روز."}]},
+ {subj:"kifaya",id:"kf_1",title:"موضوع علم اصول و عوارض ذاتی",
+  ar:"مَوْضُوعُ كُلِّ عِلْمٍ هُوَ مَا يُبْحَثُ فِيهِ عَنْ عَوَارِضِهِ الذَّاتِيَّةِ... وَالْأُصُولُ هِيَ الْقَوَاعِدُ الْمُمَهِّدَةُ لِاسْتِنْبَاطِ الْأَحْكَامِ الشَّرْعِيَّةِ.",
+  trans:"موضوع هر علم چیزی است که در آن از عوارض ذاتی بحث می‌شود... و اصول، قواعد آماده‌کننده استنباط احکام شرعی است.",
+  explain:"<ul><li>عوارض ذاتی: بدون واسطه در عروض.</li><li>واسطه در اثبات مانع نیست.</li></ul>",
+  vocab:"<b>واژگان:</b> عَوَارِض (ویژگی‌ها)، ذَاتِيَّة (ذاتی)، الْعُرُوض (عارض شدن).",
+  qa:[{q:"موضوع علم اصول؟",a:"جامع بین مسائل و عوارض ذاتی آن."}]},
  {subj:"kifaya",id:"kf_2",title:"مادة الأمر و صیغة الأمر",
-  ar:"الْمَبْحَثُ فِي مَادَّةِ الأَمْرِ: تَدُلُّ عَلَى الْوُجُوبِ. وَصِيغَةُ الأَمْرِ تَدُلُّ عَلَى الْوُجُوبِ بِحُكْمِ الْعَقْلِ أَوْ بِالإِطْلاقِ، لا بِالْوَضْعِ.",
-  trans:"ماده امر بر وجوب دلالت می‌کند. و صیغه امر به حکم عقل یا اطلاق بر وجوب دلالت دارد، نه به وضع.",
-  explain:"<ul><li>ماده امر: طلب؛ دلالت بر وجوب.</li><li>صیغه امر: دلالت عقلی/اطلاقی بر وجوب.</li></ul>",
+  ar:"مَادَّةُ الأَمْرِ تَدُلُّ عَلَى الْوُجُوبِ. وَصِيغَةُ الأَمْرِ تَدُلُّ عَلَى الْوُجُوبِ بِحُكْمِ الْعَقْلِ أَوْ بِالإِطْلاقِ، لا بِالْوَضْعِ.",
+  trans:"ماده امر بر وجوب دلالت می‌کند. و صیغه امر به حکم عقل یا اطلاق بر وجوب دلالت دارد، نه وضع.",
+  explain:"<ul><li>صیغه امر بر مره، تکرار و فور دلالت ندارد.</li></ul>",
   vocab:"<b>واژگان:</b> الصِّيغَة (هیئت)، حُكْمُ الْعَقْل (داوری عقل)، الإِطْلاق (رها از قید).",
-  qa:[{q:"دلالت صیغه امر بر وجوب چگونه است؟",a:"به حکم عقل یا اطلاق است، نه وضعی."}]},
+  qa:[{q:"دلالت صیغه امر بر وجوب؟",a:"به حکم عقل یا اطلاق، نه وضع."}]},
  {subj:"halqa3",id:"h3_1",title:"الدليل المحرز والأصل العملي",
   ar:"الدَّلِيلُ الْمُحْرِزُ هُوَ الَّذِي يَكْشِفُ عَنِ الْوَاقِعِ كَالْقَطْعِ وَالأَمَارَةِ، وَالأَصْلُ الْعَمَلِيُّ يُنَظِّمُ الْعَمَلَ عِنْدَ الشَّكِّ.",
-  trans:"دلیل محرز آن است که از واقع کشف می‌کند مثل قطع و اماره؛ و اصل عملی هنگام شک عمل را سامان می‌دهد.",
+  trans:"دلیل محرز از واقع کشف می‌کند مثل قطع و اماره؛ و اصل عملی هنگام شک عمل را سامان می‌دهد.",
   explain:"<ul><li>محرز: قطع و اماره.</li><li>اصل عملی: برائت، احتیاط، تخییر، استصحاب.</li></ul>",
   vocab:"<b>واژگان:</b> الْمُحْرِز (کاشف)، الْوَاقِع (واقع)، الأَمَارَة (نشانه معتبر).",
-  qa:[{q:"فرق دلیل محرز و اصل عملی چیست؟",a:"محرز از واقع کشف می‌کند، اصل عملی فقط وظیفه عملی است."}]},
- {subj:"nihayat",id:"nh_1",title:"الوجود والعدم، الواحد والکثرة",
+  qa:[{q:"فرق محرز و اصل عملی؟",a:"محرز از واقع کشف می‌کند، اصل عملی وظیفه عملی است."}]},
+ {subj:"nihayat",id:"nh_1",title:"الوجود والعدم والواحد",
   ar:"وُجُودُ الشَّيْءِ بَدِيهِيٌّ لا يَحْتَاجُ إِلَى تَعْرِيفٍ، وَالْعَدَمُ رَفْعُ الْوُجُودِ. وَالْوَاحِدُ مَا لا يُقْسَمُ.",
-  trans:"وجود هر چیز بدیهی است و نیاز به تعریف ندارد، و عدم رفع وجود است. و واحد آن است که تقسیم نمی‌شود.",
-  explain:"<ul><li>بداهت وجود.</li><li>عدم: رفع وجود.</li></ul>",
+  trans:"وجود هر چیز بدیهی است و عدم رفع وجود است. و واحد آن است که تقسیم نمی‌شود.",
+  explain:"<ul><li>مرحله ۱ و ۲ نهایة الحکمة.</li></ul>",
   vocab:"<b>واژگان:</b> بَدِيهِيٌّ (آشکار)، الْعَدَم (نیستی)، رَفْعُ الْوُجُود (برداشتن وجود).",
   qa:[{q:"آیا وجود قابل تعریف است؟",a:"خیر، بدیهی است."}]},
- {subj:"nihayat",id:"nh_2",title:"العلة والمعلول، القوة والفعل، الماهیة",
+ {subj:"nihayat",id:"nh_2",title:"العلة والمعلول والماهیة",
   ar:"الْعِلَّةُ التَّامَّةُ هِيَ الَّتِي لا يَتَخَلَّفُ عَنْهَا الْمَعْلُولُ. وَالْمَاهِيَّةُ مَا يُقَالُ فِي جَوَابِ مَا هُوَ.",
   trans:"علت تامه آن است که معلول از آن تخلف نمی‌کند. و ماهیت آن است که در پاسخ «چیست؟» گفته می‌شود.",
-  explain:"<ul><li>مرحله ۳ تا ۵: علت و معلول، قوه و فعل، ماهیت و احکام آن.</li></ul>",
+  explain:"<ul><li>مرحله ۳ تا ۵: علت و معلول، قوه و فعل، ماهیت.</li></ul>",
   vocab:"<b>واژگان:</b> الْعِلَّةُ التَّامَّة (علت کامل)، الْمَاهِيَّة (چیستی).",
-  qa:[{q:"حد تام چیست؟",a:"تعریف ماهیت به جنس قریب و فصل قریب."}]},
- {subj:"tajrid",id:"tj_1",title:"المقصد الثاني: إثبات الواجب وصفاته",
+  qa:[{q:"حد تام چیست؟",a:"جنس قریب + فصل قریب."}]},
+ {subj:"tajrid",id:"tj_1",title:"إثبات الواجب وصفاته",
   ar:"الْوَاجِبُ تَعَالَى وُجُودُهُ لِذَاتِهِ؛ لِأَنَّ كُلَّ مُمْكِنٍ مُحْتَاجٌ إِلَى مُرَجِّحٍ يَتَسَلْسَلُ إِلَى الْوَاجِبِ.",
-  trans:"خدای واجب وجودش به ذات خودش است؛ چون هر ممکنی نیازمند مرجحی است که به واجب منتهی می‌شود.",
-  explain:"<ul><li>اثبات واجب از راه امکان و وجوب.</li><li>صفات ثبوتیه و سلبیه.</li></ul>",
+  trans:"خدای واجب وجودش به ذات خودش است؛ چون هر ممکن نیازمند مرجحی است که به واجب منتهی می‌شود.",
+  explain:"<ul><li>اثبات واجب از راه امکان و بطلان تسلسل.</li></ul>",
   vocab:"<b>واژگان:</b> الْوَاجِب (واجب‌الوجود)، لِذَاتِهِ (به ذات خود)، مُرَجِّح (علت).",
-  qa:[{q:"دلیل اثبات واجب چیست؟",a:"هر ممکن نیازمند مرجح است و تسلسل محال است."}]},
- {subj:"tajrid",id:"tj_2
+  qa:[{q:"دلیل اثبات واجب؟",a:"هر ممکن مرجح می‌خواهد و تسلسل محال است."}]},
+ {subj:"tajrid",id:"tj_2",title:"أفعال الله والجبر والتفویض",
+  ar:"لا جَبْرَ وَلا تَفْوِيضَ، بَلْ أَمْرٌ بَيْنَ الأَمْرَيْنِ؛ وَالْعَبْدُ مُخْتَارٌ فِي فِعْلِهِ.",
+  trans:"نه جبر است و نه تفویض، بلکه امری بین دو امر است؛ بنده در فعل خود مختار است.",
+  explain:"<ul><li>دیدگاه امامیه: امر بین الامرین.</li></ul>",
+  vocab:"<b>واژگان:</b> الْجَبْر (اجبار)، التَّفْوِيض (واگذاری)، مُخْتَار (دارای اختیار).",
+  qa:[{q:"دیدگاه امامیه در افعال بندگان؟",a:"امر بین الامرین."}]},
+ {subj:"mizan",id:"mz_1",title:"سوره إسراء آیات ۱ تا ۹",
+  ar:"سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ لَيْلاً مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الأَقْصَا.",
+  trans:"پاک است خدایی که بنده‌اش را شبی از مسجد الحرام به مسجد الاقصی سیر داد.",
+  explain:"<ul><li>اسراء پیامبر ﷺ.</li></ul>",
+  vocab:"<b>واژگان:</b> أَسْرَى (شبانه سیر داد)، الْمَسْجِدِ الأَقْصَا.",
+  qa:[{q:"موضوع آیه اول؟",a:"اسراء پیامبر اکرم ﷺ."}]},
+ {subj:"mizan",id:"mz_2",title:"سوره إسراء آیات ۲۳ تا ۳۸",
+  ar:"وَقَضَى رَبُّكَ أَلا تَعْبُدُوا إِلا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَاناً.",
+  trans:"پروردگار تو حکم کرد جز او را نپرستید و به پدر و مادر نیکی کنید.",
+  explain:"<ul><li>احکام فردی و اجتماعی.</li></ul>",
+  vocab:"<b>واژگان:</b> قَضَى (حکم کرد)، إِحْسَاناً (نیکی).",
+  qa:[{q:"فلسفه منع قتل نفس؟",a:"حرمت جان انسان."}]},
+ {subj:"tasnim",id:"ts_1",title:"سوره اعراف آیات ۱ تا ۱۰",
+  ar:"المص؛ كِتَابٌ أُنْزِلَ إِلَيْكَ... وَإِذْ قُلْنَا لِلْمَلائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلا إِبْلِيسَ.",
+  trans:"المص؛ کتابی نازل‌شده به سوی تو... و چون به فرشتگان گفتیم برای آدم سجده کنید، همه سجده کردند جز ابلیس.",
+  explain:"<ul><li>آغاز سوره اعراف تا آیه ۲۲.</li></ul>",
+  vocab:"<b>واژگان:</b> حَرَج (تنگی)، اسْجُدُوا، إِبْلِيس.",
+  qa:[{q:"پیام آیه ۲؟",a:"قرآن مایه هدایت است."}]},
+ {subj:"tasnim",id:"ts_2",title:"سوره اعراف آیات ۱۱ تا ۲۲",
+  ar:"وَيَا آدَمُ اسْكُنْ أَنْتَ وَزَوْجُكَ الْجَنَّةَ... وَلا تَقْرَبَا هَذِهِ الشَّجَرَةَ... فَوَسْوَسَ لَهُمَا الشَّيْطَانُ.",
+  trans:"ای آدم تو و همسرت در بهشت ساکن شوید... و به این درخت نزدیک نشوید... پس شیطان وسوسه‌شان کرد.",
+  explain:"<ul><li>خلقت، نهی از درخت، وسوسه و هبوط.</li></ul>",
+  vocab:"<b>واژگان:</b> اسْكُنْ (ساکن شو)، الشَّجَرَة، وَسْوَسَ (وسوسه کرد).",
+  qa:[{q:"نهی الهی چه بود؟",a:"نزدیک نشدن به درخت ممنوعه."}]}
+];
+
+var quizBank={
+ makasib4:[{q:"شرط اول عوضین چیست؟",o:["مال بودن","ملک بودن","قدرت بر تسلیم","علم"],a:0},{q:"حکم بیع عبد آبق؟",o:["صحیح","باطل","مکروه","واجب"],a:1}],
+ makasib5:[{q:"خیار مجلس تا کی است؟",o:["تا افتراق","سه روز","یک هفته","تا رؤیت"],a:0}],
+ kifaya:[{q:"دلالت صیغه امر بر وجوب؟",o:["وضع","حکم عقل یا اطلاق","اجماع","ضرورت"],a:1}],
+ halqa3:[{q:"دلیل محرز چه ویژگی دارد؟",o:["کشف از واقع","فقط وظیفه عملی","حکم حکومتی","اجماع"],a:0}],
+ nihayat:[{q:"عدم چیست؟",o:["وجود ناقص","رفع وجود","ماهیت","عرض"],a:1}],
+ tajrid:[{q:"دیدگاه امامیه در افعال بندگان؟",o:["جبر","تفویض","امر بین الامرین","توقف"],a:2}],
+ mizan:[{q:"سوره اسراء با چه مطلبی آغاز می‌شود؟",o:["توحید","اسراء پیامبر","قصص موسی","معاد"],a:1}],
+ tasnim:[{q:"محدوده تسنیم ج۲۸ تا کدام آیه؟",o:["آیه ۱۰","آیه ۲۲","آیه ۵۰","کل سوره"],a:1}]
+};
+var subjQuizIdx=0,subjQuizScore=0;
+
+function safe(s){
+ if(s===null||s===undefined)s="";
+ return String(s).replace(/[&<>"']/g,function(c){
+  if(c==="&")return "&amp;";
+  if(c==="<")return "&lt;";
+  if(c===">")return "&gt;";
+  if(c==='"')return "&quot;";
+  return "&#39;";
+ });
+}
+function go(id){
+ var pages=document.querySelectorAll(".page");
+ for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
+ var el=$(id);if(el)el.classList.add("active");
+ window.scrollTo(0,0);renderAll();
+}
+function openSubject(key){
+ if(!syllabus[key])return;
+ currentSubj=key;
+ $("subjTitle").textContent=syllabus[key].title;
+ $("subjScope").textContent="محدوده: "+syllabus[key].scope;
+ $("subjQuizBox").classList.add("hidden");
+ go("subject");
+ renderSubject();
+}
+function renderAll(){
+ var total=contentData.length,done=0;
+ for(var i=0;i<total;i++){if(doneMap[contentData[i].id])done++;}
+ var pct=total?Math.round(done/total*100):0;
+ $("totalProgress").style.width=pct+"%";
+ $("totalProgressText").textContent="پیشرفت کل: "+done+" از "+total+" ("+pct+"٪)";
+}
+function renderSubject(){
+ if(!currentSubj)return;
+ var items=[],all=0,done=0,i,d;
+ for(i=0;i<contentData.length;i++){
+  d=contentData[i];
+  if(d.subj===currentSubj){
+   all++;if(doneMap[d.id])done++;items.push(d);
+  }
+ }
+ var pct=all?Math.round(done/all*100):0;
+ $("subjProgress").style.width=pct+"%";
+ $("subjProgressText").textContent="مطالعه‌شده: "+done+" از "+all+" ("+pct+"٪)";
+ var html="";
+ for(i=0;i<items.length;i++){
+  d=items[i];
+  html+="<div class='card'><b>"+safe(d.title)+"</b> "+(doneMap[d.id]?"<span class='done-badge'>خوانده شد ✓</span>":"")+
+  "<div class='arabic'>"+d.ar+"</div>"+
+  "<div class='trans'><b>ترجمه:</b><br>"+d.trans+"</div>"+
+  "<div class='explain'><b>شرح:</b>"+d.explain+"</div>"+
+  "<div class='muted'>"+d.vocab+"</div>";
+  for(var j=0;j<d.qa.length;j++){
+   html+="<div class='qa-box'><div class='qa-q'>❓ "+safe(d.qa[j].q)+"</div><button class='secondary' onclick=\"toggleQA('"+d.id+"_"+j+"')\">نمایش پاسخ</button><div class='qa-a hidden' id='qa_"+d.id+"_"+j+"'>"+safe(d.qa[j].a)+"</div></div>";
+  }
+  html+="<button class='secondary full' style='margin-top:6px' onclick=\"toggleDone('"+d.id+"')\">"+(doneMap[d.id]?"لغو خوانده‌شد":"علامت خوانده‌شد")+"</button></div>";
+ }
+ $("subjList").innerHTML=html;
+}
+function toggleQA(id){var el=$("qa_"+id);if(el)el.classList.toggle("hidden");}
+function toggleDone(id){doneMap[id]=!doneMap[id];put("doneMap",doneMap);renderSubject();renderAll();}
+function startSubjQuiz(){
+ var bank=quizBank[currentSubj]||[];if(!bank.length)return;
+ subjQuizIdx=0;subjQuizScore=0;$("subjQuizBox").classList.remove("hidden");renderSubjQuiz();
+}
+function renderSubjQuiz(){
+ var bank=quizBank[currentSubj]||[];
+ if(subjQuizIdx>=bank.length){
+  $("subjQuizBox").innerHTML="<div class='card'><b>نتیجه:</b> "+subjQuizScore+" از "+bank.length+"<br><button class='primary' onclick='startSubjQuiz()'>آزمون مجدد</button></div>";return;
+ }
+ var q=bank[subjQuizIdx],html="<div class='card'><b>"+q.q+"</b>";
+ for(var i=0;i<q.o.length;i++)html+="<button class='q-opt' onclick='ansSubjQuiz("+i+")'>"+q.o[i]+"</button>";
+ $("subjQuizBox").innerHTML=html+"</div>";
+}
+function ansSubjQuiz(i){var b=quizBank[currentSubj];if(b&&i===b[subjQuizIdx].a)subjQuizScore++;subjQuizIdx++;renderSubjQuiz();}
+
+renderAll();
+</script>
+</body>
+</html>
