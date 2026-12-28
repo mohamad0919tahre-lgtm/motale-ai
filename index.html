@@ -7,36 +7,46 @@
 <title>مطالع | آمادگی امتحان پایه نهم</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#103f35;--gold:#c8a65d;--bg:#f5f4ed;--white:#fffefa;--text:#24372f;--muted:#7c8981;--border:#e8e9e1}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+:root{--green:#0f3d33;--green2:#1d6653;--gold:#b8923f;--bg:#f6f5ee;--white:#fffefa;--text:#1f2f28;--muted:#6f7d75;--border:#e6e7dd}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
 button{cursor:pointer;font:inherit}
-header{background:linear-gradient(140deg,#103f35,#24725a);color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px}
-.logo{font-size:24px;font-weight:bold;color:#f5e6bd}
-.logo small{display:block;font-size:11px;color:#d9e8df;margin-top:4px}
-main{max-width:760px;margin:auto;padding:14px 12px 90px}
+header{background:linear-gradient(140deg,#0f3d33,#24725a);color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px;box-shadow:0 4px 14px #0f3d3320}
+.logo{font-size:25px;font-weight:bold;color:#f5e6bd}
+.logo small{display:block;font-size:11.5px;color:#d9e8df;margin-top:4px;font-weight:normal}
+main{max-width:780px;margin:auto;padding:14px 12px 90px}
 .page{display:none}.page.active{display:block}
-.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:14px;margin:10px 0}
-h3{font-size:16px;margin:12px 0 6px}
-.muted{font-size:11.5px;color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.tile{border:1px solid var(--border);background:var(--white);border-radius:15px;padding:12px 7px;min-height:92px;color:var(--green);font-weight:bold;text-align:center}
-.tile span{display:block;font-size:22px;margin-bottom:4px}
-.tile small{display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:4px}
-.primary{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:11px;width:100%;margin:6px 0}
-.secondary{border:0;background:#e8f0e9;color:var(--green);padding:8px 11px;border-radius:9px;font-size:12px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 3px 12px #173c3009}
+h3{font-size:16.5px;margin:12px 0 6px;color:var(--green)}
+.muted{font-size:12px;color:var(--muted);line-height:1.85}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border:1px solid var(--border);background:var(--white);border-radius:15px;padding:13px 7px;min-height:95px;color:var(--green);font-weight:bold;text-align:center;box-shadow:0 2px 8px #173c3008}
+.tile span{display:block;font-size:23px;margin-bottom:5px}
+.tile small{display:block;font-size:10.5px;color:var(--muted);font-weight:normal;margin-top:4px}
+.primary{border:0;background:var(--green);color:white;padding:12px 15px;border-radius:11px;width:100%;margin:8px 0;font-weight:bold}
+.secondary{border:0;background:#e8f0e9;color:var(--green);padding:9px 12px;border-radius:9px;font-size:12.5px;font-weight:bold}
 .full{width:100%}
-.item{background:var(--white);border:1px solid var(--border);border-radius:11px;padding:11px;margin:7px 0;font-size:12.5px;line-height:1.8}
 .hidden{display:none!important}
-.bar{height:8px;background:#e8ece6;border-radius:20px;overflow:hidden}
-.bar div{height:100%;background:#24725a}
-.arabic{font-size:16px;line-height:2.2;direction:rtl;background:#f9f8f1;border-right:4px solid var(--gold);padding:10px 12px;border-radius:9px;margin:7px 0;font-family:"Traditional Arabic",Tahoma,serif}
-.trans{background:#eef5ef;padding:10px 12px;border-radius:9px;margin:7px 0;font-size:12.5px;line-height:1.9}
-.explain{font-size:12.5px;line-height:1.9;margin:7px 0}
-.qa-box{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:9px;margin:6px 0}
-.qa-q{font-weight:bold;font-size:12.5px;margin-bottom:4px}
-.qa-a{font-size:12px;line-height:1.8;color:var(--muted);margin-top:4px}
-.done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 8px;font-size:10px}
-.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--white);color:var(--text)}
+.bar{height:9px;background:#e5ebe5;border-radius:20px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,#1d6653,#2e8f73)}
+/* طراحی متن کتاب بازشونده و خوش‌خط */
+details.book-text{margin:10px 0;border:2px solid var(--gold);border-radius:14px;background:#fffdf2;overflow:hidden;box-shadow:0 3px 10px #b8923f1a}
+details.book-text summary{list-style:none;cursor:pointer;background:linear-gradient(135deg,#f7ecd0,#f3e3bc);color:#5c4512;padding:12px 14px;font-weight:bold;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+details.book-text summary::-webkit-details-marker{display:none}
+details.book-text summary::after{content:"▾ باز کردن / بستن";font-size:11px;background:#0f3d33;color:#fff;padding:3px 9px;border-radius:20px}
+details.book-text[open] summary::after{content:"▴ بستن متن"}
+.arabic{font-size:20px;line-height:2.7;direction:rtl;padding:16px 18px;font-family:"Traditional Arabic","Amiri","Scheherazade New",Tahoma,serif;font-weight:bold;color:#111d18;letter-spacing:0.3px;text-align:justify}
+/* ترجمه و توضیح خودمونی */
+.trans{background:#eef6f1;border-right:5px solid #1d6653;padding:12px 14px;border-radius:10px;margin:10px 0;font-size:13.5px;line-height:2.1;color:#163027}
+.simple-box{background:#fff7e6;border-right:5px solid #d49b27;padding:12px 14px;border-radius:10px;margin:10px 0;font-size:13.5px;line-height:2.1;color:#3d2c08;white-space:pre-line}
+.vocab-box{background:#f4f5f8;border:1px dashed #b8c0cc;padding:10px 12px;border-radius:10px;margin:9px 0;font-size:12.5px;line-height:2;color:#33414d}
+.summary-box{background:#e9f7ef;border:1px solid #b7e2c9;border-radius:12px;padding:12px 14px;margin:10px 0}
+.summary-box b{color:#0f5132;display:block;margin-bottom:5px}
+.summary-box ul{margin:4px 0;padding-right:18px;font-size:13px;line-height:2;color:#144a30}
+.qa-box{background:#fff;border:1px solid var(--border);border-radius:11px;padding:11px;margin:8px 0;box-shadow:0 2px 6px #00000008}
+.qa-q{font-weight:bold;font-size:13.5px;color:#163027;margin-bottom:6px}
+.qa-a{font-size:13px;line-height:2;color:#33473e;margin-top:7px;background:#f3f8f5;padding:9px 11px;border-radius:8px}
+.done-badge{background:#1d6653;color:white;border-radius:20px;padding:2px 9px;font-size:11px}
+.q-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px}
 </style>
 </head>
 <body>
@@ -81,6 +91,7 @@ h3{font-size:16px;margin:12px 0 6px}
 </section>
 </main>
 
+<script src="lessons.js"></script>
 <script>
 if("serviceWorker" in navigator){
  navigator.serviceWorker.getRegistrations().then(function(regs){
@@ -97,6 +108,7 @@ function get(k,d){try{var v=localStorage.getItem("motale_"+k);if(v!==null)return
 function put(k,v){try{localStorage.setItem("motale_"+k,JSON.stringify(v));}catch(e){}}
 var doneMap=get("doneMap",{});
 var currentSubj=null;
+var contentData=window.LESSONS||[];
 
 var syllabus={
  makasib4:{title:"⚖️ مکاسب جلد ۴ (شیخ انصاری)",scope:"از ابتدای «القول فی شرائط العوضین» تا ابتدای «الخیارات» (ص ۹ تا ۳۷۸)"},
@@ -109,109 +121,102 @@ var syllabus={
  tasnim:{title:"📗 تفسیر تسنیم جلد ۲۸",scope:"سوره اعراف، از شروع سوره تا انتهای آیه ۲۲"}
 };
 
-var contentData=[
- {subj:"makasib4",id:"m4_1",title:"شرط اول: المال (مالیت عوضین)",
-  ar:"الْقَوْلُ فِي شَرَائِطِ الْعِوَضَيْنِ: يُشْتَرَطُ فِي الْعِوَضَيْنِ أَنْ يَكُونَا مَالَيْنِ؛ فَلا يَصِحُّ بَيْعُ مَا لا مَالِيَّةَ فِيهِ كَالْخَمْرِ وَالْخِنْزِيرِ وَالْمَيْتَةِ وَالدَّمِ. وَالْمَالُ مَا يَتَمَوَّلُهُ الْعُقَلاءُ وَيَبْذُلُونَ بِإِزَائِهِ الْمَالَ.",
-  trans:"گفتار در شرایط عوضین: شرط است دو عوض مال باشند؛ پس بیع چیزی که مالیت ندارد مانند شراب، خوک، مردار و خون باطل است. و مال آن است که عقلا آن را مال بدانند و در برابر آن مال بپردازند.",
-  explain:"<ul><li>ملاک مالیت، نظر عرف و عقلاست؛ منفعت نیز مال است.</li><li>اموالی که در شرع و عرف مسلمانان مال محسوب نمی‌شوند (خمر، خنزیر، میته، دم) بیعشان باطل است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْعِوَضَيْن (دو عوض)، مَالَيْن (دو مال)، الْخَمْر (شراب)، الْخِنْزِير (خوک)، الْمَيْتَة (مردار)، الدَّم (خون)، الْعُقَلاء (خردمندان).",
-  qa:[{q:"شرط اول عوضین چیست؟",a:"مال بودن هر دو عوض (مبیع و ثمن)."},{q:"ملاک مال بودن چیست؟",a:"تمول عقلایی؛ یعنی عقلا برای آن ارزش مالی قائل باشند."}]},
- {subj:"makasib4",id:"m4_2",title:"شرط دوم: الملکیة و عدم کونها وقفاً",
-  ar:"يُشْتَرَطُ أَنْ يَكُونَ الْمَبِيعُ مَمْلُوكاً؛ فَلا يَصِحُّ بَيْعُ الْمَالِ الْمُبَاحِ (كَالْمَاءِ وَالْمَعَادِنِ قَبْلَ الْحِيَازَةِ) وَلا بَيْعُ الْمَوْقُوفِ إِلا بِوِلايَةٍ شَرْعِيَّةٍ أَوْ عَلَى وَجْهٍ خَاصٍّ.",
-  trans:"شرط است مبیع مملوک باشد؛ پس بیع مال مباح (مثل آب و معادن پیش از حیازت) و بیع مال موقوفه صحیح نیست مگر با ولایت شرعی یا بر وجه خاص.",
-  explain:"<ul><li>مباحات اولیه پیش از حیازت ملک کسی نیستند و بیعشان باطل است؛ حیازت سبب تملک است.</li><li>مال موقوفه از ملک طلق خارج است؛ جز در موارد استثنایی شرعی قابل فروش نیست.</li></ul>",
-  vocab:"<b>واژگان:</b> مَمْلُوكاً (ملک‌شده)، الْمَالُ الْمُبَاح (مال آزاد)، الْحِيَازَة (قبضه و تصرف)، الْمَوْقُوف (وقف‌شده)، وِلايَة شَرْعِيَّة (ولایت شرعی).",
-  qa:[{q:"حکم بیع مال مباح قبل از حیازت؟",a:"باطل است چون ملکیت ندارد."},{q:"حکم بیع مال موقوفه؟",a:"در اصل جایز نیست مگر در موارد خاص شرعی."}]},
- {subj:"makasib4",id:"m4_3",title:"شرط سوم: القدرة علی التسلیم",
-  ar:"يُشْتَرَطُ فِي صِحَّةِ الْبَيْعِ الْقُدْرَةُ عَلَى التَّسْلِيمِ؛ فَلا يَصِحُّ بَيْعُ الْعَبْدِ الآبِقِ وَالطَّيْرِ فِي الْهَوَاءِ إِلا مَعَ الْقُدْرَةِ عَلَى تَحْصِيلِهِ، لِقَوْلِهِ تَعَالَى: «وَلا تَأْكُلُوا أَمْوَالَكُمْ بَيْنَكُمْ بِالْبَاطِلِ».",
-  trans:"شرط صحت بیع، توانایی بر تسلیم است؛ پس بیع بنده فراری و پرنده در هوا صحیح نیست مگر با قدرت بر به دست آوردن آن.",
-  explain:"<ul><li>ملاک در قدرت، عرف است.</li><li>اگر فروشنده قادر بر تسلیم باشد بیع صحیح است، وگرنه غرری و باطل است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْقُدْرَة (توانایی)، التَّسْلِيم (تحویل)، الْعَبْدِ الآبِق (بنده فراری)، الطَّيْر (پرنده)، الْهَوَاء (هوا).",
-  qa:[{q:"دلیل بطلان بیع عبد آبق چیست؟",a:"عدم قدرت بر تسلیم و در نتیجه غرر و نهی از اکل مال به باطل."}]},
- {subj:"makasib4",id:"m4_4",title:"شرط چهارم: حرمت بیع آلات لهو و قمار و سلاح",
-  ar:"يَحْرُمُ بَيْعُ آلَاتِ اللَّهْوِ وَالْقِمَارِ وَمَا يَكُونُ مِنْهُمَا؛ لِأَنَّهُ إِعَانَةٌ عَلَى الإِثْمِ وَالْعُدْوَانِ. وَفِي بَيْعِ السِّلاحِ مِنْ أَهْلِ الْحَرْبِ إِشْكَالٌ.",
-  trans:"بیع ابزار لهو و قمار و آنچه از آن‌هاست حرام است؛ چون کمک بر گناه و دشمنی است. و در فروش سلاح به اهل حرب اشکال است.",
-  explain:"<ul><li>حرمت به خاطر قاعده حرمت اعانه بر اثم است.</li><li>در وسایل مشترک (چاقو و...) اگر به قصد حرام باشد بیع حرام است.</li></ul>",
-  vocab:"<b>واژگان:</b> آلَاتُ اللَّهْو (ابزار لهو)، الْقِمَار (قمار)، إِعَانَة (کمک)، الإِثْم (گناه)، الْعُدْوَان (تجاوز)، السِّلاح (اسلحه).",
-  qa:[{q:"حکم بیع آلات قمار و لهو؟",a:"حرام است؛ چون اعانه بر اثم است."}]},
- {subj:"makasib4",id:"m4_5",title:"شرط پنجم: التعیین و العلم بالعوضین و القبض",
-  ar:"يُشْتَرَطُ تَعْيِينُ الْعِوَضَيْنِ وَالْعِلْمُ بِهِمَا؛ إِذِ الْجَهْلُ بِالْمَبِيعِ أَوِ الثَّمَنِ يُوجِبُ الْغَرَرَ. وَيُشْتَرَطُ قَبْضُ الثَّمَنِ فِي بَيْعِ الصَّرْفِ وَالسَّلَمِ.",
-  trans:"شرط است تعیین عوضین و علم به آن‌ها؛ زیرا جهل به مبیع یا ثمن موجب غرر می‌شود. و در بیع صرف و سلم قبض ثمن شرط است.",
-  explain:"<ul><li>بیع مجهول (کلی در ذمه بدون تعیین وصف یا عین مردد) باطل است.</li><li>قاعده نفی غرر مبنای این شرط است.</li></ul>",
-  vocab:"<b>واژگان:</b> تَعْيِين (مشخص کردن)، الْعِلْم (دانستن)، الْغَرَر (خطر و جهل)، الصَّرْف (معامله طلا و نقره)، السَّلَم (سلف).",
-  qa:[{q:"مبنای شرط علم به عوضین چیست؟",a:"قاعده نفی غرر؛ جهل موجب خطر و نزاع است."}]},
+var quizBank={
+ makasib4:[{q:"شرط اول عوضین چیست؟",o:["مال بودن","ملک بودن","قدرت بر تسلیم","علم"],a:0}],
+ makasib5:[{q:"خیار مجلس تا کی است؟",o:["تا افتراق","سه روز","یک هفته","تا رؤیت"],a:0}],
+ kifaya:[{q:"دلالت صیغه امر بر وجوب؟",o:["وضع","حکم عقل یا اطلاق","اجماع","ضرورت"],a:1}],
+ halqa3:[{q:"دلیل محرز چه ویژگی دارد؟",o:["کشف از واقع","فقط وظیفه عملی","حکم حکومتی","اجماع"],a:0}],
+ nihayat:[{q:"عدم چیست؟",o:["وجود ناقص","رفع وجود","ماهیت","عرض"],a:1}],
+ tajrid:[{q:"دیدگاه امامیه در افعال بندگان؟",o:["جبر","تفویض","امر بین الامرین","توقف"],a:2}],
+ mizan:[{q:"سوره اسراء با چه مطلبی آغاز می‌شود؟",o:["توحید","اسراء پیامبر","قصص موسی","معاد"],a:1}],
+ tasnim:[{q:"محدوده تسنیم ج۲۸ تا کدام آیه؟",o:["آیه ۱۰","آیه ۲۲","آیه ۵۰","کل سوره"],a:1}]
+};
+var subjQuizIdx=0,subjQuizScore=0;
 
- {subj:"makasib5",id:"m5_1",title:"تعریف الخیار و أقسامه و خیار المجلس",
-  ar:"الْخِيَارُ عِبَارَةٌ عَنْ تَمَلُّكِ الْفَسْخِ. وَأَقْسَامُهُ عَشَرَةٌ. وَخِيَارُ الْمَجْلِسِ ثَابِتٌ لِلْمُتَبَايِعَيْنِ مَا لَمْ يَفْتَرِقَا؛ لِقَوْلِ النَّبِيِّ ﷺ: «الْبَيِّعَانِ بِالْخِيَارِ مَا لَمْ يَتَفَرَّقَا».",
-  trans:"خیار عبارت است از مالکیت بر فسخ. و اقسام آن ده تاست. و خیار مجلس برای دو طرف معامله ثابت است تا زمانی که از هم جدا نشوند.",
-  explain:"<ul><li>خیار اختیار فسخ یک‌طرفه عقد است.</li><li>ملاک افتراق در خیار مجلس، افتراق عرفی است نه صرف فاصله فیزیکی.</li></ul>",
-  vocab:"<b>واژگان:</b> الْفَسْخ (برهم زدن عقد)، الْمُتَبَايِعَيْن (طرفین معامله)، افْتَرَقَا (جدا شدند).",
-  qa:[{q:"خیار به چه معناست؟",a:"تملک فسخ عقد."},{q:"مستند خیار مجلس؟",a:"حدیث «البیعان بالخیار ما لم یتفرقا»."}]},
- {subj:"makasib5",id:"m5_2",title:"خیار الحیوان",
-  ar:"خِيَارُ الْحَيَوَانِ ثَابِتٌ لِلْمُشْتَرِي خَاصَّةً ثَلاثَةَ أَيَّامٍ إِذَا كَانَ الْمَبِيعُ حَيَوَاناً. وَلا يَثْبُتُ فِي غَيْرِ الْحَيَوَانِ.",
-  trans:"خیار حیوان مخصوص مشتری است و سه روز ثابت است هرگاه مبیع حیوان باشد و در غیر حیوان ثابت نیست.",
-  explain:"<ul><li>این خیار مختص مشتری است، نه بایع.</li><li>مدت آن سه روز از زمان عقد است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْحَيَوَان (جانور)، الْمُشْتَرِي (خریدار)، ثَلاثَةَ أَيَّام (سه روز).",
-  qa:[{q:"خیار حیوان برای کیست و چند روز است؟",a:"برای مشتری و به مدت سه روز."}]},
- {subj:"makasib5",id:"m5_3",title:"خیار الشرط",
-  ar:"خِيَارُ الشَّرْطِ جَائِزٌ بِاتِّفَاقِ الْفُقَهَاءِ؛ لِقَوْلِهِ ﷺ: «الْمُسْلِمُونَ عِنْدَ شُرُوطِهِمْ». وَيَجُوزُ أَنْ يَكُونَ لِأَحَدِهِمَا أَوْ لِكِلَيْهِمَا، وَيَجُوزُ تَعْدُّدُ الشُّرُوطِ.",
-  trans:"خیار شرط به اتفاق فقها جایز است؛ چون مسلمانان بر شرط‌های خود پایبندند. و جایز است برای یکی از دو طرف یا هر دو باشد و تعدد شرط نیز جایز است.",
-  explain:"<ul><li>مشهور فقها: حداکثر مدت خیار شرط سه روز است (برخی اقوال دیگر هم هست).</li><li>شرط باید مدت معین داشته باشد.</li></ul>",
-  vocab:"<b>واژگان:</b> خِيَارُ الشَّرْط (خیار قراردادی)، اتِّفَاق (هم‌نظری)، تَعْدُّد (چندگانه بودن).",
-  qa:[{q:"مستند جواز خیار شرط؟",a:"حدیث «المسلمون عند شروطهم» و اجماع فقها."}]},
- {subj:"makasib5",id:"m5_4",title:"خیار التأخیر",
-  ar:"خِيَارُ التَّأْخِيرِ ثَابِتٌ لِلْبَائِعِ إِذَا لَمْ يُقْبَضِ الْمَبِيعُ فِي ثَلاثَةِ أَيَّامٍ وَلَمْ يَشْتَرِطِ الْبَائِعُ الْخِيَارَ، بِشَرْطِ أَنْ يَكُونَ الْمَبِيعُ عَيْناً شَخْصِيَّةً.",
-  trans:"خیار تأخیر برای فروشنده ثابت است اگر مبیع در سه روز قبض نشود و بایع شرط خیار نکرده باشد، به شرط اینکه مبیع عین شخصی باشد.",
-  explain:"<ul><li>ویژه بایع است.</li><li>در صورتی است که مشتری در سه روز ثمن/تسلیم را انجام ندهد و بایع قبلاً شرط خیار نکرده باشد.</li></ul>",
-  vocab:"<b>واژگان:</b> الْبَائِع (فروشنده)، يُقْبَض (تحویل گرفته شود)، عَيْناً شَخْصِيَّةً (عین معین).",
-  qa:[{q:"شرط ثبوت خیار تأخیر چیست؟",a:"عدم قبض مبیع در سه روز و عدم اشتراط خیار از سوی بایع."}]},
- {subj:"makasib5",id:"m5_5",title:"خیار الرؤیة (تا قبل خیار الغبن)",
-  ar:"وَخِيَارُ الرُّؤْيَةِ إِذَا اشْتَرَى مَا لَمْ يَرَهُ صَحَّ الْبَيْعُ وَثَبَتَ الْخِيَارُ عِنْدَ رُؤْيَتِهِ إِذَا خَالَفَ الْوَصْفَ الْمَذْكُورَ.",
-  trans:"و خیار رؤیت: هرگاه چیزی را که ندیده بخرد، بیع صحیح است و هنگام دیدنش اگر مخالف وصف باشد خیار ثابت می‌شود.",
-  explain:"<ul><li>در خیار رؤیت، ملاک کشف مخالفت وصف است.</li><li>بعضی فقها خیار رؤیت را مستقل و برخی بر اساس شرط وصف می‌دانند.</li></ul>",
-  vocab:"<b>واژگان:</b> خِيَارُ الرُّؤْيَة (خیار دیدن)، خَالَفَ الْوَصْف (مخالفت با وصف).",
-  qa:[{q:"ملاک ثبوت خیار رؤیت چیست؟",a:"مخالفت مبیع با وصفی که مورد نظر بوده است."}]},
+function safe(s){
+ if(s===null||s===undefined)s="";
+ return String(s).replace(/[&<>"']/g,function(c){
+  if(c==="&")return "&amp;";
+  if(c==="<")return "&lt;";
+  if(c===">")return "&gt;";
+  if(c==='"')return "&quot;";
+  return "&#39;";
+ });
+}
+function go(id){
+ var pages=document.querySelectorAll(".page");
+ for(var i=0;i<pages.length;i++)pages[i].classList.remove("active");
+ var el=$(id);if(el)el.classList.add("active");
+ window.scrollTo(0,0);renderAll();
+}
+function openSubject(key){
+ if(!syllabus[key])return;
+ currentSubj=key;
+ $("subjTitle").textContent=syllabus[key].title;
+ $("subjScope").textContent="محدوده: "+syllabus[key].scope;
+ $("subjQuizBox").classList.add("hidden");
+ go("subject");
+ renderSubject();
+}
+function renderAll(){
+ var total=contentData.length,done=0;
+ for(var i=0;i<total;i++){if(doneMap[contentData[i].id])done++;}
+ var pct=total?Math.round(done/total*100):0;
+ if($("totalProgress"))$("totalProgress").style.width=pct+"%";
+ if($("totalProgressText"))$("totalProgressText").textContent="پیشرفت کل: "+done+" از "+total+" مبحث ("+pct+"٪)";
+}
+function renderSubject(){
+ if(!currentSubj)return;
+ var items=[],all=0,done=0,i,d;
+ for(i=0;i<contentData.length;i++){
+  d=contentData[i];
+  if(d.subj===currentSubj){
+   all++;if(doneMap[d.id])done++;items.push(d);
+  }
+ }
+ var pct=all?Math.round(done/all*100):0;
+ $("subjProgress").style.width=pct+"%";
+ $("subjProgressText").textContent="مطالعه‌شده: "+done+" از "+all+" ("+pct+"٪)";
+ var html="";
+ for(i=0;i<items.length;i++){
+  d=items[i];
+  html+="<div class='card'><div style='display:flex;justify-content:space-between;align-items:center'><b style='font-size:15px;color:#0f3d33'>"+safe(d.title)+"</b>"+(doneMap[d.id]?"<span class='done-badge'>خوانده شد ✓</span>":"")+"</div>";
+  html+="<details class='book-text'><summary>📖 متن اصلی کتاب (برای باز شدن لمس کن)</summary><div class='arabic'>"+d.ar+"</div></details>";
+  html+="<div class='trans'><b>📝 ترجمه روان:</b><br>"+d.trans+"</div>";
+  html+="<div class='simple-box'><b>💬 توضیح خودمونی و مثال ساده:</b><br>"+safe(d.simple)+"</div>";
+  if(d.vocab)html+="<div class='vocab-box'>"+d.vocab+"</div>";
+  if(d.summary&&d.summary.length){
+   html+="<div class='summary-box'><b>⚡ خلاصه امتحانی (شب امتحان):</b><ul>";
+   for(var s=0;s<d.summary.length;s++)html+="<li>"+safe(d.summary[s])+"</li>";
+   html+="</ul></div>";
+  }
+  if(d.qa&&d.qa.length){
+   for(var j=0;j<d.qa.length;j++){
+    html+="<div class='qa-box'><div class='qa-q'>❓ "+safe(d.qa[j].q)+"</div><button class='secondary' onclick=\"toggleQA('"+d.id+"_"+j+"')\">نمایش پاسخ</button><div class='qa-a hidden' id='qa_"+d.id+"_"+j+"'>"+safe(d.qa[j].a)+"</div></div>";
+   }
+  }
+  html+="<button class='secondary full' style='margin-top:6px' onclick=\"toggleDone('"+d.id+"')\">"+(doneMap[d.id]?"لغو خوانده‌شد":"علامت خوانده‌شد")+"</button></div>";
+ }
+ $("subjList").innerHTML=html||"<div class='card muted'>هنوز درسی در این بخش اضافه نشده است.</div>";
+}
+function toggleQA(id){var el=$("qa_"+id);if(el)el.classList.toggle("hidden");}
+function toggleDone(id){doneMap[id]=!doneMap[id];put("doneMap",doneMap);renderSubject();renderAll();}
+function startSubjQuiz(){
+ var bank=quizBank[currentSubj]||[];if(!bank.length)return;
+ subjQuizIdx=0;subjQuizScore=0;$("subjQuizBox").classList.remove("hidden");renderSubjQuiz();
+}
+function renderSubjQuiz(){
+ var bank=quizBank[currentSubj]||[];
+ if(subjQuizIdx>=bank.length){
+  $("subjQuizBox").innerHTML="<div class='card'><b>نتیجه:</b> "+subjQuizScore+" از "+bank.length+"<br><button class='primary' onclick='startSubjQuiz()'>آزمون مجدد</button></div>";return;
+ }
+ var q=bank[subjQuizIdx],html="<div class='card'><b>"+q.q+"</b>";
+ for(var i=0;i<q.o.length;i++)html+="<button class='q-opt' onclick='ansSubjQuiz("+i+")'>"+q.o[i]+"</button>";
+ $("subjQuizBox").innerHTML=html+"</div>";
+}
+function ansSubjQuiz(i){var b=quizBank[currentSubj];if(b&&i===b[subjQuizIdx].a)subjQuizScore++;subjQuizIdx++;renderSubjQuiz();}
 
- {subj:"kifaya",id:"kf_1",title:"المقدمة: موضوع علم اصول و تعریف آن",
-  ar:"اعْلَمْ أَنَّ مَوْضُوعَ كُلِّ عِلْمٍ هُوَ مَا يُبْحَثُ فِيهِ عَنْ عَوَارِضِهِ الذَّاتِيَّةِ؛ أَيِ الْعَوَارِضِ الَّتِي تَلْحَقُهُ بِلا وَاسِطَةٍ فِي الْعُرُوضِ. وَالْأُصُولُ هِيَ الْقَوَاعِدُ الْمُمَهِّدَةُ لِاسْتِنْبَاطِ الْأَحْكَامِ الشَّرْعِيَّةِ الْفَرْعِيَّةِ عَنْ أَدِلَّتِهَا.",
-  trans:"بدان که موضوع هر علم چیزی است که در آن از عوارض ذاتی آن بحث می‌شود؛ یعنی عوارضی که بدون واسطه در عروض به آن ملحق می‌شوند. و اصول فقه قواعد آماده‌کننده برای استنباط احکام شرعی فرعی از ادله آن‌هاست.",
-  explain:"<ul><li>فرق واسطه در عروض (مانع ذاتی بودن) و واسطه در اثبات (مانع نیست).</li><li>جامع مسائل اصول، عوارض ذاتی است.</li></ul>",
-  vocab:"<b>واژگان:</b> عَوَارِض (ویژگی‌ها)، ذَاتِيَّة (ذاتی)، الْعُرُوض (عارض شدن)، مُمَهِّدَة (آماده‌کننده)، اسْتِنْبَاط (استخراج).",
-  qa:[{q:"موضوع علم اصول چیست؟",a:"جامع بین مسائل آن یعنی عوارض ذاتی آن‌ها."}]},
- {subj:"kifaya",id:"kf_2",title:"مبحث الوضع: تعریف و اقسام",
-  ar:"الْوَضْعُ تَعْيِينُ اللَّفْظِ لِلْمَعْنَى. وَهُوَ شَخْصِيٌّ أَوْ نَوْعِيٌّ، وَتَعْيِينِيٌّ أَوْ تَعَيُّنِيٌّ. وَالْحَقُّ أَنَّ الْعَلاقَةَ بَيْنَ اللَّفْظِ وَالْمَعْنَى تَكُونُ بِالْوَضْعِ.",
-  trans:"وضع یعنی تعیین لفظ برای معنا. و آن شخصی یا نوعی، و تعیینی یا تعینی است. و حق آن است که رابطه لفظ و معنا از طریق وضع است.",
-  explain:"<ul><li>اقسام وضع از نظر واضع: شخصی/نوعی؛ از نظر تعیین: تعیینی/تعینی.</li><li>دلالت لفظ بر معنا بر اساس وضع است.</li></ul>",
-  vocab:"<b>واژگان:</b> تَعْيِين (مشخص کردن)، شَخْصِيٌّ (شخصی)، نَوْعِيٌّ (نوعی)، تَعْيِينِيٌّ (با تعیین واضع)، تَعَيُّنِيٌّ (از راه کثرت استعمال).",
-  qa:[{q:"وضع تعیینی و تعینی چه فرقی دارند؟",a:"تعیینی با تعیین مستقیم واضع است؛ تعینی با کثرت استعمال بدون تعیین واضع حاصل می‌شود."}]},
- {subj:"kifaya",id:"kf_3",title:"الصحیح والأعم",
-  ar:"الْمَبْحَثُ فِي أَنَّ أَسْمَاءَ الْعِبَادَاتِ وَالْمُعَامَلاتِ هَلْ هِيَ لِلصَّحِيحِ أَوْ لِلْأَعَمِّ مِنَ الصَّحِيحِ وَالْفَاسِدِ؟ وَالْمَشْهُورُ أَنَّهَا لِلصَّحِيحِ، وَالصَّحِيحُ هُوَ الْمُتَّصِفُ بِجَمِيعِ الأَجْزَاءِ وَالشَّرَائِطِ.",
-  trans:"بحث در این است که آیا الفاظ عبادات و معاملات برای صحیح وضع شده‌اند یا اعم از صحیح و فاسد؟ مشهور قائل به صحیح هستند؛ و صحیح آن است که دارای همه اجزا و شرایط باشد.",
-  explain:"<ul><li>ثمره نزاع در شک در جزئیت یا شرطیت اجزا ظاهر می‌شود.</li><li>آخوند قائل به صحیح است (یا به تسامح عرفی).</li></ul>",
-  vocab:"<b>واژگان:</b> الصَّحِيح (جامع اجزا و شرایط)، الأَعَمّ (اعم از صحیح و فاسد)، الْفَاسِد (باطل).",
-  qa:[{q:"دیدگاه مشهور درباره الفاظ عبادات؟",a:"وضع برای صحیح."}]},
- {subj:"kifaya",id:"kf_4",title:"المشتق و أحکامه",
-  ar:"الْمَشْتَقُّ حَقِيقَةٌ فِي الْمُتَمِّمِ وَالْمُتَصَرِّفِ بِحَسَبِ الْمَبْدَأِ؛ فَإِنَّ الْمُشْتَقَّاتِ تَخْتَلِفُ مَبَادِئُهَا. وَالْحَقُّ أَنَّهُ حَقِيقَةٌ فِي الْمُتَلَبِّسِ بِالْمَبْدَأِ لا فِي الأَعَمِّ مِنْهُ وَمِنَ الْمُنْقَضِي.",
-  trans:"مشتق به حسب مبدأ خود حقیقت است در کسی که مبدأ را دارد و متصف به آن است؛ زیرا مبادئ مشتقات مختلف است. و حق آن است که حقیقت در متلبس به مبدأ است، نه اعم از متلبس و منقضی.",
-  explain:"<ul><li>بحث مشتق از مقدمات مهم اصول است.</li><li>نظر آخوند: مشتق حقیقت در متلبس به مبدأ است (حال یا قبلاً).</li></ul>",
-  vocab:"<b>واژگان:</b> الْمُشْتَقّ (اسم فاعل/مفعول و صفت)، الْمُتَمِّم (دارنده مبدأ)، الْمَبْدَأ (ریشه)، الْمُنْقَضِي (مبدأ از او گذشته).",
-  qa:[{q:"نظر آخوند درباره مشتق؟",a:"حقیقت در متلبس به مبدأ، نه اعم از منقضی."}]},
- {subj:"kifaya",id:"kf_5",title:"المقصد الأول: مادة الأمر والطلب والإرادة",
-  ar:"الْمَبْحَثُ الأَوَّلُ فِي مَادَّةِ الأَمْرِ: وَالْحَقُّ أَنَّهَا تَدُلُّ عَلَى الْوُجُوبِ. وَالْأَمْرُ عِنْدَ الْمُعْتَزِلَةِ هُوَ الطَّلَبُ، وَعِنْدَ الأَشَاعِرَةِ الْكَلَامُ النَّفْسِيُّ أَوِ الإِرَادَةُ. وَالْحَقُّ أَنَّ الطَّلَبَ لَيْسَ بِإِرَادَةٍ، بَلْ هُوَ مَعْنًى حَرْفِيٌّ.",
-  trans:"بحث اول در ماده امر: حق آن است که بر وجوب دلالت می‌کند. امر نزد معتزله طلب است و نزد اشاعره کلام نفسی یا اراده. و حق آن است که طلب، اراده نیست بلکه معنای حرفی است.",
-  explain:"<ul><li>تفکیک آخوند بین اراده (کیف نفسانی) و طلب (معنای حرفی) یکی از نکات کلیدی است.</li><li>ماده امر بر وجوب دلالت دارد.</li></ul>",
-  vocab:"<b>واژگان:</b> الطَّلَب (خواستن)، الإِرَادَة (خواست قلبی)، الْكَلَامُ النَّفْسِيّ (سخن درونی)، مَعْنًى حَرْفِيّ (معنای حرفی).",
-  qa:[{q:"تفاوت طلب و اراده از نظر آخوند؟",a:"اراده کیف نفسانی است و طلب معنای حرفی."}]},
- {subj:"kifaya",id:"kf_6",title:"صیغة الأمر (تا قبل الفصل الثانی)",
-  ar:"الْمَبْحَثُ الثَّانِي فِي صِيغَةِ الأَمْرِ: وَالْحَقُّ أَنَّهَا تَدُلُّ عَلَى الْوُجُوبِ بِحُكْمِ الْعَقْلِ أَوْ بِالإِطْلاقِ وَمُقَدِّمَاتِ الْحِكْمَةِ، لا بِالْوَضْعِ. وَلا تَدُلُّ عَلَى الْمَرَّةِ وَالتَّكْرَارِ وَلا عَلَى الْفَوْرِ.",
-  trans:"بحث دوم در صیغه امر: حق آن است که به حکم عقل یا اطلاق و مقدمات حکمت بر وجوب دلالت دارد، نه به وضع. و بر مرتبه و تکرار و نه بر فوریت دلالت نمی‌کند.",
-  explain:"<ul><li>صیغه افعل برای طلب وضع شده و وجوب از حکم عقل یا اطلاق فهمیده می‌شود.</li><li>در امر عقیب حظر، ظهور در وجوب ندارد.</li></ul>",
-  vocab:"<b>واژگان:</b> الصِّيغَة (هیئت افعل)، حُكْمُ الْعَقْل (داوری عقل)، الإِطْلاق (رها از قید)، الْفَوْر (فوریت).",
-  qa:[{q:"آیا صیغه امر بر فور دلالت دارد؟",a:"خیر، بر طبیعت طلب دلالت دارد نه فور و نه تراخی."}]},
-
- {subj:"halqa3",id:"h3_1",title:"تمهید: الدلیل المحرز والأصل العملي",
-  ar:"الدَّلِيلُ الْمُحْرِزُ هُوَ الَّذِي يَكْشِفُ عَنِ الْوَاقِعِ كَالْقَطْعِ وَالأَمَارَةِ، وَالأَصْلُ الْعَمَلِيُّ لا يَكْشِفُ عَنِ الْوَاقِعِ بَلْ يُنَظِّمُ الْعَمَلَ عِنْدَ الشَّكِّ كَالْبَرَاءَةِ وَالاسْتِصْحَابِ.",
-  trans:"دلیل محرز آن است که از واقع کشف می‌کند مثل قطع و اماره؛ و اصل عملی از واقع کشف نمی‌کند بلکه هنگام شک عمل را سامان می‌دهد مثل برائت و استصحاب.",
-  explain:"<ul><li>محرز: کاشفیت دارد.</li><li>اصل عملی: وظیفه عملی در مقام شک است.</li></ul>",
-  vocab:"<b>واژگان:</b> الْمُحْرِز (کاشف)، الْوَاقِع (واقع)، الأَمَارَة (نشانه معتبر)، الأَصْلُ الْعَمَلِيّ (قاعده عملی).",
-  qa:[{q:"فرق دلیل محرز و اصل عملی؟",a:"محرز از واقع 
+renderAll();
+</script>
+</body>
+</html>
